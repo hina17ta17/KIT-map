@@ -382,6 +382,36 @@ export default function Guide() {
   const [dest, setDest] = useState<SearchHit | null>(null);
   /** 実際に案内中の組み合わせ。[スタート]を押して確定する */
   const [trip, setTrip] = useState<{ origin: Origin; dest: SearchHit } | null>(null);
+
+  /*
+   * 建物一覧を開いたときの高さの上限（画面の点）。
+   *
+   * 開くと画面の 58% まで上がる。建物一覧を開いているあいだは、案内中の札
+   * （行き先・建物の中の階・建物の中を通らない）を左上の列へ移すので、
+   * 58% のままだと、背の低い画面では一覧のふちが札に重なる。
+   * 左上の列の下端を測り、そこから 8 点あけた所までに抑える（ぎりぎりかからない）。
+   * 列の大きさが変わったとき（札が増えた・画面を回した）も測り直す。
+   */
+  const colRef = useRef<HTMLDivElement>(null);
+  const [sheetCap, setSheetCap] = useState<number | null>(null);
+  useEffect(() => {
+    const col = colRef.current;
+    if (!listOpen || !col) return soon(() => setSheetCap(null));
+    const measure = () => {
+      const bottom = col.getBoundingClientRect().bottom;
+      setSheetCap(Math.max(160, Math.floor(window.innerHeight - bottom - 8)));
+    };
+    // 見張りを始めた時点で一度測られる（ResizeObserver は最初に一度鳴る）
+    const ro = new ResizeObserver(measure);
+    ro.observe(col);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [listOpen, trip]);
+  /** 開いたときの一覧の高さ */
+  const sheetH = sheetCap == null ? "58dvh" : `min(58dvh, ${sheetCap}px)`;
   const [arrived, setArrived] = useState(false);
   /** 到着の数え直しを促す合図。現在地が更新されなくても数え終われるように */
   const [recheck, setRecheck] = useState(0);
@@ -2253,6 +2283,78 @@ export default function Guide() {
 
   /* ---------------- 表示 ---------------- */
 
+  /** 案内中の札の中身。置き場所は、建物一覧を開いているかで変わる（下の2か所） */
+  const tripStack = trip ? (
+    <>
+          <div className="flex items-center gap-2 rounded-full bg-white py-2 pl-4 pr-2 shadow-md">
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-sm font-bold leading-tight text-slate-900">
+                {P(trip.dest.title)}
+              </div>
+              <div className="truncate text-[11px] leading-tight text-slate-500">
+                {route && !("error" in route)
+                  ? walkLine(
+                      route.fromGate
+                        ? T("正門")
+                        : trip.origin.kind === "me"
+                          ? T("現在地")
+                          : P(trip.origin.hit.title),
+                      route.minutes,
+                      route.meters,
+                    )
+                  : route && "error" in route
+                    ? T(route.error ?? "")
+                    : T("計算中…")}
+              </div>
+            </div>
+            {/* 「✕」だけでは何が消えるのか分からないので、言葉で書く */}
+            <button
+              onClick={() => {
+                setTrip(null);
+                setArrived(false);
+                setFocusId(null);
+                setPickedFrom(null);
+                setAvoidInside(false);
+              }}
+              className="shrink-0 rounded-full bg-slate-900 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-800 active:scale-95"
+            >
+              {T("案内を消す")}
+            </button>
+          </div>
+
+          {/* 目的地の階は、着く前から見えるようにしておく。
+              建物の前で初めて知るより、道中で分かっていたほうが動きやすい */}
+          {trip.dest.sub && (
+            <div className="mt-1.5 flex w-fit items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-bold text-white shadow">
+              <span className="opacity-80">{T("建物の中では")}</span>
+              <span className="text-[13px]">{floorLabelIn(lang, trip.dest.sub)}</span>
+            </div>
+          )}
+
+          {/*
+            建物の中を通る道すじのときだけ、外だけで行く道すじに替えられる。
+            中を通らない道すじなら出す意味が無いので出さない。
+          */}
+          {route && !("error" in route) && (route.inside || avoidInside) && (
+            <button
+              onClick={() => setAvoidInside((v) => !v)}
+              className={`mt-1.5 flex w-fit items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold shadow-md transition active:scale-95 ${
+                avoidInside ? "bg-sky-600 text-white" : "bg-white text-slate-700"
+              }`}
+            >
+              <span className="text-[13px]">{avoidInside ? "🚶" : "🏢"}</span>
+              {avoidInside ? T("建物の中も通る") : T("建物の中を通らない")}
+            </button>
+          )}
+          {route && !("error" in route) && route.outdoorFailed && (
+            <div className="mt-1.5 w-fit rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold text-amber-900 shadow">
+              {T("外だけでは行けないので、中を通っています")}
+            </div>
+          )}
+
+    </>
+  ) : null;
+
   return (
     <div
       className={`kit-map relative w-full select-none ${custom.dark ? "kit-dark" : ""} ${email ? "kit-signed" : ""}`}
@@ -2542,6 +2644,7 @@ export default function Guide() {
           ある現在地・案内・お気に入りは、開いたままでも押せる。
       */}
       <div
+        ref={colRef}
         className="pointer-events-none absolute left-4 top-4 z-[7] flex w-fit max-w-[16rem] flex-col items-start gap-2 [&_button]:pointer-events-auto [&_button]:touch-none!"
         onTouchStart={onColTouchStart}
         onTouchMove={onColTouchMove}
@@ -2652,6 +2755,9 @@ export default function Guide() {
         >
           {lang === "en" ? "EN" : "あ"}
         </button>
+
+        {/* 建物一覧を開いているあいだの、案内中の札。一覧と重ならないよう、ここへ移す */}
+        {trip && listOpen && <div className="w-[min(16rem,calc(100vw-2rem))]">{tripStack}</div>}
 
         {/* 出発地を押した直後。次に何をすればよいかを出す */}
         {pickedFrom && (
@@ -2912,7 +3018,7 @@ export default function Guide() {
         <div
           className="absolute inset-x-0 bottom-0 z-10 overflow-hidden rounded-t-3xl bg-white shadow-2xl"
           style={{
-            height: listOpen ? "58dvh" : "3.25rem",
+            height: listOpen ? sheetH : "3.25rem",
             transition: "height 350ms cubic-bezier(0.32,0.72,0,1)",
           }}
         >
@@ -2950,8 +3056,8 @@ export default function Guide() {
 
           {/* 開いているときだけ中身を出す。2列にして一覧性を上げる */}
           <div
-            className="h-[calc(58dvh-3.25rem)] overflow-y-auto overscroll-contain px-3 pb-4"
-            style={{ opacity: listOpen ? 1 : 0, transition: "opacity 200ms" }}
+            className="overflow-y-auto overscroll-contain px-3 pb-4"
+            style={{ height: `calc(${sheetH} - 3.25rem)`, opacity: listOpen ? 1 : 0, transition: "opacity 200ms" }}
           >
             <ul className="grid grid-cols-2 gap-1 sm:grid-cols-3">
               {/* お気に入りがあれば、いちばん上にまとめて出す */}
@@ -3206,85 +3312,19 @@ export default function Guide() {
         </div>
       )}
 
-      {/* 案内中。手順の一覧は出さず、地図の道と最小限の情報だけ見せる */}
-      {trip && (
-        <div className="absolute bottom-16 left-4 z-20 w-[min(18rem,calc(100%-2rem))]">
-          <div className="flex items-center gap-2 rounded-full bg-white py-2 pl-4 pr-2 shadow-md">
-            <div className="min-w-0 flex-1">
-              <div className="truncate text-sm font-bold leading-tight text-slate-900">
-                {P(trip.dest.title)}
-              </div>
-              <div className="truncate text-[11px] leading-tight text-slate-500">
-                {route && !("error" in route)
-                  ? walkLine(
-                      route.fromGate
-                        ? T("正門")
-                        : trip.origin.kind === "me"
-                          ? T("現在地")
-                          : P(trip.origin.hit.title),
-                      route.minutes,
-                      route.meters,
-                    )
-                  : route && "error" in route
-                    ? T(route.error ?? "")
-                    : T("計算中…")}
-              </div>
-            </div>
-            {/* 「✕」だけでは何が消えるのか分からないので、言葉で書く */}
-            <button
-              onClick={() => {
-                setTrip(null);
-                setArrived(false);
-                setFocusId(null);
-                setPickedFrom(null);
-                setAvoidInside(false);
-              }}
-              className="shrink-0 rounded-full bg-slate-900 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-800 active:scale-95"
-            >
-              {T("案内を消す")}
-            </button>
-          </div>
+      {/*
+        案内中の札（行き先・案内を消す・建物の中の階・建物の中を通らない）。
 
-          {/* 目的地の階は、着く前から見えるようにしておく。
-              建物の前で初めて知るより、道中で分かっていたほうが動きやすい */}
-          {trip.dest.sub && (
-            <div className="mt-1.5 flex w-fit items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-bold text-white shadow">
-              <span className="opacity-80">{T("建物の中では")}</span>
-              <span className="text-[13px]">{floorLabelIn(lang, trip.dest.sub)}</span>
-            </div>
-          )}
+        ふだんは左下。建物一覧を開いたときは、一覧と重ならないよう、
+        左上の列の「あ」の下へ移す（列の中で描く。下の tripStack）。
 
-          {/*
-            建物の中を通る道すじのときだけ、外だけで行く道すじに替えられる。
-            中を通らない道すじなら出す意味が無いので出さない。
-          */}
-          {route && !("error" in route) && (route.inside || avoidInside) && (
-            <button
-              onClick={() => setAvoidInside((v) => !v)}
-              className={`mt-1.5 flex w-fit items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold shadow-md transition active:scale-95 ${
-                avoidInside ? "bg-sky-600 text-white" : "bg-white text-slate-700"
-              }`}
-            >
-              <span className="text-[13px]">{avoidInside ? "🚶" : "🏢"}</span>
-              {avoidInside ? T("建物の中も通る") : T("建物の中を通らない")}
-            </button>
-          )}
-          {route && !("error" in route) && route.outdoorFailed && (
-            <div className="mt-1.5 w-fit rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold text-amber-900 shadow">
-              {T("外だけでは行けないので、中を通っています")}
-            </div>
-          )}
+        重なり順は 15。学内の情報の引き出し（20）や、案内の検索の画面（20）より下にして、
+        それらを開いたときに札が上に乗らないようにする。建物一覧（10）よりは上。
 
-          {/* 経路を追って動かしたあと、最初の画角へ戻す。
-              案内は消さずに地図だけ戻すので、全体を見てから続きを追える */}
-          <button
-            onClick={() => fitHome(500)}
-            className="mt-1.5 flex w-fit items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-slate-700 shadow-md transition hover:bg-white active:scale-95"
-          >
-            <span className="text-[13px]">⤢</span>
-            {T("全体に戻す")}
-          </button>
-        </div>
+        「全体に戻す」は置かない。右上の「起動したときの見え方に戻す」で同じことができる。
+      */}
+      {trip && !listOpen && (
+        <div className="absolute bottom-16 left-4 z-[15] w-[min(18rem,calc(100%-2rem))]">{tripStack}</div>
       )}
     </div>
   );
