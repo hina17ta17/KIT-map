@@ -144,10 +144,8 @@ type Props = {
   labelFg: string;
   /** 名前の付け替え。建物の tempId → 付けた名前 */
   customNames: Record<string, string>;
-  /** 遠くの場所を出し始める縮尺 */
-  zoomOnlyAt: number;
-  /** 寄ったときだけ出す名前 */
-  zoomOnlyNames: Set<string>;
+  /** 構内から離れた場所の名前。場所を取る順番をいちばん後にする */
+  offCampusNames: Set<string>;
   /** 名前の言い換え（英語表示） */
   placeName: (s: string) => string;
   /** 短い語の言い換え */
@@ -172,8 +170,7 @@ function MapOverlayInner({
   labelBg,
   labelFg,
   customNames,
-  zoomOnlyAt,
-  zoomOnlyNames,
+  offCampusNames,
   placeName,
   t,
   hitRef,
@@ -256,7 +253,6 @@ function MapOverlayInner({
     const canvas = map.getContainer();
     const W = canvas.clientWidth;
     const H = canvas.clientHeight;
-    const zoom = map.getZoom();
 
     const taken: LabelBox[] = [];
     const buildings: {
@@ -294,12 +290,6 @@ function MapOverlayInner({
       .filter(
         (x) =>
           x.text &&
-          /*
-           * 構内から離れた場所（駅・バス停）は、ふだんは寄ったときだけ出す。
-           * ただしお気に入りにしたものは別で、号館と同じように常に出す。
-           * 自分で選んだ場所が、縮尺を下げたとたん消えては使えないため。
-           */
-          (x.fav || zoom >= zoomOnlyAt || !zoomOnlyNames.has(x.f.properties.name ?? "")) &&
           x.c.x > -80 &&
           x.c.y > -40 &&
           x.c.x < W + 80 &&
@@ -312,9 +302,19 @@ function MapOverlayInner({
          *   2 … 選んでいる建物と経路の両端。何を押したか分からなくなるため
          *   1 … お気に入り。自分で選んだ場所は、縮小しても消えないようにする
          *   0 … それ以外。大きい建物から
+         *  -1 … 構内から離れた場所（駅・バス停）。構内の名前と場所を取り合わないよう、
+         *       空いているときだけ出る。選んだときとお気に入りは上の順番に従う
          */
-        const ra = highlight.has(a.f.properties.tempId) ? 2 : a.fav ? 1 : 0;
-        const rb = highlight.has(b.f.properties.tempId) ? 2 : b.fav ? 1 : 0;
+        const rank = (x: (typeof cands)[number]) =>
+          highlight.has(x.f.properties.tempId)
+            ? 2
+            : x.fav
+              ? 1
+              : offCampusNames.has(x.f.properties.name ?? "")
+                ? -1
+                : 0;
+        const ra = rank(a);
+        const rb = rank(b);
         if (ra !== rb) return rb - ra;
         // 小さな小屋より号館の方が目印になる
         return (areaOf.get(b.f.properties.tempId) ?? 0) - (areaOf.get(a.f.properties.tempId) ?? 0);
@@ -420,7 +420,7 @@ function MapOverlayInner({
      * ここに現在地を混ぜると、GPSが届くたびに全部やり直しになる。
      * 現在地の点だけは、下で別に作る。
      */
-  }, [map, ready, data, tick, route, graph, highlight, areaOf, zoomOnlyAt, zoomOnlyNames, nameOf, favs, centerOf]);
+  }, [map, ready, data, tick, route, graph, highlight, areaOf, offCampusNames, nameOf, favs, centerOf]);
 
   /**
    * 現在地の点と、誤差の円。

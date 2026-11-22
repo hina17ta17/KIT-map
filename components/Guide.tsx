@@ -1551,7 +1551,7 @@ export default function Guide() {
       if (!map || !data) return;
 
       const rings = data.buildings.features
-        .filter((f) => !ZOOM_ONLY_NAMES.has(f.properties.name ?? ""))
+        .filter((f) => !OFF_CAMPUS_NAMES.has(f.properties.name ?? ""))
         .map((f) => f.geometry.coordinates[0]);
       if (rings.length === 0) return;
 
@@ -2490,8 +2490,7 @@ export default function Guide() {
         labelBg={labelColor.bg}
         labelFg={labelColor.fg}
         customNames={custom.names}
-        zoomOnlyAt={ZOOM_ONLY_AT}
-        zoomOnlyNames={ZOOM_ONLY_NAMES}
+        offCampusNames={OFF_CAMPUS_NAMES}
         placeName={P}
         t={T}
         hitRef={hitRef}
@@ -3488,15 +3487,16 @@ function inRing(poly: Position[], at: Position): boolean {
 }
 
 /**
- * 拡大したときだけ地図に名前を出す建物。
+ * 構内から離れた場所（建物の一覧では「その他」）。
  *
- * 構内から離れた場所なので、引いた状態では出さない。
- * 出しっぱなしにすると、遠くの名前が構内の名前と場所を取り合ってしまう。
- * 建物の一覧にはいつでも出す。
+ * 起動したときの画角には入れない（fitHome）。入れると構内が小さくなる。
+ *
+ * 地図の名前は、ほかの建物と同じ形で、画面に入っていればいつでも出す。
+ * 前は縮尺17.5より寄ったときだけ出していたが、それだと
+ * 起動したままの縮尺で駅のほうへ動かしても名前が出なかった。
+ * 構内の名前と場所を取り合わないよう、場所を取る順番はいちばん後にしてある。
  */
-const ZOOM_ONLY_NAMES = new Set(["野々市工大前駅", "工業大学東バス停", "扇が丘東バス停"]);
-/** この縮尺より寄ったら、上の名前も出す */
-const ZOOM_ONLY_AT = 17.5;
+const OFF_CAMPUS_NAMES = new Set(["野々市工大前駅", "工業大学東バス停", "扇が丘東バス停"]);
 
 
 /* ---------------- 補助 ---------------- */
