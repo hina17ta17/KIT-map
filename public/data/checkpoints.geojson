@@ -97763,6 +97763,7446 @@
         "level": 1,
         "parents": []
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6286708703767,
+          36.52719201992667
+        ]
+      },
+      "properties": {
+        "id": "C-5561",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62871063996533,
+          36.52718405921463
+        ]
+      },
+      "properties": {
+        "id": "C-5562",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62874274875395,
+          36.52718083569182
+        ]
+      },
+      "properties": {
+        "id": "C-5563",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62877887114354,
+          36.527179761184215
+        ]
+      },
+      "properties": {
+        "id": "C-5564",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6288170003312,
+          36.52717761216891
+        ]
+      },
+      "properties": {
+        "id": "C-5565",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62884910911987,
+          36.52717707491509
+        ]
+      },
+      "properties": {
+        "id": "C-5566",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6288879072418,
+          36.52717546315358
+        ]
+      },
+      "properties": {
+        "id": "C-5567",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62892938109616,
+          36.52717546315358
+        ]
+      },
+      "properties": {
+        "id": "C-5568",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62897152632172,
+          36.527173851388895
+        ]
+      },
+      "properties": {
+        "id": "C-5569",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62900363511272,
+          36.5271749258966
+        ]
+      },
+      "properties": {
+        "id": "C-5570",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62903574390134,
+          36.527168478849674
+        ]
+      },
+      "properties": {
+        "id": "C-5571",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62906718375808,
+          36.527162569056586
+        ]
+      },
+      "properties": {
+        "id": "C-5572",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6291033061476,
+          36.52715289848513
+        ]
+      },
+      "properties": {
+        "id": "C-5573",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62915080350723,
+          36.527144302425256
+        ]
+      },
+      "properties": {
+        "id": "C-5574",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6291815744321,
+          36.52714000439215
+        ]
+      },
+      "properties": {
+        "id": "C-5575",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62921435215492,
+          36.527135169105165
+        ]
+      },
+      "properties": {
+        "id": "C-5576",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62925114347644,
+          36.5271281848012
+        ]
+      },
+      "properties": {
+        "id": "C-5577",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62928592799983,
+          36.52712173775086
+        ]
+      },
+      "properties": {
+        "id": "C-5578",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62931803678845,
+          36.52711529069994
+        ]
+      },
+      "properties": {
+        "id": "C-5579",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6293541591627,
+          36.52710719900365
+        ]
+      },
+      "properties": {
+        "id": "C-5580",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6293876058199,
+          36.52710343822329
+        ]
+      },
+      "properties": {
+        "id": "C-5581",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6294223903409,
+          36.52709699117089
+        ]
+      },
+      "properties": {
+        "id": "C-5582",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62945650593002,
+          36.52709108137235
+        ]
+      },
+      "properties": {
+        "id": "C-5583",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6294906215191,
+          36.52708946960901
+        ]
+      },
+      "properties": {
+        "id": "C-5584",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62951375242096,
+          36.52711727334304
+        ]
+      },
+      "properties": {
+        "id": "C-5585",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6295261956077,
+          36.52714654076631
+        ]
+      },
+      "properties": {
+        "id": "C-5586",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62953241720027,
+          36.5271772358562
+        ]
+      },
+      "properties": {
+        "id": "C-5587",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6295413051896,
+          36.52720436174013
+        ]
+      },
+      "properties": {
+        "id": "C-5588",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.629550193179,
+          36.52722863225921
+        ]
+      },
+      "properties": {
+        "id": "C-5589",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6295608587679,
+          36.52725575812444
+        ]
+      },
+      "properties": {
+        "id": "C-5590",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62956974675728,
+          36.527285025495345
+        ]
+      },
+      "properties": {
+        "id": "C-5591",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62958218994248,
+          36.527307154475224
+        ]
+      },
+      "properties": {
+        "id": "C-5592",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6295919667308,
+          36.52732999728657
+        ]
+      },
+      "properties": {
+        "id": "C-5593",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6295999659228,
+          36.527357123116886
+        ]
+      },
+      "properties": {
+        "id": "C-5594",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62960974271118,
+          36.527380679750735
+        ]
+      },
+      "properties": {
+        "id": "C-5595",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62961774190165,
+          36.527407091726275
+        ]
+      },
+      "properties": {
+        "id": "C-5596",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.629629296296,
+          36.52743850861401
+        ]
+      },
+      "properties": {
+        "id": "C-5597",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62964173948114,
+          36.52746420673327
+        ]
+      },
+      "properties": {
+        "id": "C-5598",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62965240506844,
+          36.52748562182563
+        ]
+      },
+      "properties": {
+        "id": "C-5599",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62966129305784,
+          36.52750703691203
+        ]
+      },
+      "properties": {
+        "id": "C-5600",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62967373624457,
+          36.527535590352
+        ]
+      },
+      "properties": {
+        "id": "C-5601",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62968262423402,
+          36.52756057460276
+        ]
+      },
+      "properties": {
+        "id": "C-5602",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6296941786266,
+          36.52758699611351
+        ]
+      },
+      "properties": {
+        "id": "C-5603",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62970395541487,
+          36.52761269418343
+        ]
+      },
+      "properties": {
+        "id": "C-5604",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6297101770075,
+          36.527636964574356
+        ]
+      },
+      "properties": {
+        "id": "C-5605",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62971728740058,
+          36.52765837961887
+        ]
+      },
+      "properties": {
+        "id": "C-5606",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62972528659105,
+          36.52767765315389
+        ]
+      },
+      "properties": {
+        "id": "C-5607",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62973150818362,
+          36.52769764051905
+        ]
+      },
+      "properties": {
+        "id": "C-5608",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62974039617302,
+          36.52771691404429
+        ]
+      },
+      "properties": {
+        "id": "C-5609",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62975017296134,
+          36.52774332590437
+        ]
+      },
+      "properties": {
+        "id": "C-5610",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62975817216596,
+          36.527769740898705
+        ]
+      },
+      "properties": {
+        "id": "C-5611",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6297652825575,
+          36.527793297406916
+        ]
+      },
+      "properties": {
+        "id": "C-5612",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.629772392949,
+          36.5278154262414
+        ]
+      },
+      "properties": {
+        "id": "C-5613",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62977950334056,
+          36.527833985904195
+        ]
+      },
+      "properties": {
+        "id": "C-5614",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62978661373205,
+          36.527861111557755
+        ]
+      },
+      "properties": {
+        "id": "C-5615",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62979550172156,
+          36.52788609570338
+        ]
+      },
+      "properties": {
+        "id": "C-5616",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62980438971243,
+          36.52791107984159
+        ]
+      },
+      "properties": {
+        "id": "C-5617",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62981150010398,
+          36.527933922474574
+        ]
+      },
+      "properties": {
+        "id": "C-5618",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6298194992944,
+          36.527962475756354
+        ]
+      },
+      "properties": {
+        "id": "C-5619",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6298283873063,
+          36.52799674405139
+        ]
+      },
+      "properties": {
+        "id": "C-5620",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6298372752957,
+          36.52802172815322
+        ]
+      },
+      "properties": {
+        "id": "C-5621",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62984527448776,
+          36.528048139909856
+        ]
+      },
+      "properties": {
+        "id": "C-5622",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62985327367824,
+          36.52807026867144
+        ]
+      },
+      "properties": {
+        "id": "C-5623",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62986305046655,
+          36.5280981080722
+        ]
+      },
+      "properties": {
+        "id": "C-5624",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6298701608581,
+          36.52812237831151
+        ]
+      },
+      "properties": {
+        "id": "C-5625",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6298781600779,
+          36.52815021769473
+        ]
+      },
+      "properties": {
+        "id": "C-5626",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62989238086095,
+          36.52817020493782
+        ]
+      },
+      "properties": {
+        "id": "C-5627",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.629906601644,
+          36.52819733047288
+        ]
+      },
+      "properties": {
+        "id": "C-5628",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62992082242863,
+          36.528222314509904
+        ]
+      },
+      "properties": {
+        "id": "C-5629",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6299359320106,
+          36.52825372300278
+        ]
+      },
+      "properties": {
+        "id": "C-5630",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62995104159262,
+          36.528278707021556
+        ]
+      },
+      "properties": {
+        "id": "C-5631",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62995459678837,
+          36.52830297720422
+        ]
+      },
+      "properties": {
+        "id": "C-5632",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62995459678837,
+          36.52832510589292
+        ]
+      },
+      "properties": {
+        "id": "C-5633",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62994393120107,
+          36.52834295160497
+        ]
+      },
+      "properties": {
+        "id": "C-5634",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62863601609968,
+          36.527191774208006
+        ]
+      },
+      "properties": {
+        "id": "C-5635",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62860272356994,
+          36.52718976879049
+        ]
+      },
+      "properties": {
+        "id": "C-5636",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6285719279798,
+          36.527187763372936
+        ]
+      },
+      "properties": {
+        "id": "C-5637",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62853447388414,
+          36.527187763372936
+        ]
+      },
+      "properties": {
+        "id": "C-5638",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62850617523367,
+          36.52718910031797
+        ]
+      },
+      "properties": {
+        "id": "C-5639",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62847787658313,
+          36.52718843184543
+        ]
+      },
+      "properties": {
+        "id": "C-5640",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62845290718695,
+          36.52719043726299
+        ]
+      },
+      "properties": {
+        "id": "C-5641",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62842627316286,
+          36.527187763372936
+        ]
+      },
+      "properties": {
+        "id": "C-5642",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62839714219922,
+          36.527187094900356
+        ]
+      },
+      "properties": {
+        "id": "C-5643",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62837383742794,
+          36.52718910031797
+        ]
+      },
+      "properties": {
+        "id": "C-5644",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62834553877894,
+          36.52718910031797
+        ]
+      },
+      "properties": {
+        "id": "C-5645",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6283180724417,
+          36.52719110573548
+        ]
+      },
+      "properties": {
+        "id": "C-5646",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62829060610437,
+          36.52719110573548
+        ]
+      },
+      "properties": {
+        "id": "C-5647",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62826147514068,
+          36.527191774208006
+        ]
+      },
+      "properties": {
+        "id": "C-5648",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62823317649173,
+          36.52718910031797
+        ]
+      },
+      "properties": {
+        "id": "C-5649",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62820320097222,
+          36.52719244269268
+        ]
+      },
+      "properties": {
+        "id": "C-5650",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62817323769536,
+          36.52719177422021
+        ]
+      },
+      "properties": {
+        "id": "C-5651",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62814577135953,
+          36.52719444811015
+        ]
+      },
+      "properties": {
+        "id": "C-5652",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62811830502227,
+          36.52719444811015
+        ]
+      },
+      "properties": {
+        "id": "C-5653",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62808501249253,
+          36.527191105747704
+        ]
+      },
+      "properties": {
+        "id": "C-5654",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62805504921567,
+          36.52719311116516
+        ]
+      },
+      "properties": {
+        "id": "C-5655",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62802508593876,
+          36.527193779637656
+        ]
+      },
+      "properties": {
+        "id": "C-5656",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62799512266332,
+          36.527193779637656
+        ]
+      },
+      "properties": {
+        "id": "C-5657",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62796848863934,
+          36.527198458944866
+        ]
+      },
+      "properties": {
+        "id": "C-5658",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6279351961096,
+          36.52719979588974
+        ]
+      },
+      "properties": {
+        "id": "C-5659",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62790772977223,
+          36.52720113283459
+        ]
+      },
+      "properties": {
+        "id": "C-5660",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62787526955577,
+          36.52720113283459
+        ]
+      },
+      "properties": {
+        "id": "C-5661",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62784364165248,
+          36.52720180130699
+        ]
+      },
+      "properties": {
+        "id": "C-5662",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62781201375066,
+          36.527202469779425
+        ]
+      },
+      "properties": {
+        "id": "C-5663",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62778371510018,
+          36.52720180130699
+        ]
+      },
+      "properties": {
+        "id": "C-5664",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6277529157265,
+          36.52720246978518
+        ]
+      },
+      "properties": {
+        "id": "C-5665",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62772295244952,
+          36.52720514367472
+        ]
+      },
+      "properties": {
+        "id": "C-5666",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62769548611232,
+          36.52720514367472
+        ]
+      },
+      "properties": {
+        "id": "C-5667",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6276655228354,
+          36.527205812147145
+        ]
+      },
+      "properties": {
+        "id": "C-5668",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62763888881278,
+          36.52720781756422
+        ]
+      },
+      "properties": {
+        "id": "C-5669",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62760559628305,
+          36.52720781756422
+        ]
+      },
+      "properties": {
+        "id": "C-5670",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62758395613827,
+          36.52720915450891
+        ]
+      },
+      "properties": {
+        "id": "C-5671",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6275581544274,
+          36.52720915450891
+        ]
+      },
+      "properties": {
+        "id": "C-5672",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6275356819708,
+          36.52721049145359
+        ]
+      },
+      "properties": {
+        "id": "C-5673",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62750820955029,
+          36.52721249687404
+        ]
+      },
+      "properties": {
+        "id": "C-5674",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6274832401541,
+          36.52721383381868
+        ]
+      },
+      "properties": {
+        "id": "C-5675",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62745577381685,
+          36.52721182840173
+        ]
+      },
+      "properties": {
+        "id": "C-5676",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62742754398118,
+          36.527213439998306
+        ]
+      },
+      "properties": {
+        "id": "C-5677",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62739758070433,
+          36.52721477694291
+        ]
+      },
+      "properties": {
+        "id": "C-5678",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62736844974205,
+          36.52721544541521
+        ]
+      },
+      "properties": {
+        "id": "C-5679",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62733765415197,
+          36.527217450832055
+        ]
+      },
+      "properties": {
+        "id": "C-5680",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62731018781471,
+          36.52721544541521
+        ]
+      },
+      "properties": {
+        "id": "C-5681",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62728105685096,
+          36.52721811930432
+        ]
+      },
+      "properties": {
+        "id": "C-5682",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62725608745484,
+          36.52721611388748
+        ]
+      },
+      "properties": {
+        "id": "C-5683",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.627226931395,
+          36.52721811930928
+        ]
+      },
+      "properties": {
+        "id": "C-5684",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6272002973709,
+          36.52721811930928
+        ]
+      },
+      "properties": {
+        "id": "C-5685",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6271711664072,
+          36.52721878778158
+        ]
+      },
+      "properties": {
+        "id": "C-5686",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62714536469787,
+          36.527217450837014
+        ]
+      },
+      "properties": {
+        "id": "C-5687",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62711456910773,
+          36.52721811930928
+        ]
+      },
+      "properties": {
+        "id": "C-5688",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6270879350837,
+          36.52721678236472
+        ]
+      },
+      "properties": {
+        "id": "C-5689",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6270563071804,
+          36.527216113892464
+        ]
+      },
+      "properties": {
+        "id": "C-5690",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62702965988785,
+          36.52721811931153
+        ]
+      },
+      "properties": {
+        "id": "C-5691",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62699803198456,
+          36.52721811931153
+        ]
+      },
+      "properties": {
+        "id": "C-5692",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62697139796052,
+          36.527219456256034
+        ]
+      },
+      "properties": {
+        "id": "C-5693",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62694309930998,
+          36.52721811931153
+        ]
+      },
+      "properties": {
+        "id": "C-5694",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6269148006595,
+          36.527220124728274
+        ]
+      },
+      "properties": {
+        "id": "C-5695",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6268881666369,
+          36.527219456256034
+        ]
+      },
+      "properties": {
+        "id": "C-5696",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6268573710468,
+          36.527219456256034
+        ]
+      },
+      "properties": {
+        "id": "C-5697",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62683240164915,
+          36.52722213014502
+        ]
+      },
+      "properties": {
+        "id": "C-5698",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62680659993975,
+          36.52722213014502
+        ]
+      },
+      "properties": {
+        "id": "C-5699",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62677830128928,
+          36.52722346708947
+        ]
+      },
+      "properties": {
+        "id": "C-5700",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62674917032558,
+          36.52722279861726
+        ]
+      },
+      "properties": {
+        "id": "C-5701",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62672170398832,
+          36.52722346708947
+        ]
+      },
+      "properties": {
+        "id": "C-5702",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62669257304464,
+          36.52722313285065
+        ]
+      },
+      "properties": {
+        "id": "C-5703",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62666593902054,
+          36.5272234670865
+        ]
+      },
+      "properties": {
+        "id": "C-5704",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62663764037006,
+          36.527224469795115
+        ]
+      },
+      "properties": {
+        "id": "C-5705",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62661059019013,
+          36.527224469795115
+        ]
+      },
+      "properties": {
+        "id": "C-5706",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6265835400102,
+          36.52722680944811
+        ]
+      },
+      "properties": {
+        "id": "C-5707",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62655440904655,
+          36.52722747792032
+        ]
+      },
+      "properties": {
+        "id": "C-5708",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62652806315123,
+          36.52722804354241
+        ]
+      },
+      "properties": {
+        "id": "C-5709",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6264985160302,
+          36.52723138590328
+        ]
+      },
+      "properties": {
+        "id": "C-5710",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6264722981635,
+          36.527230383194706
+        ]
+      },
+      "properties": {
+        "id": "C-5711",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6264431671998,
+          36.52723205437542
+        ]
+      },
+      "properties": {
+        "id": "C-5712",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62641694933313,
+          36.52723205437542
+        ]
+      },
+      "properties": {
+        "id": "C-5713",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62638656990032,
+          36.52723172013904
+        ]
+      },
+      "properties": {
+        "id": "C-5714",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62636160050266,
+          36.52723238861118
+        ]
+      },
+      "properties": {
+        "id": "C-5715",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62633161435593,
+          36.52723238860645
+        ]
+      },
+      "properties": {
+        "id": "C-5716",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62630539648922,
+          36.527233391314326
+        ]
+      },
+      "properties": {
+        "id": "C-5717",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62627709783874,
+          36.52723472825858
+        ]
+      },
+      "properties": {
+        "id": "C-5718",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6262529607543,
+          36.527236399439204
+        ]
+      },
+      "properties": {
+        "id": "C-5719",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6262558738606,
+          36.52725411771296
+        ]
+      },
+      "properties": {
+        "id": "C-5720",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62625712232966,
+          36.527272166454324
+        ]
+      },
+      "properties": {
+        "id": "C-5721",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6262354821863,
+          36.52723874285637
+        ]
+      },
+      "properties": {
+        "id": "C-5722",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62621186974656,
+          36.52724142070393
+        ]
+      },
+      "properties": {
+        "id": "C-5723",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6261864203056,
+          36.5272450893691
+        ]
+      },
+      "properties": {
+        "id": "C-5724",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6261655387138,
+          36.52724613755922
+        ]
+      },
+      "properties": {
+        "id": "C-5725",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62613813162244,
+          36.52724823393946
+        ]
+      },
+      "properties": {
+        "id": "C-5726",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62611529238268,
+          36.527248758035
+        ]
+      },
+      "properties": {
+        "id": "C-5727",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62608592764093,
+          36.5272498062251
+        ]
+      },
+      "properties": {
+        "id": "C-5728",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62606700369957,
+          36.527251902605244
+        ]
+      },
+      "properties": {
+        "id": "C-5729",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62603829150868,
+          36.52725295079529
+        ]
+      },
+      "properties": {
+        "id": "C-5730",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6260134854595,
+          36.52725452307888
+        ]
+      },
+      "properties": {
+        "id": "C-5731",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62598412072003,
+          36.52725661945888
+        ]
+      },
+      "properties": {
+        "id": "C-5732",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62596128147794,
+          36.527255571268896
+        ]
+      },
+      "properties": {
+        "id": "C-5733",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259397473354,
+          36.5272592399334
+        ]
+      },
+      "properties": {
+        "id": "C-5734",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62591495044296,
+          36.527258715838855
+        ]
+      },
+      "properties": {
+        "id": "C-5735",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62589276375178,
+          36.527260812218756
+        ]
+      },
+      "properties": {
+        "id": "C-5736",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62586589037193,
+          36.52727294756771
+        ]
+      },
+      "properties": {
+        "id": "C-5737",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62586664834419,
+          36.52729425390888
+        ]
+      },
+      "properties": {
+        "id": "C-5738",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62586664834419,
+          36.52731495148673
+        ]
+      },
+      "properties": {
+        "id": "C-5739",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62586740630098,
+          36.527337475315136
+        ]
+      },
+      "properties": {
+        "id": "C-5740",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62586740630098,
+          36.527359999137545
+        ]
+      },
+      "properties": {
+        "id": "C-5741",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62586816425784,
+          36.527382522952834
+        ]
+      },
+      "properties": {
+        "id": "C-5742",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6258689222147,
+          36.52740809051953
+        ]
+      },
+      "properties": {
+        "id": "C-5743",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62586968017155,
+          36.52742878806693
+        ]
+      },
+      "properties": {
+        "id": "C-5744",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62586968017155,
+          36.52744826810647
+        ]
+      },
+      "properties": {
+        "id": "C-5745",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6258704381284,
+          36.52747200939854
+        ]
+      },
+      "properties": {
+        "id": "C-5746",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62587271199897,
+          36.52749088067634
+        ]
+      },
+      "properties": {
+        "id": "C-5747",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62587195406138,
+          36.527515839460904
+        ]
+      },
+      "properties": {
+        "id": "C-5748",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62587346997515,
+          36.52753897198127
+        ]
+      },
+      "properties": {
+        "id": "C-5749",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.625874227932,
+          36.52755845199306
+        ]
+      },
+      "properties": {
+        "id": "C-5750",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62587498588886,
+          36.52758036700099
+        ]
+      },
+      "properties": {
+        "id": "C-5751",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62587650181945,
+          36.52760594237712
+        ]
+      },
+      "properties": {
+        "id": "C-5752",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6258772597763,
+          36.527625422372594
+        ]
+      },
+      "properties": {
+        "id": "C-5753",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62588332343114,
+          36.52764977235934
+        ]
+      },
+      "properties": {
+        "id": "C-5754",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62588256547429,
+          36.52766925234374
+        ]
+      },
+      "properties": {
+        "id": "C-5755",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62588332343114,
+          36.52768934107196
+        ]
+      },
+      "properties": {
+        "id": "C-5756",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62588483935474,
+          36.527711869806794
+        ]
+      },
+      "properties": {
+        "id": "C-5757",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6258863552685,
+          36.52773378477124
+        ]
+      },
+      "properties": {
+        "id": "C-5758",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62588711322536,
+          36.52775630847772
+        ]
+      },
+      "properties": {
+        "id": "C-5759",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62588862913907,
+          36.527777005931924
+        ]
+      },
+      "properties": {
+        "id": "C-5760",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62588938709592,
+          36.52779892087794
+        ]
+      },
+      "properties": {
+        "id": "C-5761",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62589014505272,
+          36.52782144456545
+        ]
+      },
+      "properties": {
+        "id": "C-5762",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6258893870973,
+          36.52784400218066
+        ]
+      },
+      "properties": {
+        "id": "C-5763",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62589090301094,
+          36.52786591710765
+        ]
+      },
+      "properties": {
+        "id": "C-5764",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6258924189247,
+          36.52788539703711
+        ]
+      },
+      "properties": {
+        "id": "C-5765",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6258946927952,
+          36.5279091381945
+        ]
+      },
+      "properties": {
+        "id": "C-5766",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62589620870892,
+          36.52792922686095
+        ]
+      },
+      "properties": {
+        "id": "C-5767",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62589853967063,
+          36.527954277186254
+        ]
+      },
+      "properties": {
+        "id": "C-5768",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62589853967063,
+          36.527974365841004
+        ]
+      },
+      "properties": {
+        "id": "C-5769",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62590005558428,
+          36.52799749822425
+        ]
+      },
+      "properties": {
+        "id": "C-5770",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62590081354114,
+          36.52801941310729
+        ]
+      },
+      "properties": {
+        "id": "C-5771",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62590005558428,
+          36.52803889299858
+        ]
+      },
+      "properties": {
+        "id": "C-5772",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62590081357484,
+          36.52806387701342
+        ]
+      },
+      "properties": {
+        "id": "C-5773",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.625900055618,
+          36.52808274814738
+        ]
+      },
+      "properties": {
+        "id": "C-5774",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259015715317,
+          36.52810709799019
+        ]
+      },
+      "properties": {
+        "id": "C-5775",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.625900055618,
+          36.528126577858885
+        ]
+      },
+      "properties": {
+        "id": "C-5776",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62590308744547,
+          36.52815031894279
+        ]
+      },
+      "properties": {
+        "id": "C-5777",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62590384541699,
+          36.52817467805008
+        ]
+      },
+      "properties": {
+        "id": "C-5778",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62590384541699,
+          36.528191722921136
+        ]
+      },
+      "properties": {
+        "id": "C-5779",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62590611928755,
+          36.528211811513685
+        ]
+      },
+      "properties": {
+        "id": "C-5780",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259083931581,
+          36.528232508846
+        ]
+      },
+      "properties": {
+        "id": "C-5781",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62590990907182,
+          36.52825259742848
+        ]
+      },
+      "properties": {
+        "id": "C-5782",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62590915111497,
+          36.52827268600524
+        ]
+      },
+      "properties": {
+        "id": "C-5783",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62590915113645,
+          36.528295827557656
+        ]
+      },
+      "properties": {
+        "id": "C-5784",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259083931796,
+          36.52831713361239
+        ]
+      },
+      "properties": {
+        "id": "C-5785",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259083931796,
+          36.52833783091651
+        ]
+      },
+      "properties": {
+        "id": "C-5786",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259083931796,
+          36.52835670198313
+        ]
+      },
+      "properties": {
+        "id": "C-5787",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259099090933,
+          36.5283761817895
+        ]
+      },
+      "properties": {
+        "id": "C-5788",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62591066707228,
+          36.52839751434509
+        ]
+      },
+      "properties": {
+        "id": "C-5789",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62591066707228,
+          36.528418820371286
+        ]
+      },
+      "properties": {
+        "id": "C-5790",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62591142502913,
+          36.528436473931876
+        ]
+      },
+      "properties": {
+        "id": "C-5791",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62591294094284,
+          36.528455953717625
+        ]
+      },
+      "properties": {
+        "id": "C-5792",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259136988997,
+          36.5284754334985
+        ]
+      },
+      "properties": {
+        "id": "C-5793",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62591445685655,
+          36.52849491327497
+        ]
+      },
+      "properties": {
+        "id": "C-5794",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259144568761,
+          36.528515341915764
+        ]
+      },
+      "properties": {
+        "id": "C-5795",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62591521483296,
+          36.528534821681674
+        ]
+      },
+      "properties": {
+        "id": "C-5796",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62591597279118,
+          36.52855430144267
+        ]
+      },
+      "properties": {
+        "id": "C-5797",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62591597279118,
+          36.52857317245697
+        ]
+      },
+      "properties": {
+        "id": "C-5798",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62591673074803,
+          36.52859082598182
+        ]
+      },
+      "properties": {
+        "id": "C-5799",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62591748870489,
+          36.52860787076064
+        ]
+      },
+      "properties": {
+        "id": "C-5800",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62591824666174,
+          36.52862613301947
+        ]
+      },
+      "properties": {
+        "id": "C-5801",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259212784891,
+          36.528645004016255
+        ]
+      },
+      "properties": {
+        "id": "C-5802",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592279440878,
+          36.52866509467637
+        ]
+      },
+      "properties": {
+        "id": "C-5803",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592127849507,
+          36.528682748180785
+        ]
+      },
+      "properties": {
+        "id": "C-5804",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592203645187,
+          36.52870222790453
+        ]
+      },
+      "properties": {
+        "id": "C-5805",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592127849507,
+          36.52872049014108
+        ]
+      },
+      "properties": {
+        "id": "C-5806",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592278095457,
+          36.528741806896164
+        ]
+      },
+      "properties": {
+        "id": "C-5807",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592429686828,
+          36.52875946038253
+        ]
+      },
+      "properties": {
+        "id": "C-5808",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259220229977,
+          36.52878015756886
+        ]
+      },
+      "properties": {
+        "id": "C-5809",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592353891142,
+          36.528799028527544
+        ]
+      },
+      "properties": {
+        "id": "C-5810",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259220229977,
+          36.528816682000866
+        ]
+      },
+      "properties": {
+        "id": "C-5811",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592353891142,
+          36.52883737917186
+        ]
+      },
+      "properties": {
+        "id": "C-5812",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592353891142,
+          36.52885442389635
+        ]
+      },
+      "properties": {
+        "id": "C-5813",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592353891142,
+          36.528874512316776
+        ]
+      },
+      "properties": {
+        "id": "C-5814",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592353891142,
+          36.52889216577337
+        ]
+      },
+      "properties": {
+        "id": "C-5815",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592505482513,
+          36.528911645444396
+        ]
+      },
+      "properties": {
+        "id": "C-5816",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.625924296878,
+          36.52893175024752
+        ]
+      },
+      "properties": {
+        "id": "C-5817",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259258127917,
+          36.52895122990854
+        ]
+      },
+      "properties": {
+        "id": "C-5818",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259258127917,
+          36.528968274607905
+        ]
+      },
+      "properties": {
+        "id": "C-5819",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592732870542,
+          36.528986536782185
+        ]
+      },
+      "properties": {
+        "id": "C-5820",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592884461907,
+          36.52900784264611
+        ]
+      },
+      "properties": {
+        "id": "C-5821",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592732870542,
+          36.52902427859425
+        ]
+      },
+      "properties": {
+        "id": "C-5822",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259280866622,
+          36.5290461931869
+        ]
+      },
+      "properties": {
+        "id": "C-5823",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592732870542,
+          36.529064455342265
+        ]
+      },
+      "properties": {
+        "id": "C-5824",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592808668768,
+          36.52908273661562
+        ]
+      },
+      "properties": {
+        "id": "C-5825",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259296026014,
+          36.52910160750048
+        ]
+      },
+      "properties": {
+        "id": "C-5826",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259296026014,
+          36.529122304595234
+        ]
+      },
+      "properties": {
+        "id": "C-5827",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259296026014,
+          36.52914178420828
+        ]
+      },
+      "properties": {
+        "id": "C-5828",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259311185151,
+          36.52916248129178
+        ]
+      },
+      "properties": {
+        "id": "C-5829",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259311185151,
+          36.52918500458274
+        ]
+      },
+      "properties": {
+        "id": "C-5830",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259296026014,
+          36.52920509291734
+        ]
+      },
+      "properties": {
+        "id": "C-5831",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62593036056586,
+          36.52922581961417
+        ]
+      },
+      "properties": {
+        "id": "C-5832",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592960260906,
+          36.52924956036014
+        ]
+      },
+      "properties": {
+        "id": "C-5833",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592960260906,
+          36.52926843120429
+        ]
+      },
+      "properties": {
+        "id": "C-5834",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592964516693,
+          36.52929063633201
+        ]
+      },
+      "properties": {
+        "id": "C-5835",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62593056275284,
+          36.52931421838505
+        ]
+      },
+      "properties": {
+        "id": "C-5836",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592872758103,
+          36.52933632655326
+        ]
+      },
+      "properties": {
+        "id": "C-5837",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592872758103,
+          36.5293525392059
+        ]
+      },
+      "properties": {
+        "id": "C-5838",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592964516693,
+          36.529373173486846
+        ]
+      },
+      "properties": {
+        "id": "C-5839",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592964516693,
+          36.52939012307013
+        ]
+      },
+      "properties": {
+        "id": "C-5840",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592964516693,
+          36.52940854652597
+        ]
+      },
+      "properties": {
+        "id": "C-5841",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592964516693,
+          36.52942918079199
+        ]
+      },
+      "properties": {
+        "id": "C-5842",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62592964516693,
+          36.529453499740555
+        ]
+      },
+      "properties": {
+        "id": "C-5843",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259303865438,
+          36.529475346165114
+        ]
+      },
+      "properties": {
+        "id": "C-5844",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259312064966,
+          36.52949707751196
+        ]
+      },
+      "properties": {
+        "id": "C-5845",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62593202644928,
+          36.529520784429465
+        ]
+      },
+      "properties": {
+        "id": "C-5846",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62593284642378,
+          36.5295425568589
+        ]
+      },
+      "properties": {
+        "id": "C-5847",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62593284642378,
+          36.52956758081186
+        ]
+      },
+      "properties": {
+        "id": "C-5848",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62593612623635,
+          36.52958601950881
+        ]
+      },
+      "properties": {
+        "id": "C-5849",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259385860946,
+          36.52960050705394
+        ]
+      },
+      "properties": {
+        "id": "C-5850",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62593776614182,
+          36.52961960426762
+        ]
+      },
+      "properties": {
+        "id": "C-5851",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259385861071,
+          36.529639366251885
+        ]
+      },
+      "properties": {
+        "id": "C-5852",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62594432577635,
+          36.52965517083487
+        ]
+      },
+      "properties": {
+        "id": "C-5853",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6259607248315,
+          36.52967558508372
+        ]
+      },
+      "properties": {
+        "id": "C-5854",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62593694620153,
+          36.52968019475195
+        ]
+      },
+      "properties": {
+        "id": "C-5855",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62901642060052,
+          36.527197578275405
+        ]
+      },
+      "properties": {
+        "id": "C-5856",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62902589502897,
+          36.5272163090776
+        ]
+      },
+      "properties": {
+        "id": "C-5857",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62903172544986,
+          36.5272332838632
+        ]
+      },
+      "properties": {
+        "id": "C-5858",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62904119987832,
+          36.52725377066898
+        ]
+      },
+      "properties": {
+        "id": "C-5859",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62904848790117,
+          36.52727367213171
+        ]
+      },
+      "properties": {
+        "id": "C-5860",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62905577592403,
+          36.52729415892624
+        ]
+      },
+      "properties": {
+        "id": "C-5861",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6290630639495,
+          36.52731113369529
+        ]
+      },
+      "properties": {
+        "id": "C-5862",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62906962316873,
+          36.52732635245009
+        ]
+      },
+      "properties": {
+        "id": "C-5863",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62907545358706,
+          36.52734625389415
+        ]
+      },
+      "properties": {
+        "id": "C-5864",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62908492801813,
+          36.52736147264258
+        ]
+      },
+      "properties": {
+        "id": "C-5865",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6290936736455,
+          36.52737727672378
+        ]
+      },
+      "properties": {
+        "id": "C-5866",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62910533448212,
+          36.52739366613791
+        ]
+      },
+      "properties": {
+        "id": "C-5867",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62911043609938,
+          36.52740947021252
+        ]
+      },
+      "properties": {
+        "id": "C-5868",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62911699531873,
+          36.527427615628056
+        ]
+      },
+      "properties": {
+        "id": "C-5869",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62912355454057,
+          36.527442834359945
+        ]
+      },
+      "properties": {
+        "id": "C-5870",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.629131571367,
+          36.5274615651028
+        ]
+      },
+      "properties": {
+        "id": "C-5871",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62913813058185,
+          36.527479816476244
+        ]
+      },
+      "properties": {
+        "id": "C-5872",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62914614740828,
+          36.527494449863
+        ]
+      },
+      "properties": {
+        "id": "C-5873",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6291490626174,
+          36.5275108392523
+        ]
+      },
+      "properties": {
+        "id": "C-5874",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62915489303577,
+          36.52752547263266
+        ]
+      },
+      "properties": {
+        "id": "C-5875",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62916072345405,
+          36.527540691345806
+        ]
+      },
+      "properties": {
+        "id": "C-5876",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6291621810587,
+          36.5275564953904
+        ]
+      },
+      "properties": {
+        "id": "C-5877",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.629170197885,
+          36.52757171409692
+        ]
+      },
+      "properties": {
+        "id": "C-5878",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62917602830333,
+          36.52758810346985
+        ]
+      },
+      "properties": {
+        "id": "C-5879",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62918258752262,
+          36.527600980832375
+        ]
+      },
+      "properties": {
+        "id": "C-5880",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62918841794095,
+          36.52761561419567
+        ]
+      },
+      "properties": {
+        "id": "C-5881",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62919424835923,
+          36.52763258889367
+        ]
+      },
+      "properties": {
+        "id": "C-5882",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6292000787775,
+          36.527648978253666
+        ]
+      },
+      "properties": {
+        "id": "C-5883",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62920590915803,
+          36.5276630499676
+        ]
+      },
+      "properties": {
+        "id": "C-5884",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6292139259844,
+          36.527678268653176
+        ]
+      },
+      "properties": {
+        "id": "C-5885",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62921684119357,
+          36.527692902001874
+        ]
+      },
+      "properties": {
+        "id": "C-5886",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62922048520375,
+          36.5277075353483
+        ]
+      },
+      "properties": {
+        "id": "C-5887",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62922485801744,
+          36.527719827356734
+        ]
+      },
+      "properties": {
+        "id": "C-5888",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62922777322655,
+          36.52773211936322
+        ]
+      },
+      "properties": {
+        "id": "C-5889",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62923287484386,
+          36.52774909403561
+        ]
+      },
+      "properties": {
+        "id": "C-5890",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62923579005303,
+          36.52776314203808
+        ]
+      },
+      "properties": {
+        "id": "C-5891",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6292408916703,
+          36.52777660470419
+        ]
+      },
+      "properties": {
+        "id": "C-5892",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62924380687946,
+          36.52778889670164
+        ]
+      },
+      "properties": {
+        "id": "C-5893",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62924672208862,
+          36.52780294469635
+        ]
+      },
+      "properties": {
+        "id": "C-5894",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62924963729773,
+          36.52781523668966
+        ]
+      },
+      "properties": {
+        "id": "C-5895",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62925546771606,
+          36.52783162601149
+        ]
+      },
+      "properties": {
+        "id": "C-5896",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62925838292523,
+          36.527839235338035
+        ]
+      },
+      "properties": {
+        "id": "C-5897",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62925984052976,
+          36.52785152732555
+        ]
+      },
+      "properties": {
+        "id": "C-5898",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6292612981344,
+          36.52786381931108
+        ]
+      },
+      "properties": {
+        "id": "C-5899",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62926858615322,
+          36.52788259272134
+        ]
+      },
+      "properties": {
+        "id": "C-5900",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62927150136238,
+          36.52789547003432
+        ]
+      },
+      "properties": {
+        "id": "C-5901",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62927587417613,
+          36.52790951800965
+        ]
+      },
+      "properties": {
+        "id": "C-5902",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62928205867104,
+          36.5279251562346
+        ]
+      },
+      "properties": {
+        "id": "C-5903",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6292868860308,
+          36.52793807976043
+        ]
+      },
+      "properties": {
+        "id": "C-5904",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62929251795197,
+          36.52794971093185
+        ]
+      },
+      "properties": {
+        "id": "C-5905",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62929734531167,
+          36.52796780386231
+        ]
+      },
+      "properties": {
+        "id": "C-5906",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62930217267143,
+          36.52798137355694
+        ]
+      },
+      "properties": {
+        "id": "C-5907",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62930780459118,
+          36.52799300472185
+        ]
+      },
+      "properties": {
+        "id": "C-5908",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62931102283102,
+          36.52800398970929
+        ]
+      },
+      "properties": {
+        "id": "C-5909",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62931585019078,
+          36.52802079027539
+        ]
+      },
+      "properties": {
+        "id": "C-5910",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62932148211047,
+          36.528036298487564
+        ]
+      },
+      "properties": {
+        "id": "C-5911",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6293295277115,
+          36.52805116052073
+        ]
+      },
+      "properties": {
+        "id": "C-5912",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62933435507125,
+          36.52806343785036
+        ]
+      },
+      "properties": {
+        "id": "C-5913",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62933757331115,
+          36.52807700752821
+        ]
+      },
+      "properties": {
+        "id": "C-5914",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62934400979083,
+          36.52808799250434
+        ]
+      },
+      "properties": {
+        "id": "C-5915",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62934803259066,
+          36.52810479305215
+        ]
+      },
+      "properties": {
+        "id": "C-5916",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62935205539043,
+          36.528115778023746
+        ]
+      },
+      "properties": {
+        "id": "C-5917",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62935744228037,
+          36.52813051271407
+        ]
+      },
+      "properties": {
+        "id": "C-5918",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6293634152221,
+          36.52814586346847
+        ]
+      },
+      "properties": {
+        "id": "C-5919",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62936998545905,
+          36.52815977508587
+        ]
+      },
+      "properties": {
+        "id": "C-5920",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62937416651715,
+          36.52817368670158
+        ]
+      },
+      "properties": {
+        "id": "C-5921",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62937894487055,
+          36.5281866388933
+        ]
+      },
+      "properties": {
+        "id": "C-5922",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62938372322606,
+          36.52820294905705
+        ]
+      },
+      "properties": {
+        "id": "C-5923",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6293867096959,
+          36.52821734037512
+        ]
+      },
+      "properties": {
+        "id": "C-5924",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62939208534442,
+          36.52823077226961
+        ]
+      },
+      "properties": {
+        "id": "C-5925",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62939568222788,
+          36.52824615469386
+        ]
+      },
+      "properties": {
+        "id": "C-5926",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62940046058128,
+          36.52826054600392
+        ]
+      },
+      "properties": {
+        "id": "C-5927",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62940523893468,
+          36.52827397789173
+        ]
+      },
+      "properties": {
+        "id": "C-5928",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62941240646472,
+          36.528285970645555
+        ]
+      },
+      "properties": {
+        "id": "C-5929",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62941957399482,
+          36.528295564847625
+        ]
+      },
+      "properties": {
+        "id": "C-5930",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62942853340843,
+          36.528307557598936
+        ]
+      },
+      "properties": {
+        "id": "C-5931",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.62943689552685,
+          36.528322908317364
+        ]
+      },
+      "properties": {
+        "id": "C-5932",
+        "kind": "waypoint",
+        "name": "",
+        "linkedTo": "",
+        "radius": 5,
+        "note": "",
+        "level": 1,
+        "parents": []
+      }
     }
   ]
 }
