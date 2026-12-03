@@ -17,6 +17,7 @@
  * ■ 使えない人には
  *   ログインしていない        → ログインの画面へ
  *   管理者で、6桁がまだ        → ログインの画面へ（6桁を入れる段が出る）
+ *                               （知らない端末なら、データベースは承認待ちとして返す。それも同じ扱い）
  *   ログインしているが権限が無い → 「ページが見つかりません」（画面があること自体を教えない）
  *   訊けなかった（つながらない）→ 送らない側に倒す（見つかりません）
  *
@@ -58,9 +59,16 @@ export async function guardAdminPage(area: AdminArea): Promise<void> {
   const effective = (eff.error ? null : (eff.data as Role | null)) ?? null;
   if (ADMIN_ACCESS[area](effective)) return;
 
-  /* 管理の権限はあるのに、このログインで6桁をまだ確かめていない人 */
+  /*
+   * 管理の権限はあるのに、このログインで6桁をまだ確かめていない人。
+   * 確かめ済みの端末なら学生、知らない端末なら承認待ちとして返ってくる（base/01_core.sql の my_role）。
+   */
   const stored = ((me.data as { role?: string } | null)?.role ?? "") as Role;
-  if (effective === "student" && isAdminRole(stored) && ADMIN_ACCESS[area](stored)) {
+  if (
+    (effective === "student" || effective === "pending") &&
+    isAdminRole(stored) &&
+    ADMIN_ACCESS[area](stored)
+  ) {
     redirect("/login");
   }
 

@@ -21,7 +21,7 @@
  *     入り直したとき、認証アプリを登録している人はもう一度6桁を求められる
  */
 
-import { TRUSTED_KEY } from "@/lib/device";
+import { OLD_TRUSTED_KEYS, TRUSTED_KEY } from "@/lib/device";
 
 /**
  * ログインの版。
@@ -95,6 +95,7 @@ export async function enforceEpoch(): Promise<boolean> {
 
   try {
     window.localStorage.removeItem(TRUSTED_KEY);
+    for (const k of OLD_TRUSTED_KEYS) window.localStorage.removeItem(k);
     // 控えを捨てられなかった（繋がらない など）ときは、版を覚えない。次に開いたときにもう一度捨てる
     if (!left) window.localStorage.setItem(EPOCH_KEY, String(SESSION_EPOCH));
   } catch {

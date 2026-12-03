@@ -110,26 +110,31 @@ type Period = { id: number; label: string; starts_at: string; ends_at: string };
 
 export default function CampusPanel({
   role,
+  needCode = false,
   onNeedLogin,
   lang = "ja",
 }: {
   role: Role | null;
+  /** 承認されているが、この端末ではまだ6桁を確かめていない（lib/device.ts） */
+  needCode?: boolean;
   onNeedLogin: () => void;
   /** 地図と同じ言葉を受け取る。中の部品へは LangCtx で配る */
   lang?: Lang;
 }) {
   return (
     <LangCtx.Provider value={lang}>
-      <Panel role={role} onNeedLogin={onNeedLogin} />
+      <Panel role={role} needCode={needCode} onNeedLogin={onNeedLogin} />
     </LangCtx.Provider>
   );
 }
 
 function Panel({
   role,
+  needCode,
   onNeedLogin,
 }: {
   role: Role | null;
+  needCode: boolean;
   onNeedLogin: () => void;
 }) {
   const T = useT();
@@ -138,7 +143,7 @@ function Panel({
   const [date, setDate] = useState(() => new Date());
   const [periods, setPeriods] = useState<Period[]>([]);
 
-  const allowed = canViewCampusInfo(role);
+  const allowed = canViewCampusInfo(role) && !needCode;
 
   useEffect(() => {
     if (!supabaseReady || !allowed) return;
@@ -151,6 +156,20 @@ function Panel({
 
   if (!supabaseReady) {
     return <Note>{T("サーバーに接続できていません。しばらくしてから開き直してください。")}</Note>;
+  }
+
+  if (needCode && canViewCampusInfo(role)) {
+    return (
+      <div className="p-1">
+        <Note>{T("この端末では、まだ認証アプリの6桁で確かめていません。確かめると学内の情報が見られます。")}</Note>
+        <a
+          href="/login"
+          className="mt-2 block w-full rounded-xl bg-slate-900 px-3 py-2.5 text-center text-xs font-bold text-white transition hover:bg-slate-800"
+        >
+          {T("6桁を入れて確かめる")}
+        </a>
+      </div>
+    );
   }
 
   if (!allowed) {
@@ -552,7 +571,7 @@ function Cafeteria({ date }: { date: Date }) {
                 {T(badge ? badge.text : "未登録")}
               </span>
             </div>
-            {st?.note && <p className="mt-1 text-[10px] text-slate-500">{st.note}</p>}
+            {st?.note && <p className="mt-1 text-[10px] text-slate-500">{T(st.note)}</p>}
 
             {slots.length > 0 && (
               <ul className="mt-1.5 flex flex-col gap-1 border-t border-slate-200 pt-1.5">
@@ -664,7 +683,7 @@ function Timetable({
               sel === p.id ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
             }`}
           >
-            {p.label}
+            {T(p.label)}
             <span className="mt-0.5 block text-[9px] font-normal opacity-70">
               {hhmm(p.starts_at)}
             </span>
@@ -1017,7 +1036,7 @@ function ByActivity({ date }: { date: Date }) {
                     {hhmm(r.starts_at)}〜{hhmm(r.ends_at)}
                   </div>
                   <div className="mt-0.5 text-[11px] font-bold text-slate-700">
-                    {r.rooms ? `${r.rooms.code}` : "教室未定"}
+                    {r.rooms ? `${r.rooms.code}` : T("教室未定")}
                     {r.rooms?.name ? (
                       <span className="ml-1 font-normal text-slate-500">{r.rooms.name}</span>
                     ) : null}
@@ -1340,7 +1359,7 @@ function AgentView({
             ok ? "border-emerald-200 text-emerald-900" : "border-red-200 text-red-800"
           }`}
         >
-          {answer.reason}
+          {T(answer.reason)}
           {!ok && answer.kind === "wait" && (
             <>
               <br />
@@ -1459,7 +1478,7 @@ function TeachingApply({ me, onDone }: { me: Mine; onDone: () => Promise<void> }
   };
 
   const clear = async () => {
-    if (!window.confirm("教職の申請を取り消して、ふつうのログインに戻します。よろしいですか？"))
+    if (!window.confirm(T("教職の申請を取り消して、ふつうのログインに戻します。よろしいですか？")))
       return;
     setBusy(true);
     reset();
@@ -1468,7 +1487,7 @@ function TeachingApply({ me, onDone }: { me: Mine; onDone: () => Promise<void> }
       if (error) throw error;
       await onDone();
     } catch (e) {
-      window.alert(e instanceof Error ? e.message : String(e));
+      window.alert(e instanceof Error ? T(e.message) : String(e));
     } finally {
       setBusy(false);
     }
@@ -1625,7 +1644,7 @@ function LeaderApply({ me, onDone }: { me: Mine; onDone: () => Promise<void> }) 
   };
 
   const clear = async () => {
-    if (!window.confirm("リーダーの申請を取り消して、ふつうのログインに戻します。よろしいですか？"))
+    if (!window.confirm(T("リーダーの申請を取り消して、ふつうのログインに戻します。よろしいですか？")))
       return;
     setBusy(true);
     reset();
@@ -1636,7 +1655,7 @@ function LeaderApply({ me, onDone }: { me: Mine; onDone: () => Promise<void> }) 
       setActId(null);
       await onDone();
     } catch (e) {
-      window.alert(e instanceof Error ? e.message : String(e));
+      window.alert(e instanceof Error ? T(e.message) : String(e));
     } finally {
       setBusy(false);
     }
@@ -2369,7 +2388,7 @@ function FreeRooms({ date, periods }: { date: Date; periods: Period[] }) {
               periodId === p.id ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
             }`}
           >
-            {p.label}
+            {T(p.label)}
           </button>
         ))}
       </div>

@@ -44,8 +44,8 @@ import Link from "next/link";
 import { createClient, supabaseReady } from "@/lib/supabase/client";
 import { AdminMenu } from "@/components/AdminNav";
 import { readSiteGate, useSiteGate } from "@/components/SiteGate";
-import { LANG_KEY, t as tr, type Lang } from "@/lib/i18n";
-import { isTrustedDevice, trustDevice } from "@/lib/device";
+import { LANG_KEY, t as tr, type Lang, fill } from "@/lib/i18n";
+import { checkDevice, isTrustedDevice, rememberDevice } from "@/lib/device";
 import { decideStep, infoState, isAdminRole, pickAff } from "@/lib/loginStep";
 import {
   AFFILIATIONS,
@@ -495,13 +495,24 @@ export default function LoginPage() {
         aal2 = false;
       }
 
+      /*
+       * この端末を確かめ済みか。端末の印だけでなく、データベースに訊く（lib/device.ts）。
+       * データベースが確かめ済みと見ないログインは、承認待ちとして扱われる。
+       * 訊けなかったとき（つながらない）だけ、端末の印で決める。
+       */
+      let trusted = false;
+      if (p.role !== "pending") {
+        const st = await checkDevice(data.user.id);
+        trusted = st === "ok" || (st === "error" && isTrustedDevice(data.user.id));
+      }
+
       setStep(
         decideStep({
           role: p.role,
           hasFactor,
           infoDone,
           pwSet,
-          trusted: isTrustedDevice(data.user.id),
+          trusted,
           aal2,
         }),
       );
@@ -522,12 +533,12 @@ export default function LoginPage() {
        *   下に「ログアウトして入り直す」を置いてあるので、
        *   そこから申請をやり直せる。
        */
-      setStuck(repairErr || "情報がありません");
+      setStuck(repairErr || T("情報がありません"));
       setMsg({
         kind: "err",
         text: repairErr
-          ? `利用者の情報を作り直せませんでした（${repairErr}）。下の「ログアウトして入り直す」を押してください。`
-          : "利用者の情報がありません。管理者に消された可能性があります。下の「ログアウトして入り直す」を押してください。",
+          ? fill(T("利用者の情報を作り直せませんでした（{0}）。下の「ログアウトして入り直す」を押してください。"), repairErr)
+          : T("利用者の情報がありません。管理者に消された可能性があります。下の「ログアウトして入り直す」を押してください。"),
       });
     }
     setLoading(false);
@@ -697,8 +708,8 @@ export default function LoginPage() {
       }
 
       setCode("");
-      // いま確かめたので、この端末は覚えてよい
-      if (u.user?.id) trustDevice(u.user.id);
+      // いま確かめたので、この端末を覚えてもらう（合言葉はこの人の席にだけ結びつく）
+      if (u.user?.id) await rememberDevice(u.user.id);
       /*
        * 次にどこへ行くかは reload に決めさせる。
        * ここで "detail" と決め打つと、すでに権限のある人まで
@@ -914,6 +925,10 @@ export default function LoginPage() {
        *   送ると、管理画面が「権限がありません」になるだけになる。
        *   reload が、6桁の確認の段へ連れていく。
        */
+      /*
+       * 端末の印があっても、それだけでは近道しない。データベースに合言葉を見せ、
+       * このログインを確かめ済みにしてもらえたときだけ地図へ（lib/device.ts）。
+       */
       if (id && isTrustedDevice(id)) {
         const { data: me } = await createClient()
           .from("profiles")
@@ -921,7 +936,7 @@ export default function LoginPage() {
           .eq("id", id)
           .single();
         const role = (me as { role?: string } | null)?.role ?? "";
-        if (!isAdminRole(role)) {
+        if (!isAdminRole(role) && (await checkDevice(id)) === "ok") {
           location.href = "/";
           return;
         }
@@ -953,8 +968,7 @@ export default function LoginPage() {
       if (e0) throw e0;
       const f = (list?.totp ?? []).find((x) => x.status === "verified");
       if (!f) {
-        // 認証アプリが登録されていない。確かめようがないので通す
-        trustDevice(uid);
+        // 認証アプリが登録されていない。確かめようがないので、登録の段へ戻す（reload が決める）
         setLoginCode("");
         await reload();
         return;
@@ -969,7 +983,7 @@ export default function LoginPage() {
       });
       if (e2) throw e2;
 
-      trustDevice(uid);
+      await rememberDevice(uid);
       setLoginCode("");
       /*
        * ここを通れたということは、認証アプリは確かに登録されている。
@@ -1321,7 +1335,7 @@ export default function LoginPage() {
             value={pw}
             onChange={(e) => setPw(e.target.value)}
             type="password"
-            placeholder={`${T("パスワード")}（${PASSWORD_MIN}〜${PASSWORD_MAX}）`}
+            placeholder={fill(T("{0}（{1}〜{2}）"), T("パスワード"), PASSWORD_MIN, PASSWORD_MAX)}
             autoComplete="current-password"
             className={`${inputCls} mt-2`}
           />
@@ -1370,7 +1384,7 @@ export default function LoginPage() {
                 value={forgotPw}
                 onChange={(e) => setForgotPw(e.target.value.slice(0, PASSWORD_MAX))}
                 type="password"
-                placeholder={`${T("新しいパスワード")}（${PASSWORD_MIN}〜${PASSWORD_MAX}）`}
+                placeholder={fill(T("{0}（{1}〜{2}）"), T("新しいパスワード"), PASSWORD_MIN, PASSWORD_MAX)}
                 autoComplete="new-password"
                 className={`${inputCls} mt-2 bg-white`}
               />
@@ -1899,7 +1913,7 @@ function ResetMine({ t: T }: { t: (ja: string) => string }) {
     } catch (e) {
       setMsg(
         e instanceof Error
-          ? `${e.message}（base/01_core.sql をまだ入れていない場合は、管理者にお知らせください）`
+          ? fill(T("{0}（base/01_core.sql をまだ入れていない場合は、管理者にお知らせください）"), e.message)
           : String(e),
       );
     } finally {
@@ -1957,11 +1971,11 @@ function Progress({
   if (!show || !done) return null;
 
   const rows = [
-    { n: 1, label: "身分をえらぶ", ok: done.seat },
-    { n: 2, label: "アドレスと氏名", ok: done.seat },
-    { n: 3, label: "認証アプリで本人確認", ok: done.mfa },
-    { n: 4, label: "大学の情報", ok: done.info },
-    { n: 5, label: "パスワードを決める", ok: done.password },
+    { n: 1, label: T("身分をえらぶ"), ok: done.seat },
+    { n: 2, label: T("アドレスと氏名"), ok: done.seat },
+    { n: 3, label: T("認証アプリで本人確認"), ok: done.mfa },
+    { n: 4, label: T("大学の情報"), ok: done.info },
+    { n: 5, label: T("パスワードを決める"), ok: done.password },
   ];
 
   return (
@@ -1992,7 +2006,7 @@ function Progress({
         <p className="mt-2 rounded-lg bg-amber-100 px-2.5 py-2 text-[10px] leading-relaxed text-amber-900">
           <b>{T("あと、これが入っていません")}</b>
           <br />
-          {done.missing.join("・")}
+          {done.missing.map((x) => T(x)).join(T("・"))}
           <br />
           {T("いまは")}
           <b>

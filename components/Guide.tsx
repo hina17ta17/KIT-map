@@ -31,7 +31,7 @@ import {
   canViewCampusInfo,
   type Role,
 } from "@/lib/auth";
-import { LANG_KEY, floorLabelIn, placeName, t, type Lang } from "@/lib/i18n";
+import { LANG_KEY, floorLabelIn, placeName, t, tNow, type Lang, fill } from "@/lib/i18n";
 import { buildGraph, findBestPath, nearestNode } from "@/lib/route";
 import { soon } from "@/lib/soon";
 import CampusPanel from "./CampusPanel";
@@ -220,8 +220,8 @@ class ResetView {
 
     const b = document.createElement("button");
     b.type = "button";
-    b.title = "起動したときの見え方に戻す";
-    b.setAttribute("aria-label", "起動したときの見え方に戻す");
+    b.title = tNow("起動したときの見え方に戻す");
+    b.setAttribute("aria-label", tNow("起動したときの見え方に戻す"));
     b.style.cssText =
       "width:29px;height:29px;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1";
 
@@ -376,6 +376,14 @@ export default function Guide() {
   const [role, setRole] = useState<Role | null>(null);
   /** ログインしている人のメールアドレス。未ログインなら null */
   const [email, setEmail] = useState<string | null>(null);
+  /**
+   * この端末で、まだ認証アプリの6桁を確かめていないか。
+   * 承認された人でも、データベースが確かめ済みと見ないログインには学内の情報を出さない
+   * （lib/device.ts）。そのときは引き出しに「6桁を入れる」案内を出す。
+   */
+  const [needCode, setNeedCode] = useState(false);
+  /** 学内の情報（教室を含む）を見られるか */
+  const campusOk = canViewCampusInfo(role) && !needCode;
   /** 経路検索のパネルを開いているか */
   const [panel, setPanel] = useState(false);
   const [origin, setOrigin] = useState<Origin>({ kind: "me" });
@@ -1150,6 +1158,13 @@ export default function Guide() {
         setRole(r);
         if (!canViewCampusInfo(r)) return;
 
+        /* データベースから見て、この端末のログインが確かめ済みか。まだなら合言葉を見せる */
+        const { checkDevice } = await import("@/lib/device");
+        if ((await checkDevice(u.user.id)) === "need-code") {
+          setNeedCode(true);
+          return;
+        }
+
         const rooms = await loadRooms();
         setData((prev) => (prev ? { ...prev, rooms } : prev));
       } catch {
@@ -1846,16 +1861,16 @@ export default function Guide() {
           fromGate = true;
         }
       }
-      if (startIds.length === 0) return { error: "経路の起点が見つかりません" as const };
+      if (startIds.length === 0) return { error: T("経路の起点が見つかりません") };
     } else {
       const ents = entrancesOf(trip.origin.hit.buildingId);
-      if (ents.length === 0) return { error: "出発地の入口が登録されていません" as const };
+      if (ents.length === 0) return { error: T("出発地の入口が登録されていません") };
       startIds = ents.map((e) => e.properties.id);
     }
 
     /* 目的地の出入口すべて */
     const ents = entrancesOf(trip.dest.buildingId);
-    if (ents.length === 0) return { error: "目的地の入口が登録されていません" as const };
+    if (ents.length === 0) return { error: T("目的地の入口が登録されていません") };
 
     const goalIds = ents.map((e) => e.properties.id);
 
@@ -1884,7 +1899,7 @@ export default function Guide() {
       usedGraph = graph;
       outdoorFailed = true;
     }
-    if (!found) return { error: "経路が見つかりませんでした" as const };
+    if (!found) return { error: T("経路が見つかりませんでした") };
 
     const path = found.path;
     const startId = path[0];
@@ -1921,7 +1936,7 @@ export default function Guide() {
       inside,
       outdoorFailed,
     };
-  }, [data, graph, graphOut, avoidInside, trip, meNode, entrancesOf]);
+  }, [data, graph, graphOut, avoidInside, trip, meNode, entrancesOf, T]);
 
   /* ---------------- 到着判定 ---------------- */
 
@@ -2073,7 +2088,7 @@ export default function Guide() {
     if (!data) return [];
     return [...data.buildings.features]
       .map((f) => {
-        const original = f.properties.name || (f.properties.code ? `${f.properties.code}号館` : "");
+        const original = f.properties.name || (f.properties.code ? fill(T("{0}号館"), f.properties.code) : "");
         const mine = (custom.names[f.properties.tempId] ?? "").trim();
         return {
           f,
@@ -2085,7 +2100,7 @@ export default function Guide() {
       })
       .filter((x) => x.label)
       .sort((a, b) => compareOrder(a.key, b.key));
-  }, [data, custom.names]);
+  }, [data, custom.names, T]);
 
 
   /** お気に入りだけを、登録した順に並べたもの */
@@ -2365,8 +2380,8 @@ export default function Guide() {
       {/* 一番右上。表示のカスタマイズを開く */}
       <button
         onClick={() => setCustomOpen(true)}
-        aria-label="表示のカスタマイズ"
-        title="表示のカスタマイズ"
+        aria-label={T("表示のカスタマイズ")}
+        title={T("表示のカスタマイズ")}
         className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-base shadow-md transition hover:bg-white active:scale-90"
       >
         🎨
@@ -2387,7 +2402,7 @@ export default function Guide() {
         <div
           onClick={closeSplash}
           role="button"
-          aria-label="はじめる"
+          aria-label={T("はじめる")}
           className="fixed inset-0 z-50 cursor-pointer"
           style={{ animation: "kitFade 500ms ease-out" }}
         >
@@ -2520,7 +2535,7 @@ export default function Guide() {
             <>
               <span
                 className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white ${
-                  canViewCampusInfo(role) ? "bg-blue-600" : "bg-amber-500"
+                  campusOk ? "bg-blue-600" : "bg-amber-500"
                 }`}
               >
                 {email.slice(0, 1).toUpperCase()}
@@ -2562,14 +2577,14 @@ export default function Guide() {
             <span className="text-[11px] font-bold text-slate-500">{T("学内の情報")}</span>
             <button
               onClick={() => setSide(false)}
-              aria-label="閉じる"
+              aria-label={T("閉じる")}
               className="h-7 w-7 rounded-lg bg-slate-100 text-xs font-bold text-slate-600 transition hover:bg-slate-200"
             >
               ✕
             </button>
           </div>
           <div className="min-h-0 flex-1 overflow-hidden">
-            <CampusPanel role={role} onNeedLogin={() => setLogin(true)} lang={lang} />
+            <CampusPanel role={role} needCode={needCode} onNeedLogin={() => setLogin(true)} lang={lang} />
           </div>
 
           {/*
@@ -2721,8 +2736,8 @@ export default function Guide() {
         {/* お気に入り。案内と学内の情報のあいだに置く */}
         <button
           onClick={() => setFavPanel(true)}
-          aria-label="お気に入り"
-          title="お気に入り"
+          aria-label={T("お気に入り")}
+          title={T("お気に入り")}
           className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-lg shadow-md transition hover:bg-white active:scale-95"
         >
           <span className={favs.length ? "text-amber-500" : "text-slate-300"}>★</span>
@@ -2732,7 +2747,7 @@ export default function Guide() {
         <div className="flex items-start gap-2">
           <button
             onClick={() => setSide((v) => !v)}
-            aria-label="学内の情報"
+            aria-label={T("学内の情報")}
             className="flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-1 rounded-xl bg-white shadow-md transition hover:bg-white active:scale-95"
           >
             <span className={`block h-0.5 w-5 rounded-full bg-slate-700 transition ${side ? "translate-y-[6px] rotate-45" : ""}`} />
@@ -2839,8 +2854,8 @@ export default function Guide() {
                   押すと知らせを消し、取りにいくのもやめる */}
               <button
                 onClick={muteGeo}
-                aria-label="現在地を使わない"
-                title="現在地を使わない"
+                aria-label={T("現在地を使わない")}
+                title={T("現在地を使わない")}
                 className="-mt-0.5 shrink-0 rounded-full px-1.5 py-0.5 text-[13px] font-bold leading-none text-slate-400 hover:bg-slate-100 hover:text-slate-700 active:scale-90"
               >
                 ×
@@ -3283,7 +3298,7 @@ export default function Guide() {
             />
 
             {/* 教室は承認された人だけが見られる。未ログインには理由を伝える */}
-            {!canViewCampusInfo(role) && (
+            {!campusOk && (
               <p className="mt-2 rounded-xl bg-slate-100 p-2.5 text-[10px] leading-relaxed text-slate-500">
                 {T("いまは建物どうしの案内だけ使えます。")}
                 {T("教室（何号館の何階の何番）で探すには、")}
