@@ -8,6 +8,8 @@
  * 対応表に無い言葉は、そのまま日本語で出す（消えるより読めるほうがよい）。
  */
 
+import { EN_SCREENS } from "@/lib/i18nScreens";
+
 export type Lang = "ja" | "en";
 
 /** 覚えておく名前 */
@@ -1123,10 +1125,94 @@ for (const [k, v] of Object.entries(EN_PLACE)) PLACE_LOOSE[loose(k)] = v;
 const PLACE_BACK: Record<string, string> = {};
 for (const [k, v] of Object.entries(EN_PLACE)) PLACE_BACK[loose(v).toLowerCase()] = k;
 
-/** 画面の文言を訳す。対応表に無ければ日本語のまま返す */
+/** かな・漢字（言葉）。「・」「（」のような記号は入れない */
+const JA_WORD = /[ぁ-ゖァ-ヺー㐀-鿿]/;
+
+/** 記号だけの切れはしを、英語の記号に直すときの表 */
+const SYMBOL: Record<string, string> = {
+  "（": " (", "）": ")", "「": "“", "」": "”", "『": "“", "』": "”",
+  "：": ": ", "・": ", ", "、": ", ", "。": ". ", "！": "!", "？": "?", "　": " ", "〜": "–",
+};
+
+/**
+ * 画面の文言を訳す。対応表に無ければ日本語のまま返す。
+ *
+ * 対応表は二つ。地図の画面のぶん（EN）と、管理画面などのぶん（lib/i18nScreens.ts）。
+ * 「（{0}）」「：」のように言葉を含まない切れはしは、表に載せずに記号だけ直す。
+ */
 export function t(lang: Lang, ja: string): string {
-  if (lang === "ja") return ja;
-  return EN[ja] ?? ja;
+  // 表に無い値（undefined など）が来ても落とさない
+  if (lang === "ja" || typeof ja !== "string" || !ja) return ja;
+  const hit = EN[ja] ?? EN_SCREENS[ja];
+  if (hit !== undefined) return hit;
+  if (!JA_WORD.test(ja)) {
+    const s = ja.replace(/[（）「」『』：・、。！？　〜]/g, (c) => SYMBOL[c] ?? c);
+    return /^\s/.test(ja) ? s : s.trimStart();
+  }
+  return ja;
+}
+
+/**
+ * いまの言葉。部品の外にある関数（日付の書き方など）から使う。
+ * 描き直しは、言葉を切り替えたときに部品の側（useAdminT など）が起こす。
+ */
+export function currentLang(): Lang {
+  try {
+    return typeof window !== "undefined" && window.localStorage.getItem(LANG_KEY) === "en" ? "en" : "ja";
+  } catch {
+    return "ja";
+  }
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const WEEK_JA = "日月火水木金土";
+const WEEK_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const hm = (d: Date) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+
+/** 9月8日 ／ Sep 8 */
+export function monthDay(d: Date, lang: Lang = currentLang()): string {
+  return lang === "en" ? `${MONTHS[d.getMonth()]} ${d.getDate()}` : `${d.getMonth() + 1}月${d.getDate()}日`;
+}
+
+/** 9月8日 10:23 ／ Sep 8 10:23 */
+export function monthDayTime(d: Date, lang: Lang = currentLang()): string {
+  return `${monthDay(d, lang)} ${hm(d)}`;
+}
+
+/** 2026年9月8日 ／ Sep 8, 2026 */
+export function fullDate(d: Date, lang: Lang = currentLang()): string {
+  return lang === "en"
+    ? `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`
+    : `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+}
+
+/** 9月8日（月） ／ Mon, Sep 8。half なら「9月8日(月)」 */
+export function dayLabel(d: Date, lang: Lang = currentLang(), half = false): string {
+  if (lang === "en") return `${WEEK_EN[d.getDay()]}, ${monthDay(d, "en")}`;
+  const w = WEEK_JA[d.getDay()];
+  return `${monthDay(d, "ja")}${half ? `(${w})` : `（${w}）`}`;
+}
+
+/** 部品の外にある関数から訳すとき（言葉はいまの設定から読む） */
+export function tNow(ja: string): string {
+  return t(currentLang(), ja);
+}
+
+/** 月 ／ Mon（0 が日曜） */
+export function weekdayName(i: number, lang: Lang = currentLang()): string {
+  return lang === "en" ? WEEK_EN[i] : WEEK_JA[i];
+}
+
+/**
+ * 訳した文の「{0}」「{1}」… に、順に値を入れる。
+ * 英語で語順が変わっても、番号で入るので正しい場所に入る。
+ *   fill(T("{0}名を消しました"), 3) → 「3名を消しました」/「Deleted 3 people」
+ */
+export function fill(s: string, ...v: unknown[]): string {
+  return s.replace(/\{(\d+)\}/g, (_, i: string) => {
+    const x = v[Number(i)];
+    return x === null || x === undefined ? "" : String(x);
+  });
 }
 
 /**
