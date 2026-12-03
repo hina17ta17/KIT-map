@@ -43,6 +43,7 @@ import { AdminHeader, AdminMenu } from "@/components/AdminNav";
 import { useSiteGate } from "@/components/SiteGate";
 import { useAdminT } from "@/lib/adminLang";
 import { noteError, noteEvent } from "@/lib/note";
+import { progressOf, progressRank, STUCK_MINUTES, type Live, type Progress } from "@/lib/applyProgress";
 import {
   AFFILIATIONS,
   AFFILIATION_LABEL,
@@ -57,6 +58,7 @@ import {
   type Role,
 } from "@/lib/auth";
 import { soon } from "@/lib/soon";
+import { fill, monthDay, monthDayTime } from "@/lib/i18n";
 
 type Row = {
   id: string;
@@ -220,8 +222,7 @@ type NewsShowing = {
 
 /** 2026-09-09 → 9月9日 */
 function md(d: string): string {
-  const x = new Date(d);
-  return `${x.getMonth() + 1}月${x.getDate()}日`;
+  return monthDay(new Date(d));
 }
 
 /**
@@ -300,11 +301,11 @@ function NewsApprove({ t: T }: { t: (ja: string) => string }) {
     } catch (e) {
       setMsg(
         e instanceof Error
-          ? `${e.message}（base/04_news.sql をまだ入れていない場合は、先に入れてください）`
+          ? fill(T("{0}（base/04_news.sql をまだ入れていない場合は、先に入れてください）"), e.message)
           : String(e),
       );
     }
-  }, []);
+  }, [T]);
 
   useEffect(() => soon(load), [load]);
 
@@ -312,12 +313,12 @@ function NewsApprove({ t: T }: { t: (ja: string) => string }) {
     let why = "";
     if (!ok) {
       const v = window.prompt(
-        `「${n.title || n.url}」を断ります。${String.fromCharCode(10)}理由を書いてください（出した人に、そのまま出ます）`,
+        fill(T("「{0}」を断ります。{1}理由を書いてください（出した人に、そのまま出ます）"), n.title || n.url, String.fromCharCode(10)),
         "",
       );
       if (v === null) return;
       why = v;
-    } else if (!window.confirm(`「${n.title || n.url}」を出るようにします。よろしいですか？`)) {
+    } else if (!window.confirm(fill(T("「{0}」を出るようにします。よろしいですか？"), n.title || n.url))) {
       return;
     }
     setBusy(true);
@@ -332,7 +333,7 @@ function NewsApprove({ t: T }: { t: (ja: string) => string }) {
       setMsg(v.reason);
       await load();
     } catch (e) {
-      setMsg(e instanceof Error ? e.message : String(e));
+      setMsg(e instanceof Error ? T(e.message) : String(e));
     } finally {
       setBusy(false);
     }
@@ -348,13 +349,13 @@ function NewsApprove({ t: T }: { t: (ja: string) => string }) {
     let why = "";
     if (!ok) {
       const v = window.prompt(
-        `「${n.title || n.url}」の写真の差し替えを断ります。${String.fromCharCode(10)}理由を書いてください（出した人に、そのまま出ます）`,
+        fill(T("「{0}」の写真の差し替えを断ります。{1}理由を書いてください（出した人に、そのまま出ます）"), n.title || n.url, String.fromCharCode(10)),
         "",
       );
       if (v === null) return;
       why = v;
     } else if (
-      !window.confirm(`「${n.title || n.url}」の写真を、新しいものに入れ替えます。よろしいですか？`)
+      !window.confirm(fill(T("「{0}」の写真を、新しいものに入れ替えます。よろしいですか？"), n.title || n.url))
     ) {
       return;
     }
@@ -370,7 +371,7 @@ function NewsApprove({ t: T }: { t: (ja: string) => string }) {
       setMsg(v.reason);
       await load();
     } catch (e) {
-      setMsg(e instanceof Error ? e.message : String(e));
+      setMsg(e instanceof Error ? T(e.message) : String(e));
     } finally {
       setBusy(false);
     }
@@ -384,14 +385,14 @@ function NewsApprove({ t: T }: { t: (ja: string) => string }) {
     let why = "";
     if (!ok) {
       const v = window.prompt(
-        `「${n.title || n.url}」の延長を断ります。${String.fromCharCode(10)}理由を書いてください（出した人に、そのまま出ます）`,
+        fill(T("「{0}」の延長を断ります。{1}理由を書いてください（出した人に、そのまま出ます）"), n.title || n.url, String.fromCharCode(10)),
         "",
       );
       if (v === null) return;
       why = v;
     } else if (
       !window.confirm(
-        `「${n.title || n.url}」を ${md(n.next_from)}〜${md(n.next_to)} に延ばします。よろしいですか？`,
+        fill(T("「{0}」を {1}〜{2} に延ばします。よろしいですか？"), n.title || n.url, md(n.next_from), md(n.next_to)),
       )
     ) {
       return;
@@ -408,7 +409,7 @@ function NewsApprove({ t: T }: { t: (ja: string) => string }) {
       setMsg(v.reason);
       await load();
     } catch (e) {
-      setMsg(e instanceof Error ? e.message : String(e));
+      setMsg(e instanceof Error ? T(e.message) : String(e));
     } finally {
       setBusy(false);
     }
@@ -426,13 +427,13 @@ function NewsApprove({ t: T }: { t: (ja: string) => string }) {
       const v = data as { ok: boolean; reason: string };
       setMsg(
         v.ok
-          ? `「${n.title || n.url}」${T("を取り下げました。出した人の画面では「終了」になります。")}`
+          ? fill(T("「{0}」{1}"), n.title || n.url, T("を取り下げました。出した人の画面では「終了」になります。"))
           : v.reason,
       );
       setAskDrop(null);
       await load();
     } catch (e) {
-      setMsg(e instanceof Error ? e.message : String(e));
+      setMsg(e instanceof Error ? T(e.message) : String(e));
     } finally {
       setBusy(false);
     }
@@ -489,7 +490,7 @@ function NewsApprove({ t: T }: { t: (ja: string) => string }) {
                   <div className="mt-1 rounded-lg bg-slate-50 px-2 py-1 text-[10px] leading-relaxed text-slate-600">
                     {n.author_name || T("（名前なし）")}
                     <span className="ml-1.5 rounded bg-slate-200 px-1 py-0.5 text-[9px] font-bold text-slate-700">
-                      {ROLE_LABEL[n.author_role as Role] ?? n.author_role}
+                      {T(ROLE_LABEL[n.author_role as Role]) ?? n.author_role}
                     </span>
                     <br />
                     <span className="font-mono">{n.author_mail}</span>
@@ -580,7 +581,7 @@ function NewsApprove({ t: T }: { t: (ja: string) => string }) {
                   <div className="mt-1 rounded-lg bg-slate-50 px-2 py-1 text-[10px] leading-relaxed text-slate-600">
                     {n.author_name || T("（名前なし）")}
                     <span className="ml-1.5 rounded bg-slate-200 px-1 py-0.5 text-[9px] font-bold text-slate-700">
-                      {ROLE_LABEL[n.author_role as Role] ?? n.author_role}
+                      {T(ROLE_LABEL[n.author_role as Role]) ?? n.author_role}
                     </span>
                     <br />
                     <span className="font-mono">{n.author_mail}</span>
@@ -657,7 +658,7 @@ function NewsApprove({ t: T }: { t: (ja: string) => string }) {
                     <div className="mt-1 rounded-lg bg-slate-50 px-2 py-1 text-[10px] leading-relaxed text-slate-600">
                       {n.author_name || T("（名前なし）")}
                       <span className="ml-1.5 rounded bg-slate-200 px-1 py-0.5 text-[9px] font-bold text-slate-700">
-                        {ROLE_LABEL[n.author_role as Role] ?? n.author_role}
+                        {T(ROLE_LABEL[n.author_role as Role]) ?? n.author_role}
                       </span>
                       <br />
                       <span className="font-mono">{n.author_mail}</span>
@@ -748,7 +749,7 @@ function NewsApprove({ t: T }: { t: (ja: string) => string }) {
                         <div className="mt-1 rounded-lg bg-slate-50 px-2 py-1 text-[10px] leading-relaxed text-slate-600">
                           {n.author_name || T("（名前なし）")}
                           <span className="ml-1.5 rounded bg-slate-200 px-1 py-0.5 text-[9px] font-bold text-slate-700">
-                            {ROLE_LABEL[n.author_role as Role] ?? n.author_role}
+                            {T(ROLE_LABEL[n.author_role as Role]) ?? n.author_role}
                           </span>
                           <br />
                           <span className="font-mono">{n.author_mail}</span>
@@ -839,55 +840,14 @@ function NewsApprove({ t: T }: { t: (ja: string) => string }) {
   );
 }
 
-/**
- * その人が、申請のどこまで行ったか。
- *
- * ■ なぜ要るか
- *   一覧に出ていても、「情報を入れずに止まっている人」と
- *   「出しきって待っている人」の区別が付かなかった。
- *   どちらも同じ見た目なので、承認する側は一人ずつ開いて
- *   確かめるしかなかった。
- *
- * ■ 何で見分けるか
- *   段を覚えておく列は、別に持たせていない。持たせると、画面の
- *   進み方と食い違ったときに直しようがなくなる。
- *   いま在るもの（席・本人確認・入れた情報）から組み立てる。
+/*
+ * その人が申請のどこまで行ったか、kit-agent がどうしているかは
+ * lib/applyProgress.ts で決める（本人の申請の画面と同じ決まりで見る）。
  */
-function steps(r: Row): { label: string; done: boolean }[] {
-  const info =
-    r.full_name.trim() !== "" &&
-    (r.affiliation !== "student" || (r.grade > 0 && r.class_code.trim() !== ""));
-  return [
-    { label: "席をつくった", done: true },
-    { label: "本人確認", done: r.verified },
-    { label: "情報を入れた", done: info },
-    { label: "申請が出そろった", done: r.verified && info },
-  ];
-}
-
-/**
- * kit-agent がこの人を見たか。
- *
- *   done … 見終わっている（見たうえで、人に回ってきた）
- *   now  … いま見ている最中
- *   no   … まだ一度も見ていない
- *
- * 「まだ見ていない」のか「見たうえで回ってきた」のかで、
- * 次にすることが変わる。見終わっているのに権限が付いていない人は、
- * 名簿に載っていなかったか、身分が食い違ったということ。
- */
-function seenByAgent(r: Row): "done" | "now" | "no" {
-  if (r.auto_done_at) return "done";
-  if (r.auto_claimed_at) return "now";
-  return "no";
-}
 
 /** 2026-09-08T… → 9月8日 10:23 */
 function whenShort(iso: string): string {
-  const d = new Date(iso);
-  return `${d.getMonth() + 1}月${d.getDate()}日 ${String(d.getHours()).padStart(2, "0")}:${String(
-    d.getMinutes(),
-  ).padStart(2, "0")}`;
+  return monthDayTime(new Date(iso));
 }
 
 
@@ -903,6 +863,13 @@ export default function AdminPage() {
    */
   const [codeOk, setCodeOk] = useState(false);
   const [rows, setRows] = useState<Row[]>([]);
+  /**
+   * 承認待ちの人の実体（認証アプリが本当に登録されているか・最後の段を済ませたか）。
+   * データベースが古くて訊けないときは null。そのときは印（verified）で見る。
+   */
+  const [live, setLive] = useState<Map<string, Live> | null>(null);
+  /** 一覧を読み込んだ時刻。kit-agent が止まっていないかを見るのに使う */
+  const [loadedAt, setLoadedAt] = useState(0);
   const [loading, setLoading] = useState(true);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -999,6 +966,25 @@ export default function AdminPage() {
       // 列を並べずに取る。010 を流す前でも落ちないようにするため
       const { data } = await supabase.from("profiles").select("*").order("created_at");
       setRows((data as Row[]) ?? []);
+      /*
+       * 本人確認とパスワードの段は、印や控えではなく実体を訊く（base/01_core.sql の 01-11）。
+       * まだ貼っていないデータベースでは訊けないので、印で見る（分からない段は「？」）。
+       */
+      try {
+        const { data: pg, error: pe } = await supabase.rpc("application_progress");
+        if (pe) throw pe;
+        setLive(
+          new Map(
+            ((pg ?? []) as ({ id: string } & Live)[]).map((x) => [
+              x.id,
+              { has_totp: x.has_totp === true, pw_set: x.pw_set ?? null },
+            ]),
+          ),
+        );
+      } catch {
+        setLive(null);
+      }
+      setLoadedAt(Date.now());
     }
     setLoading(false);
   }, []);
@@ -1038,7 +1024,7 @@ export default function AdminPage() {
       const who = rows.find((x) => x.id === id);
       setMsg({
         kind: "ok",
-        text: `${who?.full_name || who?.email || ""} の身分を「${AFFILIATION_LABEL[a]}」にしました`,
+        text: fill(T("{0} の身分を「{1}」にしました"), who?.full_name || who?.email || "", T(AFFILIATION_LABEL[a])),
       });
     } catch (e) {
       setMsg({
@@ -1046,7 +1032,7 @@ export default function AdminPage() {
         text:
           e instanceof Error
             ? e.message +
-              "（supabase/migrations/016_affiliation.sql をまだ入れていない場合は、先に入れてください）"
+              T("（supabase/migrations/016_affiliation.sql をまだ入れていない場合は、先に入れてください）")
             : String(e),
       });
     } finally {
@@ -1081,26 +1067,26 @@ export default function AdminPage() {
     const names = targets.map((r) => r.full_name || r.email).slice(0, 12);
     const first = window.confirm(
       [
-        `選んだ身分の ${targets.length} 名を消します。`,
+        fill(T("選んだ身分の {0} 名を消します。"), targets.length),
         "",
         ...pickedRoles.map(
-          (r) => `  ・${ROLE_LABEL[r]}（${targets.filter((x) => x.role === r).length} 名）`,
+          (r) => fill(T("  ・{0}（{1} 名）"), T(ROLE_LABEL[r]), targets.filter((x) => x.role === r).length),
         ),
         "",
-        "この人たちから、次のものが消えます。",
-        "  ・ログイン中の状態",
-        "  ・パスワード",
-        "  ・本人確認（認証アプリ）",
-        "  ・氏名・学年・学科・クラス・名列番号",
-        "  ・承認した権限",
+        T("この人たちから、次のものが消えます。"),
+        T("  ・ログイン中の状態"),
+        T("  ・パスワード"),
+        T("  ・本人確認（認証アプリ）"),
+        T("  ・氏名・学年・学科・クラス・名列番号"),
+        T("  ・承認した権限"),
         "",
         ...names.map((n) => "  " + n),
-        targets.length > names.length ? `  ほか ${targets.length - names.length} 名` : "",
+        targets.length > names.length ? fill(T("  ほか {0} 名"), targets.length - names.length) : "",
         "",
-        "副管理者（2.1・2.2）と管理者、そしてあなた自身は残ります。",
-        "申請の最初からやり直しになります。元には戻せません。",
+        T("副管理者（2.1・2.2）と管理者、そしてあなた自身は残ります。"),
+        T("申請の最初からやり直しになります。元には戻せません。"),
         "",
-        "続けますか？",
+        T("続けますか？"),
       ]
         .filter((s) => s !== "")
         .join("\n"),
@@ -1109,9 +1095,9 @@ export default function AdminPage() {
 
     const second = window.confirm(
       [
-        `本当に実行しますか？（${targets.length} 名が消えます）`,
+        fill(T("本当に実行しますか？（{0} 名が消えます）"), targets.length),
         "",
-        "これが最後の確認です。押すと元に戻せません。",
+        T("これが最後の確認です。押すと元に戻せません。"),
       ].join("\n"),
     );
     if (!second) return;
@@ -1127,13 +1113,13 @@ export default function AdminPage() {
       setPickedRoles([]);
       setOpen(null);
       await load();
-      setMsg({ kind: "ok", text: `${data ?? 0} 名を消しました。` });
+      setMsg({ kind: "ok", text: fill(T("{0} 名を消しました。"), data ?? 0) });
     } catch (e) {
       setMsg({
         kind: "err",
         text:
           e instanceof Error
-            ? e.message + "（base/01_core.sql をまだ入れ直していない場合は、先に入れてください）"
+            ? e.message + T("（base/01_core.sql をまだ入れ直していない場合は、先に入れてください）")
             : String(e),
       });
     } finally {
@@ -1163,13 +1149,13 @@ export default function AdminPage() {
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/01_core.sql をまだ入れていない場合は、先に入れてください）`
+            ? fill(T("{0}（base/01_core.sql をまだ入れていない場合は、先に入れてください）"), e.message)
             : String(e),
       });
     } finally {
       setSeatBusy(false);
     }
-  }, []);
+  }, [T]);
 
   /*
    * 席の欄を開いたときだけ読む。
@@ -1194,23 +1180,23 @@ export default function AdminPage() {
     if (
       !window.confirm(
         [
-          `${label}を消します。`,
+          fill(T("{0}を消します。"), label),
           "",
-          "消えるもの",
-          "  ・ログインの席そのもの",
-          "  ・パスワード・本人確認（認証アプリ）",
-          "  ・氏名・学年・学科・クラス・名列番号",
-          "  ・承認した権限",
+          T("消えるもの"),
+          T("  ・ログインの席そのもの"),
+          T("  ・パスワード・本人確認（認証アプリ）"),
+          T("  ・氏名・学年・学科・クラス・名列番号"),
+          T("  ・承認した権限"),
           "",
-          "申請の最初からやり直しになります。元には戻せません。",
-          "副管理者（2.1・2.2）と管理者、あなた自身は消えません。",
+          T("申請の最初からやり直しになります。元には戻せません。"),
+          T("副管理者（2.1・2.2）と管理者、あなた自身は消えません。"),
           "",
-          "続けますか？",
+          T("続けますか？"),
         ].join(BR),
       )
     )
       return;
-    if (!window.confirm(`本当に消しますか？（${label}）${BR}${BR}これが最後の確認です。`)) return;
+    if (!window.confirm(fill(T("本当に消しますか？（{0}）{1}{2}これが最後の確認です。"), label, BR, BR))) return;
 
     setBusy(true);
     try {
@@ -1220,7 +1206,7 @@ export default function AdminPage() {
         p_password: password || null,
       });
       if (error) throw error;
-      setMsg({ kind: "ok", text: `${data ?? 0} 席を消しました。` });
+      setMsg({ kind: "ok", text: fill(T("{0} 席を消しました。"), data ?? 0) });
       await load();
       await loadSeats(seatQ.trim());
     } catch (e) {
@@ -1228,7 +1214,7 @@ export default function AdminPage() {
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/01_core.sql をまだ入れていない場合は、先に入れてください）`
+            ? fill(T("{0}（base/01_core.sql をまだ入れていない場合は、先に入れてください）"), e.message)
             : String(e),
       });
     } finally {
@@ -1252,18 +1238,18 @@ export default function AdminPage() {
     if (
       !window.confirm(
         [
-          `申請してきた人 ${ids.length} 名を、まとめて消します。`,
+          fill(T("申請してきた人 {0} 名を、まとめて消します。"), ids.length),
           "",
-          "この人たちは、申請の最初からやり直しになります。",
-          "すでに権限の付いている人には触れません。",
-          "元には戻せません。",
+          T("この人たちは、申請の最初からやり直しになります。"),
+          T("すでに権限の付いている人には触れません。"),
+          T("元には戻せません。"),
           "",
-          "続けますか？",
+          T("続けますか？"),
         ].join(BR),
       )
     )
       return;
-    if (!window.confirm(`本当に ${ids.length} 名を消しますか？${BR}${BR}これが最後の確認です。`))
+    if (!window.confirm(fill(T("本当に {0} 名を消しますか？{1}{2}これが最後の確認です。"), ids.length, BR, BR)))
       return;
 
     setBusy(true);
@@ -1276,9 +1262,9 @@ export default function AdminPage() {
       setPicked([]);
       setOpen(null);
       await load();
-      setMsg({ kind: "ok", text: `${data ?? 0} 名を消しました。` });
+      setMsg({ kind: "ok", text: fill(T("{0} 名を消しました。"), data ?? 0) });
     } catch (e) {
-      setMsg({ kind: "err", text: e instanceof Error ? e.message : String(e) });
+      setMsg({ kind: "err", text: e instanceof Error ? T(e.message) : String(e) });
     } finally {
       setBusy(false);
     }
@@ -1299,23 +1285,23 @@ export default function AdminPage() {
     if (
       !window.confirm(
         [
-          `${who} を消します。`,
+          fill(T("{0} を消します。"), who),
           "",
-          "この人から、次のものが消えます。",
-          "  ・ログイン中の状態",
-          "  ・パスワード",
-          "  ・本人確認（認証アプリ）",
-          "  ・氏名・学年・学科・クラス・名列番号",
-          "  ・承認した権限",
+          T("この人から、次のものが消えます。"),
+          T("  ・ログイン中の状態"),
+          T("  ・パスワード"),
+          T("  ・本人確認（認証アプリ）"),
+          T("  ・氏名・学年・学科・クラス・名列番号"),
+          T("  ・承認した権限"),
           "",
-          "申請の最初からやり直しになります。元には戻せません。",
+          T("申請の最初からやり直しになります。元には戻せません。"),
           "",
-          "続けますか？",
+          T("続けますか？"),
         ].join(BR),
       )
     )
       return;
-    if (!window.confirm(`本当に ${who} を消しますか？${BR}${BR}これが最後の確認です。`)) return;
+    if (!window.confirm(fill(T("本当に {0} を消しますか？{1}{2}これが最後の確認です。"), who, BR, BR))) return;
 
     setBusy(true);
     try {
@@ -1329,11 +1315,11 @@ export default function AdminPage() {
       await load();
       setMsg(
         (data as number) > 0
-          ? { kind: "ok", text: `${who} を消しました。申請からやり直しになります。` }
-          : { kind: "err", text: `${who} は消せませんでした（いちばん上の権限の人か、あなた自身です）` },
+          ? { kind: "ok", text: fill(T("{0} を消しました。申請からやり直しになります。"), who) }
+          : { kind: "err", text: fill(T("{0} は消せませんでした（いちばん上の権限の人か、あなた自身です）"), who) },
       );
     } catch (e) {
-      setMsg({ kind: "err", text: e instanceof Error ? e.message : String(e) });
+      setMsg({ kind: "err", text: e instanceof Error ? T(e.message) : String(e) });
     } finally {
       setBusy(false);
     }
@@ -1359,21 +1345,21 @@ export default function AdminPage() {
 
     const first = window.confirm(
       [
-        `印を付けた ${picked.length} 名を消します。`,
+        fill(T("印を付けた {0} 名を消します。"), picked.length),
         "",
         ...names.map((n) => "  ・" + n),
-        picked.length > names.length ? `  ほか ${picked.length - names.length} 名` : "",
+        picked.length > names.length ? fill(T("  ほか {0} 名"), picked.length - names.length) : "",
         "",
-        "この人たちから、次のものが消えます。",
-        "  ・ログイン中の状態",
-        "  ・パスワード",
-        "  ・本人確認（認証アプリ）",
-        "  ・氏名・学年・クラス・名列番号",
-        "  ・承認した権限",
+        T("この人たちから、次のものが消えます。"),
+        T("  ・ログイン中の状態"),
+        T("  ・パスワード"),
+        T("  ・本人確認（認証アプリ）"),
+        T("  ・氏名・学年・クラス・名列番号"),
+        T("  ・承認した権限"),
         "",
-        "申請の最初からやり直しになります。元には戻せません。",
+        T("申請の最初からやり直しになります。元には戻せません。"),
         "",
-        "続けますか？",
+        T("続けますか？"),
       ]
         .filter((s) => s !== "")
         .join("\n"),
@@ -1382,9 +1368,9 @@ export default function AdminPage() {
 
     const second = window.confirm(
       [
-        `本当に実行しますか？（${picked.length} 名が消えます）`,
+        fill(T("本当に実行しますか？（{0} 名が消えます）"), picked.length),
         "",
-        "これが最後の確認です。押すと元に戻せません。",
+        T("これが最後の確認です。押すと元に戻せません。"),
       ].join("\n"),
     );
     if (!second) return;
@@ -1399,14 +1385,14 @@ export default function AdminPage() {
       setPicked([]);
       setOpen(null);
       await load();
-      setMsg({ kind: "ok", text: `${data ?? 0} 名を消しました。` });
+      setMsg({ kind: "ok", text: fill(T("{0} 名を消しました。"), data ?? 0) });
     } catch (e) {
       setMsg({
         kind: "err",
         text:
           e instanceof Error
             ? e.message +
-              "（supabase/migrations/015_feedback_and_pick_reset.sql をまだ入れていない場合は、先に入れてください）"
+              T("（supabase/migrations/015_feedback_and_pick_reset.sql をまだ入れていない場合は、先に入れてください）")
             : String(e),
       });
     } finally {
@@ -1433,26 +1419,34 @@ export default function AdminPage() {
    * 教授とその他の人には、そもそも訊いていない。全員に求めると、
    * その人たちは何を書いても申請の一覧に出てこないまま止まる。
    */
-  const isApplied = (r: Row) =>
-    r.verified &&
-    ((r.affiliation ?? "student") !== "student" ||
-      (!!r.grade && !!r.class_code && !!r.seat_no));
-
-  /**
+  /*
+   * ★本人の申請の画面と同じ決まりで見る（lib/applyProgress.ts）
+   *   前はここだけ別の決まりで、本人確認は印、情報は学年・学科・名列番号だけを
+   *   見ていた。そのため、認証アプリを外した人や、クラス・8桁の番号が空の人も
+   *   「済み」に見えた。最後の段（パスワード）はそもそも見えていなかった。
+   */
+  /*
    * 申請してきた人。まだ権限が付いていない人を、全員ここに出す。
    *
    * 以前は「本人確認と所属が済んだ人」だけを出し、途中の人は別の欄にしていた。
    * 申請したはずの人が見当たらず、届いていないように見えるので一つにした。
-   * 承認できるかどうかは、その人の行で見分ける（isApplied）。
+   * 承認できるかどうかは、その人の行で見分ける（ready）。
    *
    * 出そろった人を上に置く。下へ行くほど、まだ待つ人になる。
+   * waiting は、そのうちまだ手続きの途中の人（数を出すのに使う）。
    */
-  const news = useMemo(() => {
+  const { progress, news, waiting } = useMemo(() => {
+    const m = new Map<string, Progress>();
     const p = listed.filter((r) => r.role === "pending");
-    return [...p].sort((a, b) => Number(isApplied(b)) - Number(isApplied(a)));
-  }, [listed]);
-  /** そのうち、まだ手続きの途中の人。数を出すのに使う */
-  const waiting = useMemo(() => news.filter((r) => !isApplied(r)), [news]);
+    for (const r of p) m.set(r.id, progressOf(r, live ? (live.get(r.id) ?? null) : null, loadedAt));
+    const rank = (r: Row) => progressRank(m.get(r.id)!);
+    const sorted = [...p].sort((a, b) => rank(b) - rank(a));
+    return { progress: m, news: sorted, waiting: sorted.filter((r) => !m.get(r.id)!.ready) };
+  }, [listed, live, loadedAt]);
+  const prog = (r: Row): Progress => progress.get(r.id) ?? progressOf(r, null, loadedAt);
+  /** 承認してよいか。本人確認（実体）と大学の情報がそろっている */
+  const isApplied = (r: Row) => prog(r).ready;
+
   const existing = useMemo(() => listed.filter((r) => r.role !== "pending"), [listed]);
 
   /**
@@ -1495,10 +1489,28 @@ export default function AdminPage() {
    * その人の欄からは一人ぶん、下のボタンからは印を付けた人ぶんを渡す。
    * 手順は同じなので一本にしてある。
    */
-  const apply = async (role: Role, ids: string[]) => {
+  const apply = async (role: Role, picked0: string[]) => {
+    let ids = picked0;
     setMsg(null);
     if (ids.length === 0) {
       setMsg({ kind: "err", text: T("誰も選ばれていません") });
+      return;
+    }
+    /*
+     * 印は手続きの途中の人にも付けられる（リセットのため）。
+     * 権限を付けるときは、その人たちを外す。データベース（set_roles）も、
+     * 本人確認の済んでいない人には付けさせない。
+     */
+    const skipped =
+      role === "pending"
+        ? []
+        : ids.filter((id) => {
+            const r = rows.find((x) => x.id === id);
+            return !!r && r.role === "pending" && !isApplied(r);
+          });
+    ids = ids.filter((id) => !skipped.includes(id));
+    if (ids.length === 0) {
+      setMsg({ kind: "err", text: T("印を付けた人は、まだ手続きの途中です。権限は付けられません") });
       return;
     }
     setBusy(true);
@@ -1516,12 +1528,17 @@ export default function AdminPage() {
       await load();
       setMsg({
         kind: "ok",
-        text: one
-          ? `${one.full_name || one.email} を「${ROLE_LABEL[role]}」にしました`
-          : `${data ?? 0}名を「${ROLE_LABEL[role]}」にしました`,
+        text:
+          (one
+            ? T("{who} を「{role}」にしました").replace("{who}", one.full_name || one.email)
+            : T("{n}名を「{role}」にしました").replace("{n}", String(data ?? 0))
+          ).replace("{role}", T(ROLE_LABEL[role])) +
+          (skipped.length > 0
+            ? T("（手続きの途中の {n}名は外しました）").replace("{n}", String(skipped.length))
+            : ""),
       });
     } catch (e) {
-      setMsg({ kind: "err", text: e instanceof Error ? e.message : "変更できませんでした" });
+      setMsg({ kind: "err", text: e instanceof Error ? T(e.message) : T("変更できませんでした") });
     } finally {
       setBusy(false);
     }
@@ -1547,7 +1564,7 @@ export default function AdminPage() {
       <Shell>
         {/* どの権限なら使えるのかは書かない。上に誰か居ることが分かってしまう */}
         <p className="text-sm text-slate-700">{T("この画面は、いまの権限では使えません。")}</p>
-        <p className="mt-1 text-xs text-slate-500">現在の権限：{ROLE_LABEL[myRole]}</p>
+        <p className="mt-1 text-xs text-slate-500">{fill(T("現在の権限：{0}"), T(ROLE_LABEL[myRole]))}</p>
         <Link href="/" className="mt-3 inline-block text-sm font-bold text-blue-600">{T("地図へ戻る")}</Link>
       </Shell>
     );
@@ -1572,9 +1589,9 @@ export default function AdminPage() {
       {/* 申請してきた人 / 既存 */}
       <div className="mb-3 flex gap-1 rounded-xl bg-slate-100 p-1">
         {([
-          ["new", `${T("申請してきた人")}（${news.length}）`],
-          ["seats", `${T("席")}（${seats.length}）`],
-          ["existing", `${T("既存")}（${existing.length}）`],
+          ["new", fill(T("{0}（{1}）"), T("申請してきた人"), news.length)],
+          ["seats", fill(T("{0}（{1}）"), T("席"), seats.length)],
+          ["existing", fill(T("{0}（{1}）"), T("既存"), existing.length)],
         ] as const).map(([id, label]) => (
           <button
             key={id}
@@ -1623,7 +1640,7 @@ export default function AdminPage() {
                 disabled={busy}
                 className="flex-1 rounded-lg bg-red-600 px-2 py-2 text-[11px] font-bold text-white transition hover:bg-red-700 disabled:bg-slate-300"
               >
-                {T("印を付けた")} {picked.length} {T("名を消す")}
+                {fill(T("印を付けた {0} 名を消す"), picked.length)}
               </button>
             )}
             <button
@@ -1631,7 +1648,7 @@ export default function AdminPage() {
               disabled={busy}
               className="flex-1 rounded-lg bg-red-700 px-2 py-2 text-[11px] font-bold text-white transition hover:bg-red-800 disabled:bg-slate-300"
             >
-              {busy ? T("処理中…") : `${T("申請してきた人")} ${news.length} ${T("名をすべて消す")}`}
+              {busy ? T("処理中…") : fill(T("申請してきた人 {0} 名をすべて消す"), news.length)}
             </button>
           </div>
         </div>
@@ -1643,12 +1660,12 @@ export default function AdminPage() {
           {T("この中の")}
           <b>
             {waiting.length}
-            {T("名は、まだ本人確認か所属の記入が済んでいません")}
+            {T("名は、まだ本人確認か大学の情報の記入が済んでいません")}
           </b>
           。
           <br />
           {T("本人だと確かめられていないので、その人には権限を付けられません。")}
-          {T("本人が Microsoft Authenticator で本人確認を済ませ、所属を入れると承認できるようになります。")}
+          {T("本人が Microsoft Authenticator で本人確認を済ませ、大学の情報を入れると承認できるようになります。")}
         </div>
       )}
 
@@ -1673,7 +1690,7 @@ export default function AdminPage() {
               className="w-full rounded-lg bg-white px-3 py-2 text-xs outline-none ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500"
             />
             <Filter
-              label="身分"
+              label={T("身分")}
               value={sAff}
               onPick={(v) => {
                 setSAff(v);
@@ -1686,19 +1703,19 @@ export default function AdminPage() {
                   setSClassNo(null);
                 }
               }}
-              options={AFFILIATIONS.map((a) => [a.id, a.label])}
+              options={AFFILIATIONS.map((a) => [a.id, T(a.label)])}
             />
             {sAff !== "other" && sAff !== "teacher" && (
               <Filter
-                label="学年"
+                label={T("学年")}
                 value={sGrade}
                 onPick={setSGrade}
-                options={GRADES.map((g) => [g, g + "年"])}
+                options={GRADES.map((g) => [g, fill(T("{0}年"), g)])}
               />
             )}
             {sAff !== "other" && (
               <Filter
-                label="学科"
+                label={T("学科")}
                 value={sClass}
                 onPick={setSClass}
                 options={CLASS_CODES.map((c) => [c.code, c.code])}
@@ -1706,7 +1723,7 @@ export default function AdminPage() {
             )}
             {sAff !== "other" && sAff !== "teacher" && (
               <Filter
-                label="クラス"
+                label={T("クラス")}
                 value={sClassNo}
                 onPick={setSClassNo}
                 options={CLASS_NOS.map((n) => [n, String(n)])}
@@ -1725,7 +1742,7 @@ export default function AdminPage() {
             )}
             {picked.length > 0 && (
               <button
-                onClick={() => void removeSeats(picked, false, "印を付けた " + picked.length + " 席")}
+                onClick={() => void removeSeats(picked, false, T("印を付けた ") + picked.length + T(" 席"))}
                 disabled={busy}
                 className="ml-auto rounded-lg bg-red-600 px-2.5 py-1.5 text-[10px] font-bold text-white transition hover:bg-red-700 disabled:bg-slate-300"
               >
@@ -1772,7 +1789,7 @@ export default function AdminPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-1.5">
                       <span className="truncate text-sm font-semibold text-slate-900">
-                        {st.full_name || "（氏名未記入）"}
+                        {st.full_name || T("（氏名未記入）")}
                       </span>
                       <span
                         className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold ${
@@ -1789,18 +1806,19 @@ export default function AdminPage() {
                     <div className="truncate font-mono text-[11px] text-slate-500">{st.email}</div>
                     <div className="mt-0.5 flex flex-wrap gap-x-2 text-[10px] text-slate-500">
                       {st.affiliation && st.affiliation !== "student" && (
-                        <span>{AFFILIATION_LABEL[st.affiliation as Affiliation]}</span>
+                        <span>{T(AFFILIATION_LABEL[st.affiliation as Affiliation])}</span>
                       )}
-                      {st.grade ? <span>{st.grade}年</span> : null}
+                      {st.grade ? <span>{fill(T("{0}年"), st.grade)}</span> : null}
                       {st.class_code && <span>{st.class_code}</span>}
-                      {st.class_no ? <span>クラス{st.class_no}</span> : null}
-                      {st.seat_no ? <span>{st.seat_no}番</span> : null}
+                      {st.class_no ? <span>{fill(T("クラス{0}"), st.class_no)}</span> : null}
+                      {st.seat_no ? <span>{fill(T("{0}番"), st.seat_no)}</span> : null}
                       {st.has_profile && (
                         <span className="font-bold text-slate-600">
-                          {ROLE_LABEL[st.role as Role] ?? st.role}
+                          {T(ROLE_LABEL[st.role as Role]) ?? st.role}
                         </span>
                       )}
-                      {!st.verified && st.has_profile && (
+                      {st.has_profile &&
+                        !(st.role === "pending" && live?.has(st.id) ? live.get(st.id)!.has_totp : st.verified) && (
                         <span className="text-red-600">{T("本人確認まだ")}</span>
                       )}
                     </div>
@@ -1814,7 +1832,7 @@ export default function AdminPage() {
 
                   <button
                     onClick={() =>
-                      void removeSeats([st.id], false, (st.full_name || st.email) + " の席")
+                      void removeSeats([st.id], false, (st.full_name || st.email) + T(" の席"))
                     }
                     disabled={busy}
                     className="shrink-0 rounded-lg bg-white px-2 py-1.5 text-[10px] font-bold text-red-600 shadow-sm transition hover:bg-red-50 active:scale-95 disabled:text-slate-300"
@@ -1840,7 +1858,7 @@ export default function AdminPage() {
               <b>{T("副管理者（2.1・2.2）と管理者、そしてあなた自身は残ります。")}</b>
             </p>
             <button
-              onClick={() => void removeSeats([], true, "すべての席（" + seats.length + " 席）")}
+              onClick={() => void removeSeats([], true, T("すべての席（") + seats.length + T(" 席）"))}
               disabled={busy}
               className="mt-2 w-full rounded-lg bg-red-700 px-2 py-2.5 text-xs font-bold text-white transition hover:bg-red-800 active:scale-95 disabled:bg-slate-300"
             >
@@ -1864,7 +1882,7 @@ export default function AdminPage() {
               その他 何も無い
           */}
           <Filter
-            label="身分"
+            label={T("身分")}
             value={fAff}
             onPick={(v) => {
               setFAff(v);
@@ -1879,20 +1897,20 @@ export default function AdminPage() {
                 setFClassNo(null);
               }
             }}
-            options={AFFILIATIONS.map((a) => [a.id, a.label])}
+            options={AFFILIATIONS.map((a) => [a.id, T(a.label)])}
           />
 
           {fAff !== "other" && fAff !== "teacher" && (
             <Filter
-              label="学年"
+              label={T("学年")}
               value={fGrade}
               onPick={setFGrade}
-              options={GRADES.map((g) => [g, `${g}年`])}
+              options={GRADES.map((g) => [g, fill(T("{0}年"), g)])}
             />
           )}
           {fAff !== "other" && (
             <Filter
-              label={fAff === "teacher" ? "担当学科" : "学科"}
+              label={fAff === "teacher" ? T("担当学科") : T("学科")}
               value={fClass}
               onPick={setFClass}
               options={CLASS_CODES.map((c) => [c.code, c.code])}
@@ -1900,7 +1918,7 @@ export default function AdminPage() {
           )}
           {fAff !== "other" && fAff !== "teacher" && (
             <Filter
-              label="クラス"
+              label={T("クラス")}
               value={fClassNo}
               onPick={setFClassNo}
               options={CLASS_NOS.map((n) => [n, String(n)])}
@@ -1966,7 +1984,7 @@ export default function AdminPage() {
                 */}
                 <button
                   onClick={() => setPicked((p) => (on ? p.filter((x) => x !== r.id) : [...p, r.id]))}
-                  aria-label={on ? "印を外す" : "印を付ける"}
+                  aria-label={on ? T("印を外す") : T("印を付ける")}
                   className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[11px] font-bold transition active:scale-90 ${
                     on ? "bg-blue-600 text-white" : "bg-white text-transparent ring-1 ring-slate-300"
                   }`}
@@ -1986,22 +2004,20 @@ export default function AdminPage() {
                   className="min-w-0 flex-1 text-left"
                 >
                   <span className="block truncate text-sm font-semibold text-slate-900">
-                    {r.full_name || "（氏名未記入）"}
+                    {r.full_name || T("（氏名未記入）")}
                     {/*
                       メール確認の印は出さない。このアプリはメールを一通も
                       送らないので、全員が「未確認」のままになり、意味を持たない。
                       本人確認は認証アプリのほうで見る。
                     */}
-                    {!r.verified && (
+                    {r.role === "pending" && !prog(r).mfa && (
                       <span className="ml-1.5 rounded bg-red-100 px-1 py-0.5 text-[9px] font-bold text-red-700">
                         {T("本人確認まだ")}
                       </span>
                     )}
-                    {r.verified &&
-                      (r.affiliation ?? "student") === "student" &&
-                      !(r.grade && r.class_code && r.seat_no) && (
+                    {r.role === "pending" && prog(r).mfa && !prog(r).info && (
                       <span className="ml-1.5 rounded bg-amber-100 px-1 py-0.5 text-[9px] font-bold text-amber-800">
-                        {T("所属まだ")}
+                        {T("情報まだ")}
                       </span>
                     )}
                   </span>
@@ -2013,14 +2029,14 @@ export default function AdminPage() {
                     */}
                     {r.affiliation && r.affiliation !== "student" && (
                       <span className="mr-2 rounded bg-indigo-100 px-1 py-0.5 font-bold text-indigo-800">
-                        {AFFILIATION_LABEL[r.affiliation]}
+                        {T(AFFILIATION_LABEL[r.affiliation])}
                       </span>
                     )}
-                    {r.grade ? `${r.grade}年 ` : ""}
+                    {r.grade ? fill(T("{0}年 "), r.grade) : ""}
                     {r.class_code}
                     {/* クラス（1〜10）。入れていない人には出さない */}
                     {r.class_no ? `-${r.class_no}` : ""}
-                    {r.seat_no ? ` ${r.seat_no}番` : r.group_no ? `-${r.group_no}` : ""}
+                    {r.seat_no ? fill(T(" {0}番"), r.seat_no) : r.group_no ? `-${r.group_no}` : ""}
                     {/* 教授の担当学科。学生には無い */}
                     {(r.dept_codes ?? []).length > 0 && (
                       <span className="ml-2 text-slate-500">
@@ -2028,7 +2044,7 @@ export default function AdminPage() {
                       </span>
                     )}
                     <span className="ml-2 rounded bg-slate-200 px-1 py-0.5 font-bold text-slate-700">
-                      {SHORT[r.role]}
+                      {T(SHORT[r.role])}
                     </span>
                   </span>
 
@@ -2042,42 +2058,70 @@ export default function AdminPage() {
                   */}
                   {r.role === "pending" && (
                     <span className="mt-1 flex flex-wrap items-center gap-1">
-                      {steps(r).map((st, i) => (
+                      {prog(r).steps.map((st, i) => (
                         <span
                           key={st.label}
+                          title={st.done === null ? T("データベースから分かりません") : undefined}
                           className={`rounded px-1.5 py-0.5 text-[9px] font-bold ${
-                            st.done
+                            st.done === true
                               ? "bg-emerald-100 text-emerald-800"
-                              : "bg-slate-100 text-slate-400"
+                              : st.done === null
+                                ? "bg-slate-100 text-slate-500 ring-1 ring-dashed ring-slate-300"
+                                : "bg-slate-100 text-slate-400"
                           }`}
                         >
                           {i + 1}. {T(st.label)}
+                          {st.done === null ? " ?" : ""}
                         </span>
                       ))}
 
                       {/*
-                        kit-agent が見たかどうか。
+                        kit-agent がどうしているか（lib/applyProgress.ts の AgentState）。
 
-                        見たのに権限が付いていない、という人がいる。
-                        名簿に載っていなかった、身分が食い違った——
-                        そういうときは人が決めることになる。
-                        「まだ見ていない」のか「見たうえで回ってきた」のかで、
-                        次にすることが変わるので、そこを分ける。
+                        見たのに権限が付いていない人は、名簿に載っていなかったか、
+                        身分が食い違った。そういうときは人が決める。
+                        本人確認の前は名簿と照らさないので、「待っています」と出す。
                       */}
-                      {seenByAgent(r) === "done" && (
+                      {prog(r).agent === "done" && (
                         <span className="rounded bg-blue-100 px-1.5 py-0.5 text-[9px] font-bold text-blue-800">
                           {T("kit-agent が確認しました")}
                           {r.auto_done_at ? `（${whenShort(r.auto_done_at)}）` : ""}
                         </span>
                       )}
-                      {seenByAgent(r) === "now" && (
+                      {prog(r).agent === "now" && (
                         <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-900">
                           {T("kit-agent が確認しています")}
                         </span>
                       )}
-                      {seenByAgent(r) === "no" && (
+                      {prog(r).agent === "stuck" && (
+                        <span className="rounded bg-orange-100 px-1.5 py-0.5 text-[9px] font-bold text-orange-900">
+                          {T("kit-agent が途中で止まりました（{n}分たつと見直します）").replace("{n}", String(STUCK_MINUTES))}
+                        </span>
+                      )}
+                      {prog(r).agent === "wait-mfa" && (
+                        <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
+                          {T("kit-agent は本人確認を待っています")}
+                        </span>
+                      )}
+                      {prog(r).agent === "wait-info" && (
+                        <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
+                          {T("kit-agent は情報がそろうのを待っています")}
+                        </span>
+                      )}
+                      {prog(r).agent === "no" && (
                         <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-400">
                           {T("kit-agent はまだ見ていません")}
+                        </span>
+                      )}
+                      {prog(r).missing.length > 0 && (
+                        <span className="w-full text-[10px] font-normal text-amber-800">
+                          {T("足りない情報：")}
+                          {prog(r).missing.map((x) => T(x)).join(T("・"))}
+                        </span>
+                      )}
+                      {prog(r).ready && prog(r).pw === false && (
+                        <span className="w-full text-[10px] font-normal text-slate-500">
+                          {T("最後の［申請する］がまだです。承認はできますが、本人はまだパスワードを決めていません。")}
                         </span>
                       )}
                     </span>
@@ -2102,7 +2146,7 @@ export default function AdminPage() {
                 <div className="mt-1 rounded-xl bg-slate-900 p-2.5">
                   {!ready && (
                     <p className="mb-2 rounded-lg bg-slate-800 px-2.5 py-2 text-[10px] leading-relaxed text-amber-200">
-                      {T("この人はまだ本人確認か所属の記入が済んでいません。")}
+                      {T("この人はまだ本人確認か大学の情報の記入が済んでいません。")}
                       {T("権限は付けられませんが、下からリセットはできます。")}
                     </p>
                   )}
@@ -2111,7 +2155,7 @@ export default function AdminPage() {
                   <div className="mb-1.5 text-[10px] font-bold text-slate-400">
                     {T("権限を変える")}
                     <span className="ml-1.5 font-normal text-slate-500">
-                      いまは「{ROLE_LABEL[r.role]}」
+                      {fill(T("いまは「{0}」"), T(ROLE_LABEL[r.role]))}
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-1">
@@ -2128,7 +2172,7 @@ export default function AdminPage() {
                               : "bg-slate-700 text-white hover:bg-slate-600 disabled:opacity-40"
                           }`}
                         >
-                          {SHORT[role]}
+                          {T(SHORT[role])}
                         </button>
                       );
                     })}
@@ -2163,7 +2207,7 @@ export default function AdminPage() {
                     <div className="mb-1.5 text-[10px] font-bold text-slate-400">
                       {T("身分を直す")}
                       <span className="ml-1.5 font-normal text-slate-500">
-                        いまは「{AFFILIATION_LABEL[r.affiliation ?? "student"]}」
+                        {fill(T("いまは「{0}」"), T(AFFILIATION_LABEL[r.affiliation ?? "student"]))}
                       </span>
                     </div>
                     <div className="flex flex-wrap gap-1">
@@ -2180,7 +2224,7 @@ export default function AdminPage() {
                                 : "bg-indigo-700 text-white hover:bg-indigo-600 disabled:opacity-40"
                             }`}
                           >
-                            {a.label}
+                            {T(a.label)}
                           </button>
                         );
                       })}
@@ -2248,7 +2292,7 @@ export default function AdminPage() {
             : "border-slate-300 bg-white text-slate-600 hover:bg-slate-50"
         }`}
       >
-        {resetOpen ? "リセットを閉じる" : "リセット（やり直させる）"}
+        {resetOpen ? T("リセットを閉じる") : T("リセット（やり直させる）")}
       </button>
 
       {resetOpen && (
@@ -2326,7 +2370,7 @@ export default function AdminPage() {
             ? T("処理中…")
             : pickedRoles.length === 0
               ? T("消す身分を選んでください")
-              : `${T("選んだ")} ${listed.filter((x) => pickedRoles.includes(x.role)).length} ${T("名を消す")}`}
+              : fill(T("選んだ {0} 名を消す"), listed.filter((x) => pickedRoles.includes(x.role)).length)}
         </button>
       </div>
 
@@ -2361,10 +2405,10 @@ export default function AdminPage() {
           className="mt-2 w-full rounded-lg bg-red-600 px-2 py-2.5 text-xs font-bold text-white transition hover:bg-red-700 active:scale-95 disabled:bg-slate-200 disabled:text-slate-400"
         >
           {busy
-            ? "処理中…"
+            ? T("処理中…")
             : picked.length === 0
-              ? "印を付けた人はいません"
-              : `印を付けた ${picked.length} 名を消す`}
+              ? T("印を付けた人はいません")
+              : fill(T("印を付けた {0} 名を消す"), picked.length)}
         </button>
       </div>
         </>
@@ -2389,7 +2433,7 @@ export default function AdminPage() {
         <div className="sticky bottom-0 mt-4 rounded-2xl bg-white/95 pb-1 pt-3 backdrop-blur">
           <div className="mb-1.5 flex items-center justify-between">
             <span className="text-[11px] font-bold text-blue-700">
-              印を付けた {picked.length} 名にまとめて付ける
+              {fill(T("印を付けた {0} 名にまとめて付ける"), picked.length)}
             </span>
             <button
               onClick={() => setPicked([])}
@@ -2416,7 +2460,7 @@ export default function AdminPage() {
                 onClick={() => void apply(role, picked)}
                 className="rounded-lg bg-slate-900 px-1 py-2.5 text-[11px] font-bold text-white transition hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-400"
               >
-                {SHORT[role]}
+                {T(SHORT[role])}
               </button>
             ))}
           </div>
