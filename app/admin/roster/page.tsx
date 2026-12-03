@@ -46,6 +46,7 @@ import {
 } from "@/lib/auth";
 import { readXlsx, type Row } from "@/lib/xlsx";
 import { soon } from "@/lib/soon";
+import { fill } from "@/lib/i18n";
 
 /**
  * xlsx の列。A列から順に。
@@ -379,7 +380,7 @@ export default function RosterPage() {
   /** 一人ずつ手で入れる欄 */
   const [manualOpen, setManualOpen] = useState(false);
   const [one, setOne] = useState({
-    kind: "学生",
+    kind: T("学生"),
     email: "",
     name: "",
     grade: "",
@@ -492,13 +493,13 @@ export default function RosterPage() {
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）`
+            ? fill(T("{0}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）"), e.message)
             : String(e),
       });
     } finally {
       setTBusy(false);
     }
-  }, [tq, tGrade, tDept, tClassNo]);
+  }, [tq, tGrade, tDept, tClassNo, T]);
 
   useEffect(() => {
     if (!tOpen) return;
@@ -593,14 +594,14 @@ export default function RosterPage() {
           kind: "err",
           text:
             e instanceof Error
-              ? `${e.message}（base/03_roster.sql を入れ直していない場合は、先に入れてください）`
+              ? fill(T("{0}（base/03_roster.sql を入れ直していない場合は、先に入れてください）"), e.message)
               : String(e),
         });
       } finally {
         setRBusy(false);
       }
     },
-    [rq, rGrade, rDept, rClassNo],
+    [rq, rGrade, rDept, rClassNo, T],
   );
 
   /**
@@ -669,13 +670,13 @@ export default function RosterPage() {
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）`
+            ? fill(T("{0}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）"), e.message)
             : String(e),
       });
     } finally {
       setLBusy(false);
     }
-  }, []);
+  }, [T]);
 
   useEffect(() => {
     if (!lOpen) return;
@@ -743,14 +744,14 @@ export default function RosterPage() {
           kind: "err",
           text:
             e instanceof Error
-              ? `${e.message}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）`
+              ? fill(T("{0}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）"), e.message)
               : String(e),
         });
       } finally {
         setListBusy(false);
       }
     },
-    [],
+    [T],
   );
 
   /**
@@ -782,10 +783,10 @@ export default function RosterPage() {
     if (
       !window.confirm(
         [
-          `${label} を名簿から消します。`,
+          fill(T("{0} を名簿から消します。"), label),
           "",
-          "消えるのは突き合わせ用の名簿だけで、その人の席は残ります。",
-          "元には戻せません。よろしいですか？",
+          T("消えるのは突き合わせ用の名簿だけで、その人の席は残ります。"),
+          T("元には戻せません。よろしいですか？"),
         ].join(BR),
       )
     )
@@ -799,12 +800,12 @@ export default function RosterPage() {
       if (error) throw error;
       setMsg(
         (data as number) > 0
-          ? { kind: "ok", text: `${label} を名簿から消しました。` }
+          ? { kind: "ok", text: fill(T("{0} を名簿から消しました。"), label) }
           : { kind: "err", text: T("その人は名簿にいませんでした。") },
       );
       await load();
     } catch (e) {
-      setMsg({ kind: "err", text: e instanceof Error ? e.message : String(e) });
+      setMsg({ kind: "err", text: e instanceof Error ? T(e.message) : String(e) });
     } finally {
       setListBusy(false);
     }
@@ -849,13 +850,13 @@ export default function RosterPage() {
     if (
       !window.confirm(
         [
-          `印を付けた ${rPicked.length} 件を名簿から消します。`,
+          fill(T("印を付けた {0} 件を名簿から消します。"), rPicked.length),
           "",
           ...names.slice(0, 10).map((n) => "  " + n),
-          names.length > 10 ? `  ほか ${rPicked.length - 10} 件` : "",
+          names.length > 10 ? fill(T("  ほか {0} 件"), rPicked.length - 10) : "",
           "",
-          "消えるのは突き合わせ用の名簿だけで、その人の席は残ります。",
-          "元には戻せません。よろしいですか？",
+          T("消えるのは突き合わせ用の名簿だけで、その人の席は残ります。"),
+          T("元には戻せません。よろしいですか？"),
         ]
           .filter((s) => s !== "")
           .join(BR),
@@ -870,7 +871,7 @@ export default function RosterPage() {
         p_keys: rPicked,
       });
       if (error) throw error;
-      setMsg({ kind: "ok", text: `${data ?? 0} 件を名簿から消しました。` });
+      setMsg({ kind: "ok", text: fill(T("{0} 件を名簿から消しました。"), data ?? 0) });
       setRPicked([]);
       const at = rPicked.length >= rStudents.length + rStaff.length ? Math.max(0, rPage - 1) : rPage;
       setRPage(at);
@@ -881,7 +882,7 @@ export default function RosterPage() {
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/03_roster.sql を入れ直していない場合は、先に入れてください）`
+            ? fill(T("{0}（base/03_roster.sql を入れ直していない場合は、先に入れてください）"), e.message)
             : String(e),
       });
     } finally {
@@ -911,7 +912,7 @@ export default function RosterPage() {
 
     const one = {
       row: 1,
-      kind: isStudent ? "学生" : rKind === "teacher" ? "教授" : "その他",
+      kind: isStudent ? T("学生") : rKind === "teacher" ? T("教授") : T("その他"),
       email: row.email,
       name: rForm.name,
       grade: isStudent ? String(rForm.grade || "") : "",
@@ -929,18 +930,18 @@ export default function RosterPage() {
       if (error) throw error;
       const rep = data as { students: number; staff: number; rejected: { why: string }[] };
       if (rep.rejected.length > 0) {
-        setMsg({ kind: "err", text: `直せませんでした：${rep.rejected[0].why}` });
+        setMsg({ kind: "err", text: fill(T("直せませんでした：{0}"), rep.rejected[0].why) });
         return;
       }
       setMsg({
         kind: "ok",
-        text: `${rForm.name || (isStudent ? s.student_no : t.email)} を直しました。`,
+        text: fill(T("{0} を直しました。"), rForm.name || (isStudent ? s.student_no : t.email)),
       });
       setREdit(null);
       setRForm(null);
       await loadRoster(rKind, rPage, true);
     } catch (e) {
-      setMsg({ kind: "err", text: e instanceof Error ? e.message : String(e) });
+      setMsg({ kind: "err", text: e instanceof Error ? T(e.message) : String(e) });
     } finally {
       setRBusy(false);
     }
@@ -1011,7 +1012,7 @@ export default function RosterPage() {
       setRows(kept);
       if (kept.length === 0) setMsg({ kind: "err", text: T("中身のある行がありませんでした") });
     } catch (e) {
-      setMsg({ kind: "err", text: e instanceof Error ? e.message : "読めませんでした" });
+      setMsg({ kind: "err", text: e instanceof Error ? T(e.message) : T("読めませんでした") });
     } finally {
       setBusy(false);
     }
@@ -1030,7 +1031,7 @@ export default function RosterPage() {
       setReport(rep);
       setMsg({
         kind: "ok",
-        text: `学生 ${rep.students} 件、教授・その他 ${rep.staff} 件を入れました。`,
+        text: fill(T("学生 {0} 件、教授・その他 {1} 件を入れました。"), rep.students, rep.staff),
       });
       await load();
       // 見ている最中なら、入れたものがそのまま並ぶようにする
@@ -1040,7 +1041,7 @@ export default function RosterPage() {
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）`
+            ? fill(T("{0}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）"), e.message)
             : String(e),
       });
     } finally {
@@ -1063,9 +1064,9 @@ export default function RosterPage() {
       if (error) throw error;
       const rep = data as Report;
       if (rep.rejected.length > 0) {
-        setMsg({ kind: "err", text: `入れられません: ${rep.rejected[0].why}` });
+        setMsg({ kind: "err", text: fill(T("入れられません: {0}"), rep.rejected[0].why) });
       } else {
-        setMsg({ kind: "ok", text: `${one.name} さんを入れました。` });
+        setMsg({ kind: "ok", text: fill(T("{0} さんを入れました。"), one.name) });
         setOne((o) => ({
           ...o,
           email: "",
@@ -1086,7 +1087,7 @@ export default function RosterPage() {
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）`
+            ? fill(T("{0}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）"), e.message)
             : String(e),
       });
     } finally {
@@ -1126,22 +1127,22 @@ export default function RosterPage() {
     if (!next) {
       const first = window.confirm(
         [
-          `${kind.label}のドメインを「なし」にします。`,
+          fill(T("{0}のドメインを「なし」にします。"), kind.label),
           "",
-          "この身分の人は、ドメインが合っていなくても通るようになります。",
-          "外部のアドレスの人を受け入れたいときのための設定です。",
+          T("この身分の人は、ドメインが合っていなくても通るようになります。"),
+          T("外部のアドレスの人を受け入れたいときのための設定です。"),
           "",
-          "続けますか？",
+          T("続けますか？"),
         ].join(BR),
       );
       if (!first) return;
       const second = window.confirm(
         [
-          "本当に「なし」にしますか？",
+          T("本当に「なし」にしますか？"),
           "",
-          "これが最後の確認です。",
-          "一つでも「なし」があると、席を作るところでもドメインを見なくなります",
-          "（席を作る時点では、その人がどの身分かまだ分からないため）。",
+          T("これが最後の確認です。"),
+          T("一つでも「なし」があると、席を作るところでもドメインを見なくなります"),
+          T("（席を作る時点では、その人がどの身分かまだ分からないため）。"),
         ].join(BR),
       );
       if (!second) return;
@@ -1159,8 +1160,8 @@ export default function RosterPage() {
       setMsg({
         kind: "ok",
         text:
-          `${kind.label}のドメインを「${next ? "あり" : "なし"}」にしました。` +
-          (next ? "" : "この身分は、ドメインが合っていなくても通ります。"),
+          fill(T("{0}のドメインを「{1}」にしました。"), kind.label, next ? T("あり") : T("なし")) +
+          (next ? "" : T("この身分は、ドメインが合っていなくても通ります。")),
       });
       await load();
     } catch (e) {
@@ -1168,7 +1169,7 @@ export default function RosterPage() {
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）`
+            ? fill(T("{0}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）"), e.message)
             : String(e),
       });
     } finally {
@@ -1193,17 +1194,17 @@ export default function RosterPage() {
 
     const first = window.confirm(
       [
-        `${kind.label}のドメインを変えます。`,
+        fill(T("{0}のドメインを変えます。"), kind.label),
         "",
-        "  いま",
-        ...(before.length ? before.map((d) => "    " + d) : ["    （決めていません）"]),
-        "  あと",
-        ...(after.length ? after.map((d) => "    " + d) : ["    （決めていない状態に戻す）"]),
+        T("  いま"),
+        ...(before.length ? before.map((d) => "    " + d) : [T("    （決めていません）")]),
+        T("  あと"),
+        ...(after.length ? after.map((d) => "    " + d) : [T("    （決めていない状態に戻す）")]),
         "",
-        "これから席を作る人に効きます。",
-        "いまログインしている人は、そのまま使い続けられます。",
+        T("これから席を作る人に効きます。"),
+        T("いまログインしている人は、そのまま使い続けられます。"),
         "",
-        "続けますか？",
+        T("続けますか？"),
       ].join(BR),
     );
     if (!first) return;
@@ -1211,13 +1212,13 @@ export default function RosterPage() {
     const second = window.confirm(
       [
         after.length
-          ? `本当に、この ${after.length} つにしますか？`
-          : "本当に「決めていない」に戻しますか？",
+          ? fill(T("本当に、この {0} つにしますか？"), after.length)
+          : T("本当に「決めていない」に戻しますか？"),
         "",
-        "これが最後の確認です。",
+        T("これが最後の確認です。"),
         after.length
-          ? "ここに並んでいない アドレスでは、新しく申請できなくなります。"
-          : "決めていない状態に戻すと、この身分ではドメインを見なくなります。",
+          ? T("ここに並んでいない アドレスでは、新しく申請できなくなります。")
+          : T("決めていない状態に戻すと、この身分ではドメインを見なくなります。"),
       ].join(BR),
     );
     if (!second) return;
@@ -1236,9 +1237,7 @@ export default function RosterPage() {
       setDraftDomains(list);
       setMsg({
         kind: "ok",
-        text: `${kind.label}のドメインを ${
-          list.length ? list.join("・") : "（未設定）"
-        } にしました。ログイン中の人はそのままです。`,
+        text: fill(T("{0}のドメインを {1} にしました。ログイン中の人はそのままです。"), kind.label, list.length ? list.join("・") : T("（未設定）")),
       });
       await load();
     } catch (e) {
@@ -1246,7 +1245,7 @@ export default function RosterPage() {
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/03_roster.sql を入れ直していない場合は、先に入れてください）`
+            ? fill(T("{0}（base/03_roster.sql を入れ直していない場合は、先に入れてください）"), e.message)
             : String(e),
       });
     } finally {
@@ -1294,18 +1293,17 @@ export default function RosterPage() {
       <div className="rounded-xl bg-slate-50 p-3">
         <div className="text-[11px] font-bold text-slate-500">{T("いま入っている名簿")}</div>
         <div className="mt-1 flex flex-wrap gap-3 text-xs font-bold text-slate-800">
-          <span>学生 {counts?.students ?? "—"}</span>
+          <span>{fill(T("学生 {0}"), counts?.students ?? "—")}</span>
           {canWrite && (
             <>
-              <span>教授 {counts?.teachers ?? "—"}</span>
-              <span>その他 {counts?.others ?? "—"}</span>
+              <span>{fill(T("教授 {0}"), counts?.teachers ?? "—")}</span>
+              <span>{fill(T("その他 {0}"), counts?.others ?? "—")}</span>
             </>
           )}
         </div>
         {!canWrite && (
           <p className="mt-1 text-[10px] leading-relaxed text-slate-500">
-            教授（レベル2）が見られるのは、<b>{T("学生の名簿だけ")}</b>です。
-            {T("教職員の名簿には8桁の番号が並ぶので、副管理者と管理者だけが見られます。")}
+            {T("教授（レベル2）が見られるのは、")}<b>{T("学生の名簿だけ")}</b>{fill(T("です。{0}"), T("教職員の名簿には8桁の番号が並ぶので、副管理者と管理者だけが見られます。"))}
           </p>
         )}
       </div>
@@ -1376,7 +1374,7 @@ export default function RosterPage() {
               </div>
             ) : (
               <p className="rounded-lg bg-slate-50 px-2.5 py-1.5 text-[10px] leading-relaxed text-slate-500">
-                教授（レベル2）が見られるのは<b>{T("学生の名簿だけ")}</b>です。
+                {T("教授（レベル2）が見られるのは")}<b>{T("学生の名簿だけ")}</b>{T("です。")}
               </p>
             )}
 
@@ -1391,8 +1389,7 @@ export default function RosterPage() {
                   <option value="">{T("学年（すべて）")}</option>
                   {GRADES.map((g) => (
                     <option key={g} value={g}>
-                      {g}
-                      {T("年")}
+                      {fill(T("{0}年"), g)}
                     </option>
                   ))}
                 </select>
@@ -1444,7 +1441,7 @@ export default function RosterPage() {
               onChange={(e) => setRq(e.target.value)}
               autoComplete="off"
               placeholder={
-                rKind === "student" ? "名前・学籍番号・アドレスで探す" : "名前・アドレス・番号で探す"
+                rKind === "student" ? T("名前・学籍番号・アドレスで探す") : T("名前・アドレス・番号で探す")
               }
               className="mt-2 w-full rounded-lg bg-slate-100 px-3 py-2 text-xs outline-none focus:bg-white focus:ring-2 focus:ring-blue-500"
             />
@@ -1503,7 +1500,7 @@ export default function RosterPage() {
                 >
                   {rPicked.length === shownKeys.length
                     ? T("印を外す")
-                    : `${T("この頁をすべて選ぶ")}（${shownKeys.length}）`}
+                    : fill(T("{0}（{1}）"), T("この頁をすべて選ぶ"), shownKeys.length)}
                 </button>
                 {rPicked.length > 0 && (
                   <button
@@ -1550,11 +1547,11 @@ export default function RosterPage() {
                               </span>
                             )}
                             <span className="truncate text-xs font-bold text-slate-800">
-                              {s.full_name || "（名前なし）"}
+                              {s.full_name || T("（名前なし）")}
                             </span>
                           </div>
                           <div className="mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5 text-[10px] text-slate-500">
-                            {s.grade > 0 && <span>{s.grade}年</span>}
+                            {s.grade > 0 && <span>{fill(T("{0}年"), s.grade)}</span>}
                             {s.class_code && <span>{s.class_code}</span>}
                             {!!s.class_no && (
                               <span>
@@ -1562,7 +1559,7 @@ export default function RosterPage() {
                                 {s.class_no}
                               </span>
                             )}
-                            <span className="font-mono">学籍番号 {s.student_no}</span>
+                            <span className="font-mono">{fill(T("学籍番号 {0}"), s.student_no)}</span>
                           </div>
                           <div className="truncate font-mono text-[10px] text-slate-400">
                             {s.email}
@@ -1587,7 +1584,7 @@ export default function RosterPage() {
                                 void removeShown(
                                   "student",
                                   s.student_no,
-                                  `${s.full_name || "名前なし"}（${s.student_no}）`,
+                                  fill(T("{0}（{1}）"), s.full_name || T("名前なし"), s.student_no),
                                 )
                               }
                               disabled={rBusy || listBusy}
@@ -1635,10 +1632,10 @@ export default function RosterPage() {
                         )}
                         <div className="min-w-0 flex-1">
                           <span className="truncate text-xs font-bold text-slate-800">
-                            {t.full_name || "（名前なし）"}
+                            {t.full_name || T("（名前なし）")}
                           </span>
                           <div className="mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5 text-[10px] text-slate-500">
-                            <span className="font-mono">番号 {t.number}</span>
+                            <span className="font-mono">{fill(T("番号 {0}"), t.number)}</span>
                             {(t.dept_codes ?? []).length > 0 && (
                               <span>
                                 {T("担当")} {(t.dept_codes ?? []).join("・")}
@@ -1733,8 +1730,7 @@ export default function RosterPage() {
                   <option value="">{T("学年（すべて）")}</option>
                   {GRADES.map((g) => (
                     <option key={g} value={g}>
-                      {g}
-                      {T("年")}
+                      {fill(T("{0}年"), g)}
                     </option>
                   ))}
                 </select>
@@ -1786,11 +1782,11 @@ export default function RosterPage() {
                         </span>
                       )}
                       <span className="truncate text-xs font-bold text-slate-800">
-                        {r.full_name || "（名前なし）"}
+                        {r.full_name || T("（名前なし）")}
                       </span>
                     </div>
                     <div className="mt-0.5 flex flex-wrap gap-x-2 text-[10px] text-slate-500">
-                      {r.grade > 0 && <span>{r.grade}年</span>}
+                      {r.grade > 0 && <span>{fill(T("{0}年"), r.grade)}</span>}
                       {r.class_code && <span>{r.class_code}</span>}
                       {!!r.class_no && (
                         <span>
@@ -1798,7 +1794,7 @@ export default function RosterPage() {
                           {r.class_no}
                         </span>
                       )}
-                      <span className="font-mono">学籍番号 {r.student_no}</span>
+                      <span className="font-mono">{fill(T("学籍番号 {0}"), r.student_no)}</span>
                     </div>
                     <div className="truncate font-mono text-[10px] text-slate-400">{r.email}</div>
                   </li>
@@ -1899,7 +1895,7 @@ export default function RosterPage() {
                   <li key={r.id} className="px-2.5 py-2">
                     <div className="flex items-baseline gap-1.5">
                       <span className="truncate text-xs font-bold text-slate-800">
-                        {r.full_name || "（名前なし）"}
+                        {r.full_name || T("（名前なし）")}
                       </span>
                       <span className="shrink-0 font-mono text-[10px] text-slate-500">
                         {r.number}
@@ -1909,8 +1905,8 @@ export default function RosterPage() {
                       {r.activity_name}
                       {r.category_name ? `　${r.category_name}` : ""}
                     </div>
-                    {r.note && (
-                      <div className="truncate text-[10px] text-slate-400">{r.note}</div>
+                    {T(r.note) && (
+                      <div className="truncate text-[10px] text-slate-400">{T(r.note)}</div>
                     )}
                   </li>
                 ))}
@@ -2015,11 +2011,11 @@ export default function RosterPage() {
                       </span>
                     )}
                     <span className="truncate text-xs font-bold text-slate-800">
-                      {r.full_name || "（名前なし）"}
+                      {r.full_name || T("（名前なし）")}
                     </span>
                   </div>
                   <div className="mt-0.5 flex flex-wrap gap-x-2 text-[10px] text-slate-500">
-                    {r.grade > 0 && <span>{r.grade}{T("年")}</span>}
+                    {r.grade > 0 && <span>{fill(T("{0}年"), r.grade)}</span>}
                     {r.class_code && <span>{r.class_code}</span>}
                     {!!r.class_no && (
                       <span>
@@ -2183,8 +2179,7 @@ function EditForm({
               <option value="">—</option>
               {GRADES.map((g) => (
                 <option key={g} value={g}>
-                  {g}
-                  {T("年")}
+                  {fill(T("{0}年"), g)}
                 </option>
               ))}
             </select>

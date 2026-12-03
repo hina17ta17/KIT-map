@@ -23,6 +23,7 @@
  */
 
 import { useEffect, useState } from "react";
+import { useAdminT } from "@/lib/adminLang";
 
 export default function Error({
   error,
@@ -31,6 +32,7 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const T = useAdminT();
   const [detail, setDetail] = useState(false);
 
   useEffect(() => {
@@ -60,26 +62,25 @@ export default function Error({
     <main className="flex min-h-[100dvh] items-center justify-center bg-slate-100 p-6">
       <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-lg">
         <h1 className="text-base font-bold tracking-tight text-slate-900">
-          うまく開けませんでした
+          {T("うまく開けませんでした")}
         </h1>
         <p className="mt-2 text-xs leading-relaxed text-slate-600">
-          一時的なものかもしれません。まず「やり直す」を押してみてください。
+          {T("一時的なものかもしれません。まず「やり直す」を押してみてください。")}
           <br />
-          何度も同じところで止まるときは、下の「設定を捨てて開き直す」をお試しください。
-          ログインの状態はそのままです。
+          {T("何度も同じところで止まるときは、下の「設定を捨てて開き直す」をお試しください。 ログインの状態はそのままです。")}
         </p>
 
         <button
           onClick={reset}
           className="mt-4 w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700 active:scale-95"
         >
-          やり直す
+          {T("やり直す")}
         </button>
         <button
           onClick={clearAndReload}
           className="mt-2 w-full rounded-xl bg-slate-100 px-4 py-2.5 text-xs font-bold text-slate-600 transition hover:bg-slate-200 active:scale-95"
         >
-          設定を捨てて開き直す
+          {T("設定を捨てて開き直す")}
         </button>
         {/* 読み込み直して戻る。画面の中だけで移ると、壊れた状態を持ち越すことがあるため */}
         <button
@@ -87,14 +88,14 @@ export default function Error({
           onClick={() => window.location.assign("/")}
           className="mt-2 block w-full rounded-xl px-4 py-2 text-center text-xs font-semibold text-slate-500 hover:bg-slate-100"
         >
-          地図へ戻る
+          {T("地図へ戻る")}
         </button>
 
         <button
           onClick={() => setDetail((v) => !v)}
           className="mt-3 text-[10px] text-slate-400 underline"
         >
-          {detail ? "詳しい内容を閉じる" : "詳しい内容"}
+          {detail ? T("詳しい内容を閉じる") : T("詳しい内容")}
         </button>
         {detail && (
           <pre className="mt-1 max-h-40 overflow-auto whitespace-pre-wrap break-all rounded-lg bg-slate-50 p-2 text-[10px] leading-relaxed text-slate-500">

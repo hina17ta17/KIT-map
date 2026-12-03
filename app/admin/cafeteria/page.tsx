@@ -20,6 +20,7 @@ import MultiDatePicker from "@/components/MultiDatePicker";
 import { ROLE_LABEL, canManageAll, canManageCafeteria, type Role } from "@/lib/auth";
 import { dayColor, holidayName } from "@/lib/holidays";
 import { soon } from "@/lib/soon";
+import { fill, weekdayName } from "@/lib/i18n";
 
 const WEEK = ["日", "月", "火", "水", "木", "金", "土"];
 
@@ -203,7 +204,7 @@ export default function CafeteriaAdminPage() {
       return;
     }
     setStates((prev) => new Map(prev).set(item.id, state));
-    setMsg({ kind: "ok", text: `${item.name} を「${STATES.find((s) => s.id === state)?.label}」にしました` });
+    setMsg({ kind: "ok", text: fill(T("{0} を「{1}」にしました"), item.name, STATES.find((s) => s.id === state)?.label) });
   };
 
   /**
@@ -225,7 +226,7 @@ export default function CafeteriaAdminPage() {
         return;
       }
       setImage(r.data);
-      setMsg({ kind: "ok", text: `写真を入れました（${Math.round(r.bytes / 1024)}KB）` });
+      setMsg({ kind: "ok", text: fill(T("写真を入れました（{0}KB）"), Math.round(r.bytes / 1024)) });
     } finally {
       setImgBusy(false);
     }
@@ -249,15 +250,15 @@ export default function CafeteriaAdminPage() {
     if (
       !window.confirm(
         [
-          `${ymd(date)}（${WEEK[date.getDay()]}）の ${target.name} に入れます。`,
+          fill(T("{0}（{1}）の {2} に入れます。"), ymd(date), weekdayName(date.getDay()), target.name),
           "",
-          `  ${name.trim()}${price.trim() ? `  ${price}円` : ""}`,
+          `  ${name.trim()}${price.trim() ? fill(T("  {0}円"), price) : ""}`,
           "",
           before
-            ? `いまは「${before.name}${before.price != null ? ` ${before.price}円` : ""}」が入っています。置き換わります。`
-            : "この枠は、まだ何も入っていません。",
+            ? fill(T("いまは「{0}{1}」が入っています。置き換わります。"), before.name, before.price != null ? fill(T(" {0}円"), before.price) : "")
+            : T("この枠は、まだ何も入っていません。"),
           "",
-          "よろしいですか？",
+          T("よろしいですか？"),
         ].join(BR),
       )
     )
@@ -287,7 +288,7 @@ export default function CafeteriaAdminPage() {
         image,
       }),
     );
-    setMsg({ kind: "ok", text: `${target.name} を「${name.trim()}」にしました` });
+    setMsg({ kind: "ok", text: fill(T("{0} を「{1}」にしました"), target.name, name.trim()) });
   };
 
   /** 控えを読み直す */
@@ -325,17 +326,17 @@ export default function CafeteriaAdminPage() {
     if (error) {
       setMsg({
         kind: "err",
-        text: `${error.message}（base/02_campus.sql を入れ直していない場合は、先に入れてください）`,
+        text: fill(T("{0}（base/02_campus.sql を入れ直していない場合は、先に入れてください）"), error.message),
       });
       return;
     }
     await loadPresets();
-    setMsg({ kind: "ok", text: `「${name.trim()}」を控えに入れました` });
+    setMsg({ kind: "ok", text: fill(T("「{0}」を控えに入れました"), name.trim()) });
   };
 
   /** 控えを一つ消す */
   const removePreset = async (pr: Preset) => {
-    if (!window.confirm(`「${pr.name}」を控えから消します。よろしいですか？`)) return;
+    if (!window.confirm(fill(T("「{0}」を控えから消します。よろしいですか？"), pr.name))) return;
     setBusy(true);
     const { error } = await createClient().from("menu_presets").delete().eq("id", pr.id);
     setBusy(false);
@@ -344,7 +345,7 @@ export default function CafeteriaAdminPage() {
       return;
     }
     await loadPresets();
-    setMsg({ kind: "ok", text: `「${pr.name}」を控えから消しました` });
+    setMsg({ kind: "ok", text: fill(T("「{0}」を控えから消しました"), pr.name) });
   };
 
   /**
@@ -368,13 +369,13 @@ export default function CafeteriaAdminPage() {
     if (
       !window.confirm(
         [
-          `${target.name} に「${name.trim()}${price.trim() ? ` ${price}円` : ""}」を`,
-          `${bulkDates.length} 日ぶん入れます。`,
+          fill(T("{0} に「{1}{2}」を"), target.name, name.trim(), price.trim() ? fill(T(" {0}円"), price) : ""),
+          fill(T("{0} 日ぶん入れます。"), bulkDates.length),
           "",
-          bulkDates.slice(0, 8).join("、") + (bulkDates.length > 8 ? " ほか" : ""),
+          bulkDates.slice(0, 8).join("、") + (bulkDates.length > 8 ? T(" ほか") : ""),
           "",
-          "その日にすでに入っているものは、置き換わります。",
-          "よろしいですか？",
+          T("その日にすでに入っているものは、置き換わります。"),
+          T("よろしいですか？"),
         ].join(BR),
       )
     )
@@ -400,7 +401,7 @@ export default function CafeteriaAdminPage() {
         }),
       );
     }
-    setMsg({ kind: "ok", text: `${bulkDates.length} 日ぶんに入れました` });
+    setMsg({ kind: "ok", text: fill(T("{0} 日ぶんに入れました"), bulkDates.length) });
   };
 
   const clearMenu = async () => {
@@ -423,7 +424,7 @@ export default function CafeteriaAdminPage() {
     });
     setName("");
     setPrice("");
-    setMsg({ kind: "ok", text: `${target.name} の登録を消しました` });
+    setMsg({ kind: "ok", text: fill(T("{0} の登録を消しました"), target.name) });
   };
 
   /**
@@ -438,17 +439,17 @@ export default function CafeteriaAdminPage() {
     if (n === 0) return;
     const first = window.confirm(
       [
-        `${ymd(date)} の食堂の登録を、すべて消します。`,
+        fill(T("{0} の食堂の登録を、すべて消します。"), ymd(date)),
         "",
-        `  ${n} 件（品名・値段・提供状況）`,
+        fill(T("  {0} 件（品名・値段・提供状況）"), n),
         "",
-        "他の人が入れたぶんも消えます。元には戻せません。",
-        "続けますか？",
+        T("他の人が入れたぶんも消えます。元には戻せません。"),
+        T("続けますか？"),
       ].join(BR),
     );
     if (!first) return;
     const second = window.confirm(
-      `本当に消しますか？（${n} 件）${BR}${BR}これが最後の確認です。`,
+      fill(T("本当に消しますか？（{0} 件）{1}{2}これが最後の確認です。"), n, BR, BR),
     );
     if (!second) return;
 
@@ -466,7 +467,7 @@ export default function CafeteriaAdminPage() {
     setMenus(new Map());
     setName("");
     setPrice("");
-    setMsg({ kind: "ok", text: `${n} 件の登録を消しました` });
+    setMsg({ kind: "ok", text: fill(T("{0} 件の登録を消しました"), n) });
   };
 
   /* ---------------- 表示 ---------------- */
@@ -490,7 +491,7 @@ export default function CafeteriaAdminPage() {
         <p className="text-sm text-slate-700">
           {T("食堂の設定ができるのは、食堂の担当だけです。")}
         </p>
-        <p className="mt-1 text-xs text-slate-500">現在の権限：{ROLE_LABEL[role]}</p>
+        <p className="mt-1 text-xs text-slate-500">{fill(T("現在の権限：{0}"), T(ROLE_LABEL[role]))}</p>
         <Link href="/" className="mt-3 inline-block text-sm font-bold text-blue-600">{T("地図へ戻る")}</Link>
       </Shell>
     );
@@ -507,7 +508,7 @@ export default function CafeteriaAdminPage() {
           disabled={busy}
           className="mb-3 w-full rounded-lg bg-red-600 px-2 py-2 text-[11px] font-bold text-white transition hover:bg-red-700 disabled:bg-slate-300"
         >
-          {ymd(date)} の登録（{menus.size}件）をすべて消す
+          {fill(T("{0} の登録（{1}件）をすべて消す"), ymd(date), menus.size)}
         </button>
       )}
 
@@ -532,8 +533,7 @@ export default function CafeteriaAdminPage() {
               onClick={() => setCalOpen((v) => !v)}
               className="rounded-lg bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800 transition hover:bg-slate-200"
             >
-              📅 {date.getFullYear()}年{date.getMonth() + 1}月{date.getDate()}日（
-              {WEEK[date.getDay()]}）
+              {fill(T("📅 {0}年{1}月{2}日（{3}）"), date.getFullYear(), date.getMonth() + 1, date.getDate(), weekdayName(date.getDay()))}
               <span className="ml-1 text-[10px] font-normal text-slate-500">
                 {calOpen ? T("閉じる") : T("日を選ぶ")}
               </span>
@@ -581,12 +581,12 @@ export default function CafeteriaAdminPage() {
                           }`}
                         >
                           {st === "open"
-                            ? "活動中"
+                            ? T("活動中")
                             : st === "closed"
-                              ? "活動休止"
+                              ? T("活動休止")
                               : st === "soldout"
-                                ? "売り切れ"
-                                : "未設定"}
+                                ? T("売り切れ")
+                                : T("未設定")}
                         </span>
                       </button>
 
@@ -600,7 +600,7 @@ export default function CafeteriaAdminPage() {
                           >
                             <span className="shrink-0 text-[11px] text-slate-500">− {s.name}</span>
                             <span className="min-w-0 truncate text-right text-[11px] font-bold text-slate-800">
-                              {m ? m.name : "未設定"}
+                              {m ? m.name : T("未設定")}
                             </span>
                           </button>
                         );
@@ -639,7 +639,7 @@ export default function CafeteriaAdminPage() {
                             on ? `${s.cls} text-white` : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                           }`}
                         >
-                          {s.label}
+                          {T(s.label)}
                           {on && <span className="mt-0.5 block text-[10px] font-normal">{T("選択中")}</span>}
                         </button>
                       );
@@ -693,7 +693,7 @@ export default function CafeteriaAdminPage() {
                                 {pr.name}
                                 {pr.price != null && (
                                   <span className="ml-1 font-normal text-slate-400">
-                                    {pr.price}円
+                                    {fill(T("{0}円"), pr.price)}
                                   </span>
                                 )}
                               </button>
@@ -785,7 +785,7 @@ export default function CafeteriaAdminPage() {
                     disabled={busy}
                     className="mt-3 w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700 disabled:bg-slate-300"
                   >
-                    {busy ? "保存中…" : `この日（${date ? ymd(date) : ""}）に入れる`}
+                    {busy ? T("保存中…") : fill(T("この日（{0}）に入れる"), date ? ymd(date) : "")}
                   </button>
 
                   {/* 控えに入れる。次からは押すだけで済む */}
@@ -818,8 +818,7 @@ export default function CafeteriaAdminPage() {
                   {bulkOpen && (
                     <div className="mt-2 rounded-xl bg-slate-50 p-2">
                       <div className="mb-1 text-[10px] font-bold text-slate-500">
-                        {target.name} に「{name.trim() || "（品名を入れてください）"}
-                        {price.trim() ? ` ${price}円` : ""}」を入れる日
+                        {fill(T("{0} に「{1}{2}」を入れる日"), target.name, name.trim() || T("（品名を入れてください）"), price.trim() ? fill(T(" {0}円"), price) : "")}
                       </div>
                       {/*
                         予定の登録と同じカレンダー。
@@ -834,10 +833,10 @@ export default function CafeteriaAdminPage() {
                         className="mt-2 w-full rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-blue-700 disabled:bg-slate-300"
                       >
                         {busy
-                          ? "保存中…"
+                          ? T("保存中…")
                           : !name.trim()
-                            ? "品名を入れてください"
-                            : `${bulkDates.length} 日ぶんに入れる`}
+                            ? T("品名を入れてください")
+                            : fill(T("{0} 日ぶんに入れる"), bulkDates.length)}
                       </button>
                     </div>
                   )}
@@ -883,6 +882,7 @@ export default function CafeteriaAdminPage() {
 /* ---------------- カレンダー ---------------- */
 
 function Cal({ onPick }: { onPick: (d: Date) => void }) {
+  const T = useAdminT();
   const today = useMemo(() => new Date(), []);
   const [shown, setShown] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
 
@@ -909,7 +909,7 @@ function Cal({ onPick }: { onPick: (d: Date) => void }) {
           ‹
         </button>
         <span className="flex-1 text-center text-sm font-bold text-slate-800">
-          {shown.getFullYear()}年 {shown.getMonth() + 1}月
+          {fill(T("{0}年 {1}月"), shown.getFullYear(), shown.getMonth() + 1)}
         </span>
         <button
           onClick={() => move(1)}
@@ -927,7 +927,7 @@ function Cal({ onPick }: { onPick: (d: Date) => void }) {
               i === 0 ? "text-red-400" : i === 6 ? "text-blue-400" : "text-slate-400"
             }`}
           >
-            {w}
+            {weekdayName(i)}
           </div>
         ))}
         {cells.map((d, i) => {
@@ -964,7 +964,7 @@ function Cal({ onPick }: { onPick: (d: Date) => void }) {
         onClick={() => onPick(new Date())}
         className="mt-3 w-full rounded-xl bg-amber-500 px-4 py-3 text-sm font-bold text-white transition hover:bg-amber-600"
       >
-        今日（{today.getMonth() + 1}/{today.getDate()}）を設定する
+        {fill(T("今日（{0}/{1}）を設定する"), today.getMonth() + 1, today.getDate())}
       </button>
     </div>
   );

@@ -34,6 +34,7 @@ import { AdminHeader, AdminMenu } from "@/components/AdminNav";
 import { useAdminT } from "@/lib/adminLang";
 import { canManageAll, canReadFeedback, type Role } from "@/lib/auth";
 import { soon } from "@/lib/soon";
+import { fill, monthDayTime } from "@/lib/i18n";
 
 type Row = {
   id: number;
@@ -49,10 +50,7 @@ const BR = String.fromCharCode(10);
 
 /** "2026-09-02T05:40:06Z" → "9月2日 14:40" */
 function when(iso: string): string {
-  const d = new Date(iso);
-  return `${d.getMonth() + 1}月${d.getDate()}日 ${String(d.getHours()).padStart(2, "0")}:${String(
-    d.getMinutes(),
-  ).padStart(2, "0")}`;
+  return monthDayTime(new Date(iso));
 }
 
 export default function FeedbackPage() {
@@ -153,7 +151,7 @@ export default function FeedbackPage() {
   /** 新規をまとめて既読にする。数が多いときに一つずつ押させない */
   const markAll = async () => {
     if (fresh.length === 0) return;
-    if (!window.confirm(`新規 ${fresh.length} 件を、まとめて既読にします。よろしいですか？`)) return;
+    if (!window.confirm(fill(T("新規 {0} 件を、まとめて既読にします。よろしいですか？"), fresh.length))) return;
     const ids = fresh.map((r) => r.id);
     setRows((prev) => prev.map((r) => (ids.includes(r.id) ? { ...r, handled: true } : r)));
     const { error } = await createClient().from("feedback").update({ handled: true }).in("id", ids);
@@ -168,7 +166,7 @@ export default function FeedbackPage() {
   /* ---------------- 消す ---------------- */
 
   const remove = async (id: number) => {
-    if (!window.confirm("この感想を消します。元には戻せません。よろしいですか？")) return;
+    if (!window.confirm(T("この感想を消します。元には戻せません。よろしいですか？"))) return;
     const { error } = await createClient().from("feedback").delete().eq("id", id);
     if (error) setMsg(error.message);
     else {
@@ -193,9 +191,9 @@ export default function FeedbackPage() {
     if (
       !window.confirm(
         [
-          `選んだ ${ids.length} 件を消します。`,
+          fill(T("選んだ {0} 件を消します。"), ids.length),
           "",
-          "元には戻せません。よろしいですか？",
+          T("元には戻せません。よろしいですか？"),
         ].join(BR),
       )
     )
@@ -203,24 +201,24 @@ export default function FeedbackPage() {
 
     const { data, error } = await createClient().rpc("feedback_purge", { p_ids: ids });
     if (error) {
-      setMsg(`${error.message}（base/05_feedback_history.sql をまだ入れていない場合は、先に入れてください）`);
+      setMsg(fill(T("{0}（base/05_feedback_history.sql をまだ入れていない場合は、先に入れてください）"), error.message));
       return;
     }
     setRows((prev) => prev.filter((r) => !picked.has(r.id)));
     setPicked(new Set());
-    setMsg(`${data as number} 件を消しました。`);
+    setMsg(fill(T("{0} 件を消しました。"), data as number));
   };
 
   /** 既読をぜんぶ消す。二度たずねる */
   const removeAllRead = async () => {
     if (read.length === 0) return;
-    if (!window.confirm(`既読 ${read.length} 件を、ぜんぶ消します。よろしいですか？`)) return;
+    if (!window.confirm(fill(T("既読 {0} 件を、ぜんぶ消します。よろしいですか？"), read.length))) return;
     if (
       !window.confirm(
         [
-          `本当に ${read.length} 件を消しますか？`,
+          fill(T("本当に {0} 件を消しますか？"), read.length),
           "",
-          "これが最後の確認です。元には戻せません。",
+          T("これが最後の確認です。元には戻せません。"),
         ].join(BR),
       )
     )
@@ -229,12 +227,12 @@ export default function FeedbackPage() {
     const ids = read.map((r) => r.id);
     const { data, error } = await createClient().rpc("feedback_purge", { p_ids: ids });
     if (error) {
-      setMsg(`${error.message}（base/05_feedback_history.sql をまだ入れていない場合は、先に入れてください）`);
+      setMsg(fill(T("{0}（base/05_feedback_history.sql をまだ入れていない場合は、先に入れてください）"), error.message));
       return;
     }
     setRows((prev) => prev.filter((r) => !r.handled));
     setPicked(new Set());
-    setMsg(`${data as number} 件を消しました。`);
+    setMsg(fill(T("{0} 件を消しました。"), data as number));
   };
 
   /* ---------------- 表示 ---------------- */
@@ -265,11 +263,11 @@ export default function FeedbackPage() {
       {/* 数と、星の平均 */}
       <div className="rounded-xl bg-slate-50 p-3">
         <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold text-slate-700">
-          <span>ぜんぶで {rows.length} 件</span>
+          <span>{fill(T("ぜんぶで {0} 件"), rows.length)}</span>
           <span className={fresh.length > 0 ? "text-blue-700" : "text-slate-400"}>
-            新規 {fresh.length} 件
+            {fill(T("新規 {0} 件"), fresh.length)}
           </span>
-          <span className="text-slate-500">既読 {read.length} 件</span>
+          <span className="text-slate-500">{fill(T("既読 {0} 件"), read.length)}</span>
         </div>
 
         {average ? (
@@ -281,7 +279,7 @@ export default function FeedbackPage() {
                 <span className="text-slate-300">{"★".repeat(5 - Math.round(average.value))}</span>
               </span>
               <span className="text-[10px] text-slate-500">
-                星を付けた {average.n} 件の平均
+                {fill(T("星を付けた {0} 件の平均"), average.n)}
               </span>
             </div>
 
@@ -307,7 +305,7 @@ export default function FeedbackPage() {
         )}
 
         <p className="mt-2 text-[10px] leading-relaxed text-slate-500">
-          誰が書いたかは、ふだんは<b>{T("出しません")}</b>。
+          {T("誰が書いたかは、ふだんは")}<b>{T("出しません")}</b>。
           {T("誰が書いたかは、この画面のどこからも出せません。")}
           {T("押したことと、押したのが誰かは記録に残ります。")}
         </p>
@@ -321,7 +319,7 @@ export default function FeedbackPage() {
             tab === "new" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600"
           }`}
         >
-          新規（{fresh.length}）
+          {fill(T("新規（{0}）"), fresh.length)}
         </button>
         <button
           onClick={() => setTab("read")}
@@ -329,7 +327,7 @@ export default function FeedbackPage() {
             tab === "read" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600"
           }`}
         >
-          既読（{read.length}）
+          {fill(T("既読（{0}）"), read.length)}
         </button>
       </div>
 
@@ -363,14 +361,14 @@ export default function FeedbackPage() {
               }
               className="shrink-0 rounded-lg bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-600 transition hover:bg-slate-200 active:scale-95"
             >
-              {picked.size === read.length ? "選ぶのをやめる" : "ぜんぶ選ぶ"}
+              {picked.size === read.length ? T("選ぶのをやめる") : T("ぜんぶ選ぶ")}
             </button>
             <button
               onClick={() => void removePicked()}
               disabled={picked.size === 0}
               className="shrink-0 rounded-lg bg-red-50 px-2.5 py-1 text-[10px] font-bold text-red-700 transition hover:bg-red-100 active:scale-95 disabled:bg-slate-100 disabled:text-slate-400"
             >
-              選んだ {picked.size} 件を消す
+              {fill(T("選んだ {0} 件を消す"), picked.size)}
             </button>
             <button
               onClick={() => void removeAllRead()}
@@ -413,7 +411,7 @@ export default function FeedbackPage() {
                         return n;
                       })
                     }
-                    aria-label={chosen ? "選ぶのをやめる" : "選ぶ"}
+                    aria-label={chosen ? T("選ぶのをやめる") : T("選ぶ")}
                     className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold transition active:scale-90 ${
                       chosen ? "bg-red-600 text-white" : "bg-slate-200 text-transparent"
                     }`}
@@ -471,9 +469,9 @@ export default function FeedbackPage() {
           <li className="rounded-xl bg-slate-50 p-6 text-center text-xs text-slate-500">
             {tab === "new"
               ? rows.length === 0
-                ? "まだ届いていません。"
-                : "新規はありません。ぜんぶ読み終えています。"
-              : "既読はまだありません。"}
+                ? T("まだ届いていません。")
+                : T("新規はありません。ぜんぶ読み終えています。")
+              : T("既読はまだありません。")}
           </li>
         )}
       </ul>

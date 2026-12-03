@@ -62,6 +62,7 @@ import {
 } from "@/lib/roster";
 import { buildXlsx, type Sheet } from "@/lib/xlsxOut";
 import { soon } from "@/lib/soon";
+import { fill } from "@/lib/i18n";
 
 /* 確認の文を組み立てるときの改行。書き換えの途中で消えないよう、変数にしてある */
 const BR = String.fromCharCode(10);
@@ -355,7 +356,7 @@ export default function CampusPage() {
   /** 一人ずつ手で入れる欄 */
   const [manualOpen, setManualOpen] = useState(false);
   const [one, setOne] = useState({
-    kind: "学生",
+    kind: T("学生"),
     email: "",
     name: "",
     grade: "",
@@ -506,14 +507,14 @@ export default function CampusPage() {
           kind: "err",
           text:
             e instanceof Error
-              ? `${e.message}（base/03_roster.sql を入れ直していない場合は、先に入れてください）`
+              ? fill(T("{0}（base/03_roster.sql を入れ直していない場合は、先に入れてください）"), e.message)
               : String(e),
         });
       } finally {
         setRBusy(false);
       }
     },
-    [rq, rGrade, rDept, rClassNo],
+    [rq, rGrade, rDept, rClassNo, T],
   );
 
   /**
@@ -642,7 +643,7 @@ export default function CampusPage() {
       return {
         rows: pick ? rows.filter((x) => pick.includes(String(x.kind ?? "other") as PeopleKind)) : rows,
         how: 2,
-        note: "課外活動リーダーの欄（Q列・R列）は、base/03_roster.sql を入れると出ます。",
+        note: T("課外活動リーダーの欄（Q列・R列）は、base/03_roster.sql を入れると出ます。"),
       };
     } catch {
       /* 次を試す */
@@ -669,7 +670,7 @@ export default function CampusPage() {
     return {
       rows,
       how: 3,
-      note: "身分ごとに訊く古いやり方で集めました。base/03_roster.sql を入れると、一度で確かに集められます。",
+      note: T("身分ごとに訊く古いやり方で集めました。base/03_roster.sql を入れると、一度で確かに集められます。"),
     };
   };
 
@@ -740,8 +741,8 @@ export default function CampusPage() {
       setMsg({
         kind: short ? "err" : "ok",
         text: short
-          ? `${all.length} 人ぶんを集めましたが、席は ${seats} 人あります。${seats - all.length} 人ぶんが入っていません。${note}`
-          : `${all.length} 人ぶんを集めました（${inner}）。下の「保存する」を押してください。${note}`,
+          ? fill(T("{0} 人ぶんを集めましたが、席は {1} 人あります。{2} 人ぶんが入っていません。{3}"), all.length, seats, seats - all.length, note)
+          : fill(T("{0} 人ぶんを集めました（{1}）。下の「保存する」を押してください。{2}"), all.length, inner, note),
       });
       noteEvent("people", `ログインしている人を xlsx に書き出しました（${all.length} 人）`, {
         人数: all.length,
@@ -765,7 +766,7 @@ export default function CampusPage() {
             : String(e);
       setMsg({
         kind: "err",
-        text: `${raw}｜base/03_roster.sql が入っているかをお確かめください。`,
+        text: fill(T("{0}｜base/03_roster.sql が入っているかをお確かめください。"), raw),
       });
       noteError("people", "ログインしている人を書き出せませんでした", e);
     } finally {
@@ -812,14 +813,14 @@ export default function CampusPage() {
           kind: "err",
           text:
             e instanceof Error
-              ? `${e.message}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）`
+              ? fill(T("{0}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）"), e.message)
               : String(e),
         });
       } finally {
         setListBusy(false);
       }
     },
-    [],
+    [T],
   );
 
   /**
@@ -851,10 +852,10 @@ export default function CampusPage() {
     if (
       !window.confirm(
         [
-          `${label} を名簿から消します。`,
+          fill(T("{0} を名簿から消します。"), label),
           "",
-          "消えるのは突き合わせ用の名簿だけで、その人の席は残ります。",
-          "元には戻せません。よろしいですか？",
+          T("消えるのは突き合わせ用の名簿だけで、その人の席は残ります。"),
+          T("元には戻せません。よろしいですか？"),
         ].join(BR),
       )
     )
@@ -868,12 +869,12 @@ export default function CampusPage() {
       if (error) throw error;
       setMsg(
         (data as number) > 0
-          ? { kind: "ok", text: `${label} を名簿から消しました。` }
+          ? { kind: "ok", text: fill(T("{0} を名簿から消しました。"), label) }
           : { kind: "err", text: T("その人は名簿にいませんでした。") },
       );
       await load();
     } catch (e) {
-      setMsg({ kind: "err", text: e instanceof Error ? e.message : String(e) });
+      setMsg({ kind: "err", text: e instanceof Error ? T(e.message) : String(e) });
     } finally {
       setListBusy(false);
     }
@@ -918,13 +919,13 @@ export default function CampusPage() {
     if (
       !window.confirm(
         [
-          `印を付けた ${rPicked.length} 件を名簿から消します。`,
+          fill(T("印を付けた {0} 件を名簿から消します。"), rPicked.length),
           "",
           ...names.slice(0, 10).map((n) => "  " + n),
-          names.length > 10 ? `  ほか ${rPicked.length - 10} 件` : "",
+          names.length > 10 ? fill(T("  ほか {0} 件"), rPicked.length - 10) : "",
           "",
-          "消えるのは突き合わせ用の名簿だけで、その人の席は残ります。",
-          "元には戻せません。よろしいですか？",
+          T("消えるのは突き合わせ用の名簿だけで、その人の席は残ります。"),
+          T("元には戻せません。よろしいですか？"),
         ]
           .filter((s) => s !== "")
           .join(BR),
@@ -939,7 +940,7 @@ export default function CampusPage() {
         p_keys: rPicked,
       });
       if (error) throw error;
-      setMsg({ kind: "ok", text: `${data ?? 0} 件を名簿から消しました。` });
+      setMsg({ kind: "ok", text: fill(T("{0} 件を名簿から消しました。"), data ?? 0) });
       setRPicked([]);
       const at = rPicked.length >= rStudents.length + rStaff.length ? Math.max(0, rPage - 1) : rPage;
       setRPage(at);
@@ -950,7 +951,7 @@ export default function CampusPage() {
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/03_roster.sql を入れ直していない場合は、先に入れてください）`
+            ? fill(T("{0}（base/03_roster.sql を入れ直していない場合は、先に入れてください）"), e.message)
             : String(e),
       });
     } finally {
@@ -980,7 +981,7 @@ export default function CampusPage() {
 
     const one = {
       row: 1,
-      kind: isStudent ? "学生" : rKind === "teacher" ? "教授" : "その他",
+      kind: isStudent ? T("学生") : rKind === "teacher" ? T("教授") : T("その他"),
       email: row.email,
       name: rForm.name,
       grade: isStudent ? String(rForm.grade || "") : "",
@@ -998,18 +999,18 @@ export default function CampusPage() {
       if (error) throw error;
       const rep = data as { students: number; staff: number; rejected: { why: string }[] };
       if (rep.rejected.length > 0) {
-        setMsg({ kind: "err", text: `直せませんでした：${rep.rejected[0].why}` });
+        setMsg({ kind: "err", text: fill(T("直せませんでした：{0}"), rep.rejected[0].why) });
         return;
       }
       setMsg({
         kind: "ok",
-        text: `${rForm.name || (isStudent ? s.student_no : t.email)} を直しました。`,
+        text: fill(T("{0} を直しました。"), rForm.name || (isStudent ? s.student_no : t.email)),
       });
       setREdit(null);
       setRForm(null);
       await loadRoster(rKind, rPage, true);
     } catch (e) {
-      setMsg({ kind: "err", text: e instanceof Error ? e.message : String(e) });
+      setMsg({ kind: "err", text: e instanceof Error ? T(e.message) : String(e) });
     } finally {
       setRBusy(false);
     }
@@ -1081,16 +1082,14 @@ export default function CampusPage() {
     if (
       !window.confirm(
         [
-          deptPick === "new" ? "学科を新しく登録します。" : "学科の記号を直します。",
+          deptPick === "new" ? T("学科を新しく登録します。") : T("学科の記号を直します。"),
           "",
-          `  学部  ${facLabel}${facPick === "new" ? "（新しく作ります）" : ""}`,
-          `  学科  ${dLabel}`,
-          `  記号  ${code || "（無し）"}${
-            deptPick !== "new" && before !== code ? `（いまは ${before || "無し"}）` : ""
-          }`,
+          fill(T("  学部  {0}{1}"), facLabel, facPick === "new" ? T("（新しく作ります）") : ""),
+          fill(T("  学科  {0}"), dLabel),
+          fill(T("  記号  {0}{1}"), code || T("（無し）"), deptPick !== "new" && before !== code ? fill(T("（いまは {0}）"), before || T("無し")) : ""),
           "",
-          "この記号で、申請してきた人の学科と突き合わせます。",
-          "よろしいですか？",
+          T("この記号で、申請してきた人の学科と突き合わせます。"),
+          T("よろしいですか？"),
         ].join(BR),
       )
     )
@@ -1119,14 +1118,14 @@ export default function CampusPage() {
           .from("departments")
           .insert({ faculty_id: facId, name: dName, code });
         if (error) throw error;
-        setMsg({ kind: "ok", text: `${facLabel} に「${dName}（${code || "記号なし"}）」を足しました。` });
+        setMsg({ kind: "ok", text: fill(T("{0} に「{1}（{2}）」を足しました。"), facLabel, dName, code || T("記号なし")) });
       } else {
         const { error } = await supabase
           .from("departments")
           .update({ code })
           .eq("id", Number(deptPick));
         if (error) throw error;
-        setMsg({ kind: "ok", text: `${dLabel} の記号を「${code || "無し"}」にしました。` });
+        setMsg({ kind: "ok", text: fill(T("{0} の記号を「{1}」にしました。"), dLabel, code || T("無し")) });
       }
 
       setFacNew("");
@@ -1135,16 +1134,16 @@ export default function CampusPage() {
       setDeptPick("new");
       await load();
     } catch (e) {
-      const m = e instanceof Error ? e.message : String(e);
+      const m = e instanceof Error ? T(e.message) : String(e);
       setMsg({
         kind: "err",
         text: /departments_code_key/.test(m)
-          ? `その記号（${code}）は、ほかの学科が使っています。別の記号にしてください。`
+          ? fill(T("その記号（{0}）は、ほかの学科が使っています。別の記号にしてください。"), code)
           : /departments_faculty_name_key/.test(m)
-            ? `${facLabel} には、もう「${dName}」があります。`
+            ? fill(T("{0} には、もう「{1}」があります。"), facLabel, dName)
             : /faculties_name_key/.test(m)
-              ? `「${facName}」という学部は、もうあります。上の欄から選んでください。`
-              : `${m}（base/02_campus.sql を入れ直していない場合は、先に入れてください）`,
+              ? fill(T("「{0}」という学部は、もうあります。上の欄から選んでください。"), facName)
+              : fill(T("{0}（base/02_campus.sql を入れ直していない場合は、先に入れてください）"), m),
       });
     } finally {
       setBusy(false);
@@ -1191,15 +1190,15 @@ export default function CampusPage() {
       setMsg({
         kind: "err",
         text:
-          (e instanceof Error ? e.message : String(e)) +
-          "（base/03_roster.sql をまだ入れていない場合は、先に入れてください）",
+          (e instanceof Error ? T(e.message) : String(e)) +
+          T("（base/03_roster.sql をまだ入れていない場合は、先に入れてください）"),
       });
       setLeadRows([]);
       setLeadTotal(0);
     } finally {
       setLeadBusy(false);
     }
-  }, [leadQ, leadPick]);
+  }, [leadQ, leadPick, T]);
 
   // 開いたときに、団体の一覧を読む（分類 → 団体 と選ばせるため）
   useEffect(() => {
@@ -1277,14 +1276,14 @@ export default function CampusPage() {
           kind: "err",
           text:
             e instanceof Error
-              ? `${e.message}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）`
+              ? fill(T("{0}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）"), e.message)
               : String(e),
         });
       } finally {
         setPickBusy(false);
       }
     },
-    [],
+    [T],
   );
 
   /**
@@ -1311,21 +1310,21 @@ export default function CampusPage() {
    */
   const addActivity = async () => {
     if (!canManage(role)) {
-      setMsg({ kind: "err", text: "課外活動を増やせるのは、レベル2.2 と管理者だけです。" });
+      setMsg({ kind: "err", text: T("課外活動を増やせるのは、レベル2.2 と管理者だけです。") });
       return;
     }
     const name = newActName.trim();
     if (newActCat === null) {
-      setMsg({ kind: "err", text: "何系の活動かを選んでください。" });
+      setMsg({ kind: "err", text: T("何系の活動かを選んでください。") });
       return;
     }
     if (name === "") {
-      setMsg({ kind: "err", text: "課外活動の名前を入れてください。" });
+      setMsg({ kind: "err", text: T("課外活動の名前を入れてください。") });
       return;
     }
     const same = leadActs.find((a) => a.name.replace(/\s/g, "") === name.replace(/\s/g, ""));
     if (same) {
-      setMsg({ kind: "err", text: `「${same.name}」は、もう入っています。` });
+      setMsg({ kind: "err", text: fill(T("「{0}」は、もう入っています。"), same.name) });
       return;
     }
 
@@ -1333,13 +1332,13 @@ export default function CampusPage() {
     if (
       !window.confirm(
         [
-          `課外活動を一つ増やします。`,
+          T("課外活動を一つ増やします。"),
           "",
-          `  系統  ${catName}`,
-          `  名前  ${name}`,
+          fill(T("  系統  {0}"), catName),
+          fill(T("  名前  {0}"), name),
           "",
-          "増やすと、リーダーの名簿・予定の登録・学内の情報の三つに出てきます。",
-          "よろしいですか？",
+          T("増やすと、リーダーの名簿・予定の登録・学内の情報の三つに出てきます。"),
+          T("よろしいですか？"),
         ].join(BR),
       )
     )
@@ -1363,15 +1362,15 @@ export default function CampusPage() {
         .order("sort_order");
       setLeadActs((data as { id: number; category_id: number | null; name: string }[]) ?? []);
       setNewActName("");
-      setMsg({ kind: "ok", text: `${catName} に「${name}」を増やしました。` });
+      setMsg({ kind: "ok", text: fill(T("{0} に「{1}」を増やしました。"), catName, name) });
       noteEvent("campus", `課外活動を増やしました（${name}）`, { 系統: catName, 名前: name });
     } catch (e) {
-      const m = e instanceof Error ? e.message : String(e);
+      const m = e instanceof Error ? T(e.message) : String(e);
       setMsg({
         kind: "err",
         text: /duplicate|unique/i.test(m)
-          ? `「${name}」は、もう入っています。`
-          : `${m}（base/02_campus.sql をまだ入れていない場合は、先に入れてください）`,
+          ? fill(T("「{0}」は、もう入っています。"), name)
+          : fill(T("{0}（base/02_campus.sql をまだ入れていない場合は、先に入れてください）"), m),
       });
       noteError("campus", "課外活動を増やせませんでした", e);
     } finally {
@@ -1383,13 +1382,13 @@ export default function CampusPage() {
     /* すべて数字の8桁だけ。学籍番号（c1234567）は番号ではない */
     const no = leadNo.replace(/[^0-9]/g, "");
     if (leadAct === null) {
-      setMsg({ kind: "err", text: "どこの団体かを選んでください。" });
+      setMsg({ kind: "err", text: T("どこの団体かを選んでください。") });
       return;
     }
     if (no.length !== 8) {
       setMsg({
         kind: "err",
-        text: `番号は、すべて数字の8桁で入れてください（いま ${no.length}桁）。`,
+        text: fill(T("番号は、すべて数字の8桁で入れてください（いま {0}桁）。"), no.length),
       });
       return;
     }
@@ -1397,13 +1396,13 @@ export default function CampusPage() {
     if (
       !window.confirm(
         [
-          "課外活動リーダーの名簿に、一人足します。",
+          T("課外活動リーダーの名簿に、一人足します。"),
           "",
-          `  団体  ${act?.name ?? ""}`,
-          `  番号  ${no}`,
-          leadName.trim() ? `  氏名  ${leadName.trim()}` : "",
+          fill(T("  団体  {0}"), act?.name ?? ""),
+          fill(T("  番号  {0}"), no),
+          leadName.trim() ? fill(T("  氏名  {0}"), leadName.trim()) : "",
           "",
-          "この番号の人が申請すると、kit-agent が通します。",
+          T("この番号の人が申請すると、kit-agent が通します。"),
         ]
           .filter((x) => x !== "")
           .join(BR),
@@ -1418,16 +1417,16 @@ export default function CampusPage() {
         .from("club_leaders")
         .insert({ activity_id: leadAct, number: no, full_name: leadName.trim() });
       if (error) throw error;
-      setMsg({ kind: "ok", text: `${act?.name ?? ""} に ${no} を足しました。` });
+      setMsg({ kind: "ok", text: fill(T("{0} に {1} を足しました。"), act?.name ?? "", no) });
       setLeadNo("");
       setLeadName("");
       await loadLeaders();
     } catch (e) {
-      const m = e instanceof Error ? e.message : String(e);
+      const m = e instanceof Error ? T(e.message) : String(e);
       setMsg({
         kind: "err",
         text: /duplicate|club_leaders_one/.test(m)
-          ? "その団体には、その番号がもう入っています。"
+          ? T("その団体には、その番号がもう入っています。")
           : m,
       });
     } finally {
@@ -1439,14 +1438,14 @@ export default function CampusPage() {
     if (
       !window.confirm(
         [
-          "課外活動リーダーの名簿から、一人外します。",
+          T("課外活動リーダーの名簿から、一人外します。"),
           "",
-          `  団体  ${r.activity_name}`,
-          `  番号  ${r.number}`,
-          r.full_name ? `  氏名  ${r.full_name}` : "",
+          fill(T("  団体  {0}"), r.activity_name),
+          fill(T("  番号  {0}"), r.number),
+          r.full_name ? fill(T("  氏名  {0}"), r.full_name) : "",
           "",
-          "外すと、その人は次に確かめたときにリーダーでなくなります。",
-          "（申請で付いた権限だけが学生に戻ります。手で付けた権限は残ります）",
+          T("外すと、その人は次に確かめたときにリーダーでなくなります。"),
+          T("（申請で付いた権限だけが学生に戻ります。手で付けた権限は残ります）"),
         ]
           .filter((x) => x !== "")
           .join(BR),
@@ -1459,10 +1458,10 @@ export default function CampusPage() {
     try {
       const { error } = await createClient().from("club_leaders").delete().eq("id", r.id);
       if (error) throw error;
-      setMsg({ kind: "ok", text: `${r.activity_name} から ${r.number} を外しました。` });
+      setMsg({ kind: "ok", text: fill(T("{0} から {1} を外しました。"), r.activity_name, r.number) });
       await loadLeaders();
     } catch (e) {
-      setMsg({ kind: "err", text: e instanceof Error ? e.message : String(e) });
+      setMsg({ kind: "err", text: e instanceof Error ? T(e.message) : String(e) });
     } finally {
       setLeadBusy(false);
     }
@@ -1490,34 +1489,34 @@ export default function CampusPage() {
     if (
       !window.confirm(
         [
-          `学科「${d.name}${d.code ? `（${d.code}）` : ""}」を消します。`,
+          fill(T("学科「{0}{1}」を消します。"), d.name, d.code ? `（${d.code}）` : ""),
           "",
-          used > 0 ? `  この学科の科目 ${used} 件は、学科が「無し」になります` : "  この学科の科目はありません",
-          "  科目そのものと、入れてある予定は残ります",
+          used > 0 ? fill(T("  この学科の科目 {0} 件は、学科が「無し」になります"), used) : T("  この学科の科目はありません"),
+          T("  科目そのものと、入れてある予定は残ります"),
           "",
           d.code
-            ? `記号「${d.code}」の人の申請は、これ以降その学科として通らなくなります。`
+            ? fill(T("記号「{0}」の人の申請は、これ以降その学科として通らなくなります。"), d.code)
             : "",
-          "元には戻せません。よろしいですか？",
+          T("元には戻せません。よろしいですか？"),
         ]
           .filter((x) => x !== "")
           .join(BR),
       )
     )
       return;
-    if (!window.confirm(`本当に「${d.name}」を消しますか？${BR}${BR}これが最後の確認です。`)) return;
+    if (!window.confirm(fill(T("本当に「{0}」を消しますか？{1}{2}これが最後の確認です。"), d.name, BR, BR))) return;
 
     setBusy(true);
     setMsg(null);
     try {
       const { error } = await createClient().from("departments").delete().eq("id", d.id);
       if (error) throw error;
-      setMsg({ kind: "ok", text: `学科「${d.name}」を消しました。` });
+      setMsg({ kind: "ok", text: fill(T("学科「{0}」を消しました。"), d.name) });
       setDeptPick("new");
       setCodeNew("");
       await load();
     } catch (e) {
-      setMsg({ kind: "err", text: e instanceof Error ? e.message : String(e) });
+      setMsg({ kind: "err", text: e instanceof Error ? T(e.message) : String(e) });
     } finally {
       setBusy(false);
     }
@@ -1538,16 +1537,16 @@ export default function CampusPage() {
     if (
       !window.confirm(
         [
-          `学部「${f.name}」を消します。`,
+          fill(T("学部「{0}」を消します。"), f.name),
           "",
           inside.length > 0
-            ? `★この学部の学科 ${inside.length} 件も、一緒に消えます`
-            : "  この学部に学科はありません",
+            ? fill(T("★この学部の学科 {0} 件も、一緒に消えます"), inside.length)
+            : T("  この学部に学科はありません"),
           ...inside.slice(0, 8).map((d) => `    ・${d.name}${d.code ? `（${d.code}）` : ""}`),
-          inside.length > 8 ? `    ほか ${inside.length - 8} 件` : "",
+          inside.length > 8 ? fill(T("    ほか {0} 件"), inside.length - 8) : "",
           "",
-          "消えた学科の科目は、学科が「無し」になります。",
-          "元には戻せません。よろしいですか？",
+          T("消えた学科の科目は、学科が「無し」になります。"),
+          T("元には戻せません。よろしいですか？"),
         ]
           .filter((x) => x !== "")
           .join(BR),
@@ -1556,7 +1555,7 @@ export default function CampusPage() {
       return;
     if (
       !window.confirm(
-        `本当に「${f.name}」と、その中の ${inside.length} 学科を消しますか？${BR}${BR}これが最後の確認です。`,
+        fill(T("本当に「{0}」と、その中の {1} 学科を消しますか？{2}{3}これが最後の確認です。"), f.name, inside.length, BR, BR),
       )
     )
       return;
@@ -1566,13 +1565,13 @@ export default function CampusPage() {
     try {
       const { error } = await createClient().from("faculties").delete().eq("id", f.id);
       if (error) throw error;
-      setMsg({ kind: "ok", text: `学部「${f.name}」を消しました。` });
+      setMsg({ kind: "ok", text: fill(T("学部「{0}」を消しました。"), f.name) });
       setFacPick("new");
       setDeptPick("new");
       setCodeNew("");
       await load();
     } catch (e) {
-      setMsg({ kind: "err", text: e instanceof Error ? e.message : String(e) });
+      setMsg({ kind: "err", text: e instanceof Error ? T(e.message) : String(e) });
     } finally {
       setBusy(false);
     }
@@ -1608,7 +1607,7 @@ export default function CampusPage() {
       });
       if (kept.length === 0) setMsg({ kind: "err", text: T("中身のある行がありませんでした") });
     } catch (e) {
-      setMsg({ kind: "err", text: e instanceof Error ? e.message : "読めませんでした" });
+      setMsg({ kind: "err", text: e instanceof Error ? T(e.message) : T("読めませんでした") });
       noteError("roster", `xlsx を読めませんでした（${file.name}）`, e);
     } finally {
       setBusy(false);
@@ -1628,7 +1627,7 @@ export default function CampusPage() {
       setReport(rep);
       setMsg({
         kind: "ok",
-        text: `学生 ${rep.students} 件、教授・その他 ${rep.staff} 件を入れました。`,
+        text: fill(T("学生 {0} 件、教授・その他 {1} 件を入れました。"), rep.students, rep.staff),
       });
       /*
        * 何行入って何行落ちたかを、履歴に残す。
@@ -1644,7 +1643,7 @@ export default function CampusPage() {
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）`
+            ? fill(T("{0}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）"), e.message)
             : String(e),
       });
       noteError("roster", `名簿を取り込めませんでした（${fileName}／${rows.length} 行）`, e);
@@ -1668,9 +1667,9 @@ export default function CampusPage() {
       if (error) throw error;
       const rep = data as Report;
       if (rep.rejected.length > 0) {
-        setMsg({ kind: "err", text: `入れられません: ${rep.rejected[0].why}` });
+        setMsg({ kind: "err", text: fill(T("入れられません: {0}"), rep.rejected[0].why) });
       } else {
-        setMsg({ kind: "ok", text: `${one.name} さんを入れました。` });
+        setMsg({ kind: "ok", text: fill(T("{0} さんを入れました。"), one.name) });
         setOne((o) => ({
           ...o,
           email: "",
@@ -1691,7 +1690,7 @@ export default function CampusPage() {
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）`
+            ? fill(T("{0}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）"), e.message)
             : String(e),
       });
     } finally {
@@ -1731,22 +1730,22 @@ export default function CampusPage() {
     if (!next) {
       const first = window.confirm(
         [
-          `${kind.label}のドメインを「なし」にします。`,
+          fill(T("{0}のドメインを「なし」にします。"), kind.label),
           "",
-          "この身分の人は、ドメインが合っていなくても通るようになります。",
-          "外部のアドレスの人を受け入れたいときのための設定です。",
+          T("この身分の人は、ドメインが合っていなくても通るようになります。"),
+          T("外部のアドレスの人を受け入れたいときのための設定です。"),
           "",
-          "続けますか？",
+          T("続けますか？"),
         ].join(BR),
       );
       if (!first) return;
       const second = window.confirm(
         [
-          "本当に「なし」にしますか？",
+          T("本当に「なし」にしますか？"),
           "",
-          "これが最後の確認です。",
-          "一つでも「なし」があると、席を作るところでもドメインを見なくなります",
-          "（席を作る時点では、その人がどの身分かまだ分からないため）。",
+          T("これが最後の確認です。"),
+          T("一つでも「なし」があると、席を作るところでもドメインを見なくなります"),
+          T("（席を作る時点では、その人がどの身分かまだ分からないため）。"),
         ].join(BR),
       );
       if (!second) return;
@@ -1764,8 +1763,8 @@ export default function CampusPage() {
       setMsg({
         kind: "ok",
         text:
-          `${kind.label}のドメインを「${next ? "あり" : "なし"}」にしました。` +
-          (next ? "" : "この身分は、ドメインが合っていなくても通ります。"),
+          fill(T("{0}のドメインを「{1}」にしました。"), kind.label, next ? T("あり") : T("なし")) +
+          (next ? "" : T("この身分は、ドメインが合っていなくても通ります。")),
       });
       await load();
     } catch (e) {
@@ -1773,7 +1772,7 @@ export default function CampusPage() {
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）`
+            ? fill(T("{0}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）"), e.message)
             : String(e),
       });
     } finally {
@@ -1798,17 +1797,17 @@ export default function CampusPage() {
 
     const first = window.confirm(
       [
-        `${kind.label}のドメインを変えます。`,
+        fill(T("{0}のドメインを変えます。"), kind.label),
         "",
-        "  いま",
-        ...(before.length ? before.map((d) => "    " + d) : ["    （決めていません）"]),
-        "  あと",
-        ...(after.length ? after.map((d) => "    " + d) : ["    （決めていない状態に戻す）"]),
+        T("  いま"),
+        ...(before.length ? before.map((d) => "    " + d) : [T("    （決めていません）")]),
+        T("  あと"),
+        ...(after.length ? after.map((d) => "    " + d) : [T("    （決めていない状態に戻す）")]),
         "",
-        "これから席を作る人に効きます。",
-        "いまログインしている人は、そのまま使い続けられます。",
+        T("これから席を作る人に効きます。"),
+        T("いまログインしている人は、そのまま使い続けられます。"),
         "",
-        "続けますか？",
+        T("続けますか？"),
       ].join(BR),
     );
     if (!first) return;
@@ -1816,13 +1815,13 @@ export default function CampusPage() {
     const second = window.confirm(
       [
         after.length
-          ? `本当に、この ${after.length} つにしますか？`
-          : "本当に「決めていない」に戻しますか？",
+          ? fill(T("本当に、この {0} つにしますか？"), after.length)
+          : T("本当に「決めていない」に戻しますか？"),
         "",
-        "これが最後の確認です。",
+        T("これが最後の確認です。"),
         after.length
-          ? "ここに並んでいない アドレスでは、新しく申請できなくなります。"
-          : "決めていない状態に戻すと、この身分ではドメインを見なくなります。",
+          ? T("ここに並んでいない アドレスでは、新しく申請できなくなります。")
+          : T("決めていない状態に戻すと、この身分ではドメインを見なくなります。"),
       ].join(BR),
     );
     if (!second) return;
@@ -1841,9 +1840,7 @@ export default function CampusPage() {
       setDraftDomains(list);
       setMsg({
         kind: "ok",
-        text: `${kind.label}のドメインを ${
-          list.length ? list.join("・") : "（未設定）"
-        } にしました。ログイン中の人はそのままです。`,
+        text: fill(T("{0}のドメインを {1} にしました。ログイン中の人はそのままです。"), kind.label, list.length ? list.join("・") : T("（未設定）")),
       });
       await load();
     } catch (e) {
@@ -1851,7 +1848,7 @@ export default function CampusPage() {
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/03_roster.sql を入れ直していない場合は、先に入れてください）`
+            ? fill(T("{0}（base/03_roster.sql を入れ直していない場合は、先に入れてください）"), e.message)
             : String(e),
       });
     } finally {
@@ -1904,13 +1901,13 @@ export default function CampusPage() {
       */}
       <nav className="mb-3 grid grid-cols-2 gap-1.5">
         {[
-          ["/admin/rooms", "教室の登録"],
-          ["#depts", "学科登録"],
-          ["#leaders", "課外活動の情報"],
-          ["#domain", "ドメイン名確認"],
-          ["#people", "ログインしている人を見る"],
-          ["#xlsx", "xlsx から取り込む"],
-          ["#manual", "登録者を増やす"],
+          ["/admin/rooms", T("教室の登録")],
+          ["#depts", T("学科登録")],
+          ["#leaders", T("課外活動の情報")],
+          ["#domain", T("ドメイン名確認")],
+          ["#people", T("ログインしている人を見る")],
+          ["#xlsx", T("xlsx から取り込む")],
+          ["#manual", T("登録者を増やす")],
         ].map(([to, label]) => (
           <a
             key={to}
@@ -1926,18 +1923,17 @@ export default function CampusPage() {
       <div className="rounded-xl bg-slate-50 p-3">
         <div className="text-[11px] font-bold text-slate-500">{T("いま入っている名簿")}</div>
         <div className="mt-1 flex flex-wrap gap-3 text-xs font-bold text-slate-800">
-          <span>学生 {counts?.students ?? "—"}</span>
+          <span>{fill(T("学生 {0}"), counts?.students ?? "—")}</span>
           {canWrite && (
             <>
-              <span>教授 {counts?.teachers ?? "—"}</span>
-              <span>その他 {counts?.others ?? "—"}</span>
+              <span>{fill(T("教授 {0}"), counts?.teachers ?? "—")}</span>
+              <span>{fill(T("その他 {0}"), counts?.others ?? "—")}</span>
             </>
           )}
         </div>
         {!canWrite && (
           <p className="mt-1 text-[10px] leading-relaxed text-slate-500">
-            教授（レベル2）が見られるのは、<b>{T("学生の名簿だけ")}</b>です。
-            {T("教職員の名簿には8桁の番号が並ぶので、副管理者と管理者だけが見られます。")}
+            {T("教授（レベル2）が見られるのは、")}<b>{T("学生の名簿だけ")}</b>{fill(T("です。{0}"), T("教職員の名簿には8桁の番号が並ぶので、副管理者と管理者だけが見られます。"))}
           </p>
         )}
       </div>
@@ -1971,7 +1967,7 @@ export default function CampusPage() {
             }}
             className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600 transition hover:bg-slate-200 active:scale-95"
           >
-            {listOpen ? "閉じる" : "一覧を見る"}
+            {listOpen ? T("閉じる") : T("一覧を見る")}
           </button>
         </div>
 
@@ -2038,7 +2034,7 @@ export default function CampusPage() {
                 ? T("集めています…")
                 : outKinds.length === 0
                   ? T("ぜんぶ集める")
-                  : `${outKinds.map((k) => T(PEOPLE_KINDS.find((x) => x.id === k)?.label ?? k)).join("・")} を集める`}
+                  : fill(T("{0} を集める"), outKinds.map((k) => T(PEOPLE_KINDS.find((x) => x.id === k)?.label ?? k)).join("・"))}
             </button>
 
             {/*
@@ -2088,14 +2084,14 @@ export default function CampusPage() {
                   >
                     {T(k.label)}
                     <span className="mt-0.5 block text-[9px] font-normal opacity-70">
-                      {peopleCounts?.[k.id] ?? 0} 人
+                      {fill(T("{0} 人"), peopleCounts?.[k.id] ?? 0)}
                     </span>
                   </button>
                 ))}
               </div>
             ) : (
               <p className="rounded-lg bg-slate-50 px-2.5 py-1.5 text-[10px] leading-relaxed text-slate-500">
-                教授（レベル2）が見られるのは<b>{T("学生だけ")}</b>です。
+                {T("教授（レベル2）が見られるのは")}<b>{T("学生だけ")}</b>{T("です。")}
               </p>
             )}
 
@@ -2127,7 +2123,7 @@ export default function CampusPage() {
                   className="w-full rounded-lg bg-slate-100 px-2.5 py-2 text-[11px] outline-none focus:bg-white focus:ring-2 focus:ring-blue-500 disabled:text-slate-400"
                 >
                   <option value="">
-                    {facId === null ? "先に学部を選ぶ" : "学科（すべて）"}
+                    {facId === null ? T("先に学部を選ぶ") : T("学科（すべて）")}
                   </option>
                   {depts
                     .filter((d) => d.faculty_id === facId)
@@ -2147,15 +2143,15 @@ export default function CampusPage() {
               autoComplete="off"
               placeholder={
                 kindDef.byDept
-                  ? "名前・学籍番号・アドレス・クラスで探す"
-                  : "名前・アドレスで探す"
+                  ? T("名前・学籍番号・アドレス・クラスで探す")
+                  : T("名前・アドレスで探す")
               }
               className="mt-2 w-full rounded-lg bg-slate-100 px-3 py-2 text-xs outline-none focus:bg-white focus:ring-2 focus:ring-blue-500"
             />
 
             <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px] text-slate-500">
               <span className="font-bold">
-                {listBusy ? "探しています…" : `${total} 人`}
+                {listBusy ? T("探しています…") : fill(T("{0} 人"), total)}
               </span>
               <span className="text-slate-400">
                 {kindDef.byDept ? T("学年 → 学科 → クラス → 名列番号の順") : T("氏名の順")}
@@ -2206,11 +2202,11 @@ export default function CampusPage() {
                       </span>
                     )}
                     <span className="truncate text-xs font-bold text-slate-800">
-                      {p.full_name || "（名前なし）"}
+                      {p.full_name || T("（名前なし）")}
                     </span>
                   </div>
                   <div className="mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5 text-[10px] text-slate-500">
-                    {p.grade > 0 && <span>{p.grade}年</span>}
+                    {p.grade > 0 && <span>{fill(T("{0}年"), p.grade)}</span>}
                     {p.class_code && <span>{p.class_code}</span>}
                     {/* クラス（1〜10）。まだ入れていない人には出さない */}
                     {!!p.class_no && (
@@ -2219,11 +2215,11 @@ export default function CampusPage() {
                         {p.class_no}
                       </span>
                     )}
-                    {p.seat_no !== null && <span>{p.seat_no}番</span>}
+                    {p.seat_no !== null && <span>{fill(T("{0}番"), p.seat_no)}</span>}
                     {p.student_no && (
-                      <span className="font-mono">学籍番号 {p.student_no}</span>
+                      <span className="font-mono">{fill(T("学籍番号 {0}"), p.student_no)}</span>
                     )}
-                    {p.staff_no && <span className="font-mono">番号 {p.staff_no}</span>}
+                    {p.staff_no && <span className="font-mono">{fill(T("番号 {0}"), p.staff_no)}</span>}
                     {/* 教授の担当学科 */}
                     {(p.dept_codes ?? []).length > 0 && (
                       <span>
@@ -2238,8 +2234,8 @@ export default function CampusPage() {
               {!listBusy && people.length === 0 && (
                 <li className="px-2.5 py-6 text-center text-[11px] leading-relaxed text-slate-500">
                   {q.trim() || deptId !== null
-                    ? "見つかりませんでした。"
-                    : "この身分の人は、まだ登録されていません。"}
+                    ? T("見つかりませんでした。")
+                    : T("この身分の人は、まだ登録されていません。")}
                 </li>
               )}
             </ul>
@@ -2353,7 +2349,7 @@ export default function CampusPage() {
                     .map((d) => (
                       <option key={d.id} value={String(d.id)}>
                         {d.name}
-                        {d.code ? `（${d.code}）` : "（記号なし）"}
+                        {d.code ? `（${d.code}）` : T("（記号なし）")}
                       </option>
                     ))}
                 </select>
@@ -2612,8 +2608,7 @@ export default function CampusPage() {
                     <option value="">{T("学年（すべて）")}</option>
                     {GRADES.map((g) => (
                       <option key={g} value={g}>
-                        {g}
-                        {T("年")}
+                        {fill(T("{0}年"), g)}
                       </option>
                     ))}
                   </select>
@@ -2675,7 +2670,7 @@ export default function CampusPage() {
                           className="block w-full px-2.5 py-2 text-left transition hover:bg-white"
                         >
                           <span className="block truncate text-xs font-bold text-slate-800">
-                            {x.full_name || "（名前なし）"}
+                            {x.full_name || T("（名前なし）")}
                             <span className="ml-1.5 rounded bg-slate-200 px-1 py-0.5 text-[9px] font-bold text-slate-600">
                               {x.kind === "student" ? T("学生") : T("教職員・職員")}
                             </span>
@@ -2684,7 +2679,7 @@ export default function CampusPage() {
                             <span className="font-mono">
                               {x.number || x.student_no || x.email}
                             </span>
-                            {x.grade ? `　${x.grade}${T("年")}` : ""}
+                            {x.grade ? `　${fill(T("{0}年"), x.grade)}` : ""}
                             {x.class_code ? `　${x.class_code}` : ""}
                             {x.class_no ? `　${T("クラス")}${x.class_no}` : ""}
                             {x.seat_no ? `　${x.seat_no}${T("番")}` : ""}
@@ -2806,7 +2801,7 @@ export default function CampusPage() {
             }}
             className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600 transition hover:bg-slate-200 active:scale-95"
           >
-            {domainOpen ? "閉じる" : "ドメイン名確認"}
+            {domainOpen ? T("閉じる") : T("ドメイン名確認")}
           </button>
         </div>
 
@@ -2868,9 +2863,9 @@ export default function CampusPage() {
                               : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                           }`}
                         >
-                          {on ? "あり" : "なし"}
+                          {on ? T("あり") : T("なし")}
                           <span className="mt-0.5 block text-[9px] font-normal opacity-80">
-                            {on ? "このドメインだけ通す" : "合っていなくても通す"}
+                            {on ? T("このドメインだけ通す") : T("合っていなくても通す")}
                           </span>
                         </button>
                       );
@@ -2962,10 +2957,10 @@ export default function CampusPage() {
                     className="mt-2 w-full rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-400"
                   >
                     {busy
-                      ? "変えています…"
+                      ? T("変えています…")
                       : changed
-                        ? `${kind.label}のドメインを ${clean.length} つにする`
-                        : "変わっていません"}
+                        ? fill(T("{0}のドメインを {1} つにする"), kind.label, clean.length)
+                        : T("変わっていません")}
                   </button>
                 </>
               );
@@ -2980,7 +2975,7 @@ export default function CampusPage() {
       <section id="xlsx" className="mt-4 scroll-mt-4 rounded-xl border border-slate-200 p-3">
         <div className="text-xs font-bold text-slate-900">{T("xlsx から取り込む")}</div>
         <p className="mt-1 text-[10px] leading-relaxed text-slate-500">
-          1行が1人。<b>{T("A 身分（学生／教授／その他）・B メールアドレス・C 名前")}</b>
+          {T("1行が1人。")}<b>{T("A 身分（学生／教授／その他）・B メールアドレス・C 名前")}</b>
           {T("は全員に要ります。")}
           <br />
           {T("そのあとは身分で変わります。")}
@@ -3009,8 +3004,7 @@ export default function CampusPage() {
           <br />
           <b>{T("H 学籍番号")}</b>
           {T("は、アドレスに書いてある")}
-          <b>{T("7桁の数字")}</b>です
-          {T("（c1234567@… なら 1234567）。頭の一文字ごと書いてあっても構いません。")}
+          <b>{T("7桁の数字")}</b>{fill(T("です{0}"), T("（c1234567@… なら 1234567）。頭の一文字ごと書いてあっても構いません。"))}
           <br />
           <b>{T("1行目に見出しを入れておくと、その言葉で列を読み取ります。")}</b>
           {T("列を足しても、順を入れ替えても構いません。見出しが無いときだけ、A列から順に当てます。")}
@@ -3030,7 +3024,7 @@ export default function CampusPage() {
         {rows && (
           <>
             <p className="mt-2 text-[11px] font-bold text-slate-700">
-              {fileName}：{rows.length} 行を読みました
+              {fill(T("{0}：{1} 行を読みました"), fileName, rows.length)}
             </p>
 
             {/*
@@ -3087,28 +3081,28 @@ export default function CampusPage() {
               {rows.slice(0, 30).map((r) => (
                 <li key={r.row} className="truncate">
                   {r.row}: {r.kind} / {r.email} / {r.name}
-                  {r.grade ? ` / ${r.grade}年` : ""}
+                  {r.grade ? fill(T(" / {0}年"), r.grade) : ""}
                   {r.class_code ? ` / ${r.class_code}` : ""}
                   {r.class_no ? `-${r.class_no}` : ""}
                   {r.kind === "学生" ? (
                     <span className={r.seat_no ? "" : "font-bold text-red-600"}>
-                      {r.seat_no ? ` / ${r.seat_no}番` : " / 名列番号なし"}
+                      {r.seat_no ? fill(T(" / {0}番"), r.seat_no) : T(" / 名列番号なし")}
                     </span>
                   ) : null}
                   {r.student_no ? ` / ${r.student_no}` : ""}
                   {r.depts.length > 0 ? ` / ${r.depts.join("・")}` : ""}
                   {r.number ? ` / ${r.number}` : ""}
-                  {r.teaching ? ` / 教職${r.teaching}` : ""}
+                  {r.teaching ? fill(T(" / 教職{0}"), r.teaching) : ""}
                 </li>
               ))}
-              {rows.length > 30 && <li className="text-slate-400">ほか {rows.length - 30} 行</li>}
+              {rows.length > 30 && <li className="text-slate-400">{fill(T("ほか {0} 行"), rows.length - 30)}</li>}
             </ul>
             <button
               onClick={() => void send()}
               disabled={busy}
               className="mt-2 w-full rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-400"
             >
-              {busy ? "取り込んでいます…" : `${rows.length} 行を取り込む`}
+              {busy ? T("取り込んでいます…") : fill(T("{0} 行を取り込む"), rows.length)}
             </button>
           </>
         )}
@@ -3130,7 +3124,7 @@ export default function CampusPage() {
             onClick={() => setManualOpen((v) => !v)}
             className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600 transition hover:bg-slate-200 active:scale-95"
           >
-            {manualOpen ? "閉じる" : "手で入れる"}
+            {manualOpen ? T("閉じる") : T("手で入れる")}
           </button>
         </div>
 
@@ -3139,9 +3133,9 @@ export default function CampusPage() {
             <div className="grid grid-cols-3 gap-1.5">
               {(
                 [
-                  ["学生", "学生"],
-                  ["教授", "教授"],
-                  ["その他", "その他"],
+                  [T("学生"), T("学生")],
+                  [T("教授"), T("教授")],
+                  [T("その他"), T("その他")],
                 ] as const
               ).map(([id, label]) => (
                 <button
@@ -3158,7 +3152,7 @@ export default function CampusPage() {
               ))}
             </div>
 
-            <Field label="メールアドレス">
+            <Field label={T("メールアドレス")}>
               <input
                 value={one.email}
                 onChange={(e) => setOne((o) => ({ ...o, email: e.target.value }))}
@@ -3166,7 +3160,7 @@ export default function CampusPage() {
                 className={manualInput}
               />
             </Field>
-            <Field label="名前">
+            <Field label={T("名前")}>
               <input
                 value={one.name}
                 onChange={(e) => setOne((o) => ({ ...o, name: e.target.value }))}
@@ -3178,7 +3172,7 @@ export default function CampusPage() {
             {one.kind === "学生" ? (
               <>
                 <div className="grid grid-cols-4 gap-2">
-                  <Field label="学年">
+                  <Field label={T("学年")}>
                     <input
                       value={one.grade}
                       onChange={(e) =>
@@ -3189,7 +3183,7 @@ export default function CampusPage() {
                       className={manualInput}
                     />
                   </Field>
-                  <Field label="学科">
+                  <Field label={T("学科")}>
                     <input
                       value={one.class_code}
                       onChange={(e) =>
@@ -3199,7 +3193,7 @@ export default function CampusPage() {
                       className={manualInput}
                     />
                   </Field>
-                  <Field label="クラス">
+                  <Field label={T("クラス")}>
                     <input
                       value={one.class_no}
                       onChange={(e) =>
@@ -3213,7 +3207,7 @@ export default function CampusPage() {
                       className={manualInput}
                     />
                   </Field>
-                  <Field label="名列番号">
+                  <Field label={T("名列番号")}>
                     <input
                       value={one.seat_no}
                       onChange={(e) =>
@@ -3225,7 +3219,7 @@ export default function CampusPage() {
                     />
                   </Field>
                 </div>
-                <Field label="学籍番号（7桁の数字）">
+                <Field label={T("学籍番号（7桁の数字）")}>
                   <input
                     value={one.student_no}
                     onChange={(e) => setOne((o) => ({ ...o, student_no: e.target.value.trim() }))}
@@ -3238,7 +3232,7 @@ export default function CampusPage() {
                     {studentNoOf(one.email) && (
                       <>
                         <br />
-                        このアドレスなら <b className="font-mono">{studentNoOf(one.email)}</b> です。
+                        {T("このアドレスなら")} <b className="font-mono">{studentNoOf(one.email)}</b> {T("です。")}
                       </>
                     )}
                     <br />
@@ -3249,14 +3243,14 @@ export default function CampusPage() {
                       onClick={() => setOne((o) => ({ ...o, student_no: studentNoOf(o.email) }))}
                       className="mt-1 rounded-lg bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-600 transition hover:bg-slate-200 active:scale-95"
                     >
-                      アドレスから入れる（{studentNoOf(one.email)}）
+                      {fill(T("アドレスから入れる（{0}）"), studentNoOf(one.email))}
                     </button>
                   )}
                 </Field>
               </>
             ) : (
               <>
-                <Field label="8桁の番号">
+                <Field label={T("8桁の番号")}>
                   <input
                     value={one.number}
                     onChange={(e) =>
@@ -3277,7 +3271,7 @@ export default function CampusPage() {
                   その他の人には受け取ってもらえないので、出さない。
                 */}
                 {one.kind === "教授" && (
-                  <Field label="担当学科（いくつでも）">
+                  <Field label={T("担当学科（いくつでも）")}>
                     <input
                       value={one.depts.join(" ")}
                       onChange={(e) =>
@@ -3313,8 +3307,7 @@ export default function CampusPage() {
             */}
             {one.kind === "教授" && !domains?.teacher && (
               <p className="mt-2 rounded-lg bg-amber-50 p-2 text-[10px] leading-relaxed text-amber-900">
-                {T("教授のドメインが、まだ決まっていません。このままだと入れられません。")}
-                上の<b>{T("ドメイン名確認")}</b>から、教授のドメインを入れてください。
+                {fill(T("{0}上の"), T("教授のドメインが、まだ決まっていません。このままだと入れられません。"))}<b>{T("ドメイン名確認")}</b>{T("から、教授のドメインを入れてください。")}
               </p>
             )}
             {one.kind === "学生" &&
@@ -3332,9 +3325,7 @@ export default function CampusPage() {
                 if (fromMail && typed !== fromMail)
                   return (
                     <p className="mt-2 rounded-lg bg-amber-50 p-2 text-[10px] leading-relaxed text-amber-900">
-                      学籍番号（<b className="font-mono">{typed}</b>）と、メールアドレスの中の番号
-                      （<b className="font-mono">{fromMail}</b>）が違います。
-                      {T("このままだと入れられません。")}
+                      {T("学籍番号（")}<b className="font-mono">{typed}</b>{T("）と、メールアドレスの中の番号 （")}<b className="font-mono">{fromMail}</b>{fill(T("）が違います。{0}"), T("このままだと入れられません。"))}
                     </p>
                   );
                 if (!fromMail)
@@ -3351,7 +3342,7 @@ export default function CampusPage() {
               disabled={busy || !one.email.trim() || !one.name.trim()}
               className="mt-3 w-full rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-400"
             >
-              {busy ? "入れています…" : "この一人を入れる"}
+              {busy ? T("入れています…") : T("この一人を入れる")}
             </button>
 
             {/*
@@ -3389,7 +3380,7 @@ export default function CampusPage() {
       {report && (
         <section className="mt-4 rounded-xl border border-slate-200 p-3">
           <div className="text-xs font-bold text-slate-900">
-            取り込まなかった行：{report.rejected.length}
+            {fill(T("取り込まなかった行：{0}"), report.rejected.length)}
           </div>
           {report.rejected.length === 0 ? (
             <p className="mt-1 text-[11px] text-emerald-700">{T("全部入りました。")}</p>
@@ -3397,7 +3388,7 @@ export default function CampusPage() {
             <ul className="mt-1 max-h-60 space-y-1 overflow-y-auto text-[10px] leading-relaxed">
               {report.rejected.map((r, i) => (
                 <li key={i} className="rounded bg-amber-50 px-2 py-1 text-amber-900">
-                  <b>{r.row}行目</b> {r.why}
+                  <b>{fill(T("{0}行目"), r.row)}</b> {r.why}
                 </li>
               ))}
             </ul>
@@ -3486,8 +3477,7 @@ function EditForm({
               <option value="">—</option>
               {GRADES.map((g) => (
                 <option key={g} value={g}>
-                  {g}
-                  {T("年")}
+                  {fill(T("{0}年"), g)}
                 </option>
               ))}
             </select>

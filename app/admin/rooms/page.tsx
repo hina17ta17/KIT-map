@@ -19,6 +19,7 @@ import { useAdminT } from "@/lib/adminLang";
 import { type Role, canManageAll } from "@/lib/auth";
 import { guessFloor, floorLabel, type BuildingProps } from "@/lib/features";
 import { soon } from "@/lib/soon";
+import { fill } from "@/lib/i18n";
 
 type Row = {
   id: number;
@@ -60,7 +61,7 @@ export default function RoomsPage() {
           .map((f) => ({
             tempId: f.properties.tempId,
             code: f.properties.code ?? "",
-            label: f.properties.name || `${f.properties.code}号館`,
+            label: f.properties.name || fill(T("{0}号館"), f.properties.code),
           }))
           .filter((b) => b.label)
           .sort((a, b) => (Number(a.code) || 999) - (Number(b.code) || 999));
@@ -68,7 +69,7 @@ export default function RoomsPage() {
         if (list.length) setTarget(list[0].tempId);
       })
       .catch(() => setBuildings([]));
-  }, []);
+  }, [T]);
 
   const load = useCallback(async () => {
     if (!supabaseReady) {
@@ -160,14 +161,14 @@ export default function RoomsPage() {
 
     const ok = window.confirm(
       [
-        "この教室を名簿から消します。",
+        T("この教室を名簿から消します。"),
         "",
-        `  ${b?.label ?? r.building_code + "号館"}  ${r.code}${r.name ? `（${r.name}）` : ""}`,
+        `  ${b?.label ?? r.building_code + T("号館")}  ${r.code}${r.name ? `（${r.name}）` : ""}`,
         "",
-        "元には戻せません。もう一度入れ直すことはできます。",
-        "この教室に入れてある予定は、教室が決まっていない扱いになります。",
+        T("元には戻せません。もう一度入れ直すことはできます。"),
+        T("この教室に入れてある予定は、教室が決まっていない扱いになります。"),
         "",
-        "消しますか？",
+        T("消しますか？"),
       ].join("\n"),
     );
     if (!ok) return;
@@ -214,15 +215,14 @@ export default function RoomsPage() {
       >
         {buildings.map((b) => (
           <option key={b.tempId} value={b.tempId}>
-            {b.label}（{rows.filter((r) => r.building_id === b.tempId).length}室）
+            {fill(T("{0}（{1}室）"), b.label, rows.filter((r) => r.building_id === b.tempId).length)}
           </option>
         ))}
       </select>
 
       <div className="mt-4 rounded-xl bg-slate-50 p-3">
         <p className="text-[11px] leading-relaxed text-slate-600">
-          部屋番号を1行ずつ貼り付けます。<b>{T("階は番号から自動で判定")}</b>します
-          {T("（302→3階、B01→地下1階）。あとから直せます。")}
+          {T("部屋番号を1行ずつ貼り付けます。")}<b>{T("階は番号から自動で判定")}</b>{fill(T("します{0}"), T("（302→3階、B01→地下1階）。あとから直せます。"))}
         </p>
         <textarea
           value={bulk}
@@ -243,8 +243,7 @@ export default function RoomsPage() {
       {ofTarget.length > 0 && (
         <>
           <p className="mt-4 text-[11px] text-slate-500">
-            {ofTarget.length}室 ／{" "}
-            {floors.map((f) => `${floorLabel(f)} ${ofTarget.filter((r) => r.floor === f).length}室`).join(" ・ ")}
+            {fill(T("{0}室 ／ {1}"), ofTarget.length, floors.map((f) => fill(T("{0} {1}室"), floorLabel(f), ofTarget.filter((r) => r.floor === f).length)).join(" ・ "))}
           </p>
           <ul className="mt-2 space-y-1">
             {ofTarget.map((r) => (
@@ -273,7 +272,7 @@ export default function RoomsPage() {
                   className="rounded border border-slate-300 px-1 py-1 text-[11px]"
                 >
                   {CATEGORIES.map((c) => (
-                    <option key={c.id} value={c.id}>{c.label}</option>
+                    <option key={c.id} value={c.id}>{T(c.label)}</option>
                   ))}
                 </select>
                 <button

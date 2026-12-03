@@ -13,6 +13,7 @@ import { createClient, supabaseReady } from "@/lib/supabase/client";
 import type { Lang } from "@/lib/i18n";
 import { LABEL_COLORS, colorOf, type Custom } from "@/lib/custom";
 import { GROUP_LABEL, compareOrder, orderKey } from "@/lib/order";
+import { fill } from "@/lib/i18n";
 
 /** 確認の文を組み立てるときの改行。書き換えの途中で消えないよう、変数にしてある */
 const BR = String.fromCharCode(10);
@@ -59,12 +60,12 @@ export default function Customize({ open, onClose, data, value, onChange, t, lan
     const list = (data?.buildings.features ?? [])
       .map((f) => ({
         id: f.properties.tempId,
-        original: f.properties.name || (f.properties.code ? `${f.properties.code}号館` : ""),
+        original: f.properties.name || (f.properties.code ? fill(t("{0}号館"), f.properties.code) : ""),
         key: orderKey(f.properties.name ?? "", f.properties.code ?? ""),
       }))
       .filter((p) => p.original);
     return list.sort((a, b) => compareOrder(a.key, b.key));
-  }, [data]);
+  }, [data, t]);
 
   const changed = useMemo(
     () => places.filter((p) => (value.names[p.id] ?? "").trim() !== ""),
@@ -423,7 +424,7 @@ function Feedback({ t, lang }: { t: (ja: string) => string; lang: Lang }) {
     } catch (e) {
       setErr(
         e instanceof Error && e.message
-          ? `${t("送れませんでした")}（${e.message}）`
+          ? fill(t("{0}（{1}）"), t("送れませんでした"), e.message)
           : t("送れませんでした。電波の届く所でもう一度お試しください"),
       );
     } finally {

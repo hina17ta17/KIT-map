@@ -50,6 +50,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createClient, supabaseReady } from "@/lib/supabase/client";
+import { fill } from "@/lib/i18n";
 
 type News = { id: number; image: string; url: string; title: string };
 
@@ -173,7 +174,7 @@ export default function NewsStrip({ t: T }: { t: (ja: string) => string }) {
 
   /** いつの知らせかが分かるように、今日の日付を添える */
   const today = new Date();
-  const todayText = `${today.getMonth() + 1}月${today.getDate()}日`;
+  const todayText = fill(T("{0}月{1}日"), today.getMonth() + 1, today.getDate());
 
   /* 前後に同じ並びを置いて、輪にする */
   const three = [...rows, ...rows, ...rows];
@@ -192,7 +193,7 @@ export default function NewsStrip({ t: T }: { t: (ja: string) => string }) {
         <span className="text-[11px] font-bold text-slate-700">{T("お知らせ")}</span>
         <span className="text-[10px] text-slate-400">
           {todayText}
-          {rows.length > 1 ? `・${rows.length}件` : ""}
+          {rows.length > 1 ? fill(T("・{0}件"), rows.length) : ""}
         </span>
       </div>
 

@@ -31,6 +31,7 @@ import { useAdminT } from "@/lib/adminLang";
 import { canViewPlans, type Role } from "@/lib/auth";
 import { dayColor, holidayName } from "@/lib/holidays";
 import { soon } from "@/lib/soon";
+import { fill, dayLabel } from "@/lib/i18n";
 
 type Period = { id: number; label: string; starts_at: string; ends_at: string };
 
@@ -70,8 +71,7 @@ const todayYmd = () => {
 };
 const niceDate = (s: string) => {
   const [y, m, d] = s.split("-").map(Number);
-  const w = ["日", "月", "火", "水", "木", "金", "土"][new Date(y, m - 1, d).getDay()];
-  return `${m}月${d}日（${w}）`;
+  return dayLabel(new Date(y, m - 1, d));
 };
 const hhmm = (t: string) => t.slice(0, 5);
 
@@ -169,11 +169,11 @@ export default function PlanPage() {
       setPlans((data as unknown as Plan[]) ?? []);
     } catch (e) {
       setPlans([]);
-      setMsg(e instanceof Error ? e.message : String(e));
+      setMsg(e instanceof Error ? T(e.message) : String(e));
     } finally {
       setBusy(false);
     }
-  }, []);
+  }, [T]);
 
   useEffect(() => soon(() => loadDay(day)), [day, loadDay]);
 
@@ -214,7 +214,7 @@ export default function PlanPage() {
   };
 
   const where = (pl: Plan) =>
-    pl.rooms ? `${pl.rooms.building_code}号館 ${pl.rooms.code}` : T("教室未定");
+    pl.rooms ? fill(T("{0}号館 {1}"), pl.rooms.building_code, pl.rooms.code) : T("教室未定");
 
   const nameOf = (pl: Plan) =>
     pl.kind === "class"
@@ -256,7 +256,7 @@ export default function PlanPage() {
           ‹
         </button>
         <div className="text-sm font-bold text-slate-900">
-          {cursor.y}年 {cursor.m + 1}月
+          {fill(T("{0}年 {1}月"), cursor.y, cursor.m + 1)}
         </div>
         <button
           onClick={() => move(1)}
@@ -268,7 +268,7 @@ export default function PlanPage() {
       </div>
 
       <div className="mt-2 grid grid-cols-7 gap-1 text-center text-[10px] font-bold">
-        {["日", "月", "火", "水", "木", "金", "土"].map((w, i) => (
+        {[T("日"), T("月"), T("火"), T("水"), T("木"), T("金"), T("土")].map((w, i) => (
           <div
             key={w}
             className={i === 0 ? "text-red-400" : i === 6 ? "text-blue-400" : "text-slate-400"}
@@ -345,7 +345,7 @@ export default function PlanPage() {
             return (
               <div key={p.id} className="rounded-xl bg-slate-50 p-2.5">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-xs font-bold text-slate-900">{p.label}</span>
+                  <span className="text-xs font-bold text-slate-900">{T(p.label)}</span>
                   <span className="text-[10px] text-slate-400">
                     {hhmm(p.starts_at)}〜{hhmm(p.ends_at)}
                   </span>

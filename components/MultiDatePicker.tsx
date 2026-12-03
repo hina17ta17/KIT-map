@@ -22,6 +22,8 @@
 
 import { useMemo, useState } from "react";
 import { dayColor, holidayName } from "@/lib/holidays";
+import { useAdminT } from "@/lib/adminLang";
+import { fill, currentLang, dayLabel, weekdayName } from "@/lib/i18n";
 
 const WEEK = ["日", "月", "火", "水", "木", "金", "土"];
 
@@ -54,8 +56,7 @@ function shift(s: string, days: number): string {
 
 /** "2026-09-03" → "9月3日(木)" */
 export function niceDate(s: string): string {
-  const d = toDate(s);
-  return `${d.getMonth() + 1}月${d.getDate()}日(${WEEK[d.getDay()]})`;
+  return dayLabel(toDate(s), currentLang(), true);
 }
 
 type Props = {
@@ -76,6 +77,7 @@ type Props = {
 const WEEKS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 24, 30];
 
 export default function MultiDatePicker({ value, onChange, max = 60 }: Props) {
+  const T = useAdminT();
   const today = todayYmd();
   /** 何週ぶんくり返すか。授業は15週が多いので、そこを既定にする */
   const [weeks, setWeeks] = useState(15);
@@ -138,17 +140,17 @@ export default function MultiDatePicker({ value, onChange, max = 60 }: Props) {
       <div className="flex items-center justify-between">
         <button
           onClick={() => move(-1)}
-          aria-label="前の月"
+          aria-label={T("前の月")}
           className="h-8 w-8 rounded-lg bg-slate-100 text-sm font-bold text-slate-600 transition hover:bg-slate-200 active:scale-90"
         >
           ‹
         </button>
         <div className="text-sm font-bold text-slate-900">
-          {cursor.y}年 {cursor.m + 1}月
+          {fill(T("{0}年 {1}月"), cursor.y, cursor.m + 1)}
         </div>
         <button
           onClick={() => move(1)}
-          aria-label="次の月"
+          aria-label={T("次の月")}
           className="h-8 w-8 rounded-lg bg-slate-100 text-sm font-bold text-slate-600 transition hover:bg-slate-200 active:scale-90"
         >
           ›
@@ -164,7 +166,7 @@ export default function MultiDatePicker({ value, onChange, max = 60 }: Props) {
               i === 0 ? "text-red-400" : i === 6 ? "text-blue-400" : "text-slate-400"
             }`}
           >
-            {w}
+            {weekdayName(i)}
           </div>
         ))}
       </div>
@@ -226,7 +228,7 @@ export default function MultiDatePicker({ value, onChange, max = 60 }: Props) {
         いまは何週かを選んで、一度で足す。
       */}
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
-        <span className="text-[10px] font-bold text-slate-500">毎週くり返す</span>
+        <span className="text-[10px] font-bold text-slate-500">{T("毎週くり返す")}</span>
         <select
           value={weeks}
           onChange={(e) => setWeeks(Number(e.target.value))}
@@ -234,7 +236,7 @@ export default function MultiDatePicker({ value, onChange, max = 60 }: Props) {
         >
           {WEEKS.map((n) => (
             <option key={n} value={n}>
-              {n}週
+              {fill(T("{0}週"), n)}
             </option>
           ))}
         </select>
@@ -243,32 +245,32 @@ export default function MultiDatePicker({ value, onChange, max = 60 }: Props) {
           disabled={value.length === 0 || full}
           className="rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600 transition hover:bg-slate-200 active:scale-95 disabled:text-slate-300"
         >
-          ＋{weeks}週ぶん足す
+          {fill(T("＋{0}週ぶん足す"), weeks)}
         </button>
         <button
           onClick={() => set([today])}
           className="ml-auto rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600 transition hover:bg-slate-200 active:scale-95"
         >
-          今日だけ
+          {T("今日だけ")}
         </button>
         <button
           onClick={() => onChange([])}
           disabled={value.length === 0}
           className="rounded-lg px-2 py-1 text-[10px] font-bold text-red-600 transition hover:bg-red-50 active:scale-95 disabled:text-slate-300"
         >
-          すべて外す
+          {T("すべて外す")}
         </button>
       </div>
 
       {/* 選んだ日。押すと外せる */}
       <div className="mt-2 rounded-xl bg-slate-50 p-2">
         <div className="text-[10px] font-bold text-slate-500">
-          選んだ日：{value.length} 日
-          {full && <span className="ml-1 text-amber-700">（一度に選べるのは{max}日までです）</span>}
+          {fill(T("選んだ日：{0} 日"), value.length)}
+          {full && <span className="ml-1 text-amber-700">{fill(T("（一度に選べるのは{0}日までです）"), max)}</span>}
         </div>
         {value.length === 0 ? (
           <p className="mt-1 text-[10px] text-slate-400">
-            カレンダーの日にちを押して選んでください。いくつでも選べます。
+            {T("カレンダーの日にちを押して選んでください。いくつでも選べます。")}
           </p>
         ) : (
           <div className="mt-1 flex flex-wrap gap-1">
@@ -276,7 +278,7 @@ export default function MultiDatePicker({ value, onChange, max = 60 }: Props) {
               <button
                 key={d}
                 onClick={() => set(value.filter((x) => x !== d))}
-                title="押すと外します"
+                title={T("押すと外します")}
                 className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-slate-700 shadow-sm transition hover:bg-red-50 hover:text-red-700 active:scale-95"
               >
                 {niceDate(d)} ×

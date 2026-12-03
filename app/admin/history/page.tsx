@@ -32,6 +32,7 @@ import { AdminHeader, AdminMenu } from "@/components/AdminNav";
 import { useAdminT } from "@/lib/adminLang";
 import { canManageAll, type Role } from "@/lib/auth";
 import { soon } from "@/lib/soon";
+import { fill, dayLabel, tNow } from "@/lib/i18n";
 
 /** 履歴の一行 */
 type Row = {
@@ -103,10 +104,7 @@ const BR = String.fromCharCode(10);
 /** 2026-09-06T10:23:45+00:00 → 9月6日 19:23 */
 function when(iso: string): string {
   const d = new Date(iso);
-  const w = ["日", "月", "火", "水", "木", "金", "土"][d.getDay()];
-  return `${d.getMonth() + 1}月${d.getDate()}日（${w}）${String(d.getHours()).padStart(2, "0")}:${String(
-    d.getMinutes(),
-  ).padStart(2, "0")}`;
+  return `${dayLabel(d)} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 }
 
 /**
@@ -121,7 +119,7 @@ function summarize(table: string, v: Record<string, unknown> | null): string {
   const n = (k: string) => (typeof v[k] === "number" ? String(v[k]) : "");
   switch (table) {
     case "rooms":
-      return [s("building_code") ? `${s("building_code")}号館` : "", s("code"), s("name")]
+      return [s("building_code") ? fill(tNow("{0}号館"), s("building_code")) : "", s("code"), s("name")]
         .filter(Boolean)
         .join(" ");
     case "departments":
@@ -133,11 +131,11 @@ function summarize(table: string, v: Record<string, unknown> | null): string {
     case "timetable":
       return [s("on_date"), s("starts_at")?.slice(0, 5), s("title")].filter(Boolean).join(" ");
     case "menu_days":
-      return [s("on_date"), s("name"), n("price") ? `${n("price")}円` : ""]
+      return [s("on_date"), s("name"), n("price") ? fill(tNow("{0}円"), n("price")) : ""]
         .filter(Boolean)
         .join(" ");
     case "menu_presets":
-      return [s("name"), n("price") ? `${n("price")}円` : ""].filter(Boolean).join(" ");
+      return [s("name"), n("price") ? fill(tNow("{0}円"), n("price")) : ""].filter(Boolean).join(" ");
     case "counter_days":
       return [s("on_date"), s("state")].filter(Boolean).join(" ");
     case "cafeteria_items":
@@ -224,13 +222,13 @@ export default function HistoryPage() {
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/05_feedback_history.sql をまだ入れていない場合は、先に入れてください）`
+            ? fill(T("{0}（base/05_feedback_history.sql をまだ入れていない場合は、先に入れてください）"), e.message)
             : String(e),
       });
     } finally {
       setBusy(false);
     }
-  }, []);
+  }, [T]);
 
   useEffect(() => {
     if (area === null) return;
@@ -243,15 +241,15 @@ export default function HistoryPage() {
     if (
       !window.confirm(
         [
-          `消したものを戻します。`,
+          T("消したものを戻します。"),
           "",
-          `  ${when(r.at)}  ${r.actor_mail || "（誰か分かりません）"}`,
+          `  ${when(r.at)}  ${r.actor_mail || T("（誰か分かりません）")}`,
           `  ${what}`,
           "",
-          "消える前の中身を、そのまま入れ直します。",
-          "同じ番号で戻るので、これを指していたものはまた繋がります。",
+          T("消える前の中身を、そのまま入れ直します。"),
+          T("同じ番号で戻るので、これを指していたものはまた繋がります。"),
           "",
-          "よろしいですか？",
+          T("よろしいですか？"),
         ].join(BR),
       )
     )
@@ -262,10 +260,10 @@ export default function HistoryPage() {
       const { data, error } = await createClient().rpc("history_restore", { p_id: r.id });
       if (error) throw error;
       const v = data as { ok: boolean; reason: string };
-      setMsg({ kind: v.ok ? "ok" : "err", text: v.ok ? `戻しました（${what}）` : v.reason });
+      setMsg({ kind: v.ok ? "ok" : "err", text: v.ok ? fill(T("戻しました（{0}）"), what) : v.reason });
       if (area) await load(area);
     } catch (e) {
-      setMsg({ kind: "err", text: e instanceof Error ? e.message : String(e) });
+      setMsg({ kind: "err", text: e instanceof Error ? T(e.message) : String(e) });
     } finally {
       setBusy(false);
     }
@@ -276,18 +274,18 @@ export default function HistoryPage() {
     if (
       !window.confirm(
         [
-          `履歴を${label}消します。`,
+          fill(T("履歴を{0}消します。"), label),
           "",
-          "履歴は、あとから「何が起きたか」を確かめるためのものです。",
-          "消すと、そのぶんは二度と確かめられません。",
-          "消したものを戻す道も、一緒に無くなります。",
+          T("履歴は、あとから「何が起きたか」を確かめるためのものです。"),
+          T("消すと、そのぶんは二度と確かめられません。"),
+          T("消したものを戻す道も、一緒に無くなります。"),
           "",
-          "続けますか？",
+          T("続けますか？"),
         ].join(BR),
       )
     )
       return;
-    if (!window.confirm(`本当に消しますか？（${label}）${BR}${BR}これが最後の確認です。`)) return;
+    if (!window.confirm(fill(T("本当に消しますか？（{0}）{1}{2}これが最後の確認です。"), label, BR, BR))) return;
 
     setBusy(true);
     try {
@@ -296,10 +294,10 @@ export default function HistoryPage() {
         p_before: null,
       });
       if (error) throw error;
-      setMsg({ kind: "ok", text: `${data ?? 0} 件の履歴を消しました。` });
+      setMsg({ kind: "ok", text: fill(T("{0} 件の履歴を消しました。"), data ?? 0) });
       if (area) await load(area);
     } catch (e) {
-      setMsg({ kind: "err", text: e instanceof Error ? e.message : String(e) });
+      setMsg({ kind: "err", text: e instanceof Error ? T(e.message) : String(e) });
     } finally {
       setBusy(false);
     }
@@ -394,7 +392,7 @@ export default function HistoryPage() {
         </span>
         {role === "admin_l3" && rows.length > 0 && (
           <button
-            onClick={() => void purge(rows.map((r) => r.id), `${here?.label} の ${rows.length} 件を`)}
+            onClick={() => void purge(rows.map((r) => r.id), fill(T("{0} の {1} 件を"), here?.label, rows.length))}
             disabled={busy}
             className="ml-auto rounded-lg bg-white px-2.5 py-1.5 text-[10px] font-bold text-red-600 shadow-sm transition hover:bg-red-50 active:scale-95 disabled:text-slate-300"
           >
@@ -412,7 +410,7 @@ export default function HistoryPage() {
            */
           const what =
             r.label && r.label !== ""
-              ? r.label
+              ? T(r.label)
               : summarize(r.table_name, r.before ?? r.after) || r.row_id;
           const diff = changed(r.before, r.after);
           return (
@@ -439,11 +437,11 @@ export default function HistoryPage() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-xs font-bold text-slate-800">
-                    {what || "（中身なし）"}
+                    {what || T("（中身なし）")}
                   </span>
                   <span className="mt-0.5 block text-[10px] text-slate-500">
                     {when(r.at)}
-                    <span className="ml-2">{r.actor_mail || "（誰か分かりません）"}</span>
+                    <span className="ml-2">{r.actor_mail || T("（誰か分かりません）")}</span>
                   </span>
                 </span>
                 {r.restored_at && (
@@ -517,7 +515,7 @@ export default function HistoryPage() {
                     )}
                     {role === "admin_l3" && (
                       <button
-                        onClick={() => void purge([r.id], "この1件を")}
+                        onClick={() => void purge([r.id], T("この1件を"))}
                         disabled={busy}
                         className="rounded-lg bg-slate-800 px-2.5 py-1.5 text-[10px] font-bold text-red-300 transition hover:bg-slate-700 active:scale-95"
                       >

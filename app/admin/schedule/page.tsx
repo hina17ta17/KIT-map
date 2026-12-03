@@ -27,6 +27,7 @@ import {
 import MultiDatePicker, { niceDate, todayYmd } from "@/components/MultiDatePicker";
 import { dayColor, holidayName } from "@/lib/holidays";
 import { soon } from "@/lib/soon";
+import { fill } from "@/lib/i18n";
 
 type Kind = "class" | "event" | "activity";
 
@@ -401,7 +402,7 @@ export default function SchedulePage() {
            * グラウンド・テニスコートだけ。
            * 駐輪場やバス停は地図には載っているが、予定を入れる所ではない。
            */
-          const OUTDOOR = ["グラウンド", "テニスコート"];
+          const OUTDOOR = [T("グラウンド"), T("テニスコート")];
           const list = (fc.features ?? [])
             .map((f) => ({
               id: (f.properties?.tempId ?? "").trim(),
@@ -412,7 +413,7 @@ export default function SchedulePage() {
             .map((b) => ({
               id: b.id,
               code: b.code,
-              label: b.code !== "" ? `${b.code}号館` : b.name,
+              label: b.code !== "" ? fill(T("{0}号館"), b.code) : b.name,
             }));
           // 号館は番号の小さい順、外の場所はそのあと
           list.sort((a, b) => {
@@ -424,7 +425,7 @@ export default function SchedulePage() {
         },
       )
       .catch(() => setPlaces([]));
-  }, []);
+  }, [T]);
 
   /** 代表の学科。科目を読むときと、クラス記号を出すときに使う */
   const deptId = deptIds[0] ?? null;
@@ -496,11 +497,11 @@ export default function SchedulePage() {
       out.push({
         id: r.building_id,
         code: r.building_code,
-        label: r.building_code ? `${r.building_code}号館` : r.building_id,
+        label: r.building_code ? fill(T("{0}号館"), r.building_code) : r.building_id,
       });
     }
     return out;
-  }, [rooms, places]);
+  }, [rooms, places, T]);
 
   /** 建物ごとの教室の数。押せるかどうかと、そのまま数の表示に使う */
   const roomCount = useMemo(() => {
@@ -550,13 +551,13 @@ export default function SchedulePage() {
       const again = await readAllRooms(supabase);
       setRooms(again.data);
       setBuildingCodes((prev) => [...prev, b.id]);
-      setMsg({ kind: "ok", text: `${b.label} を「全体」として使えるようにしました。` });
+      setMsg({ kind: "ok", text: fill(T("{0} を「全体」として使えるようにしました。"), b.label) });
     } catch (e) {
       setMsg({
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/02_campus.sql を入れ直していない場合は、先に入れてください）`
+            ? fill(T("{0}（base/02_campus.sql を入れ直していない場合は、先に入れてください）"), e.message)
             : String(e),
       });
     } finally {
@@ -822,7 +823,7 @@ export default function SchedulePage() {
         for (const step of plan) {
           if (step.rooms.length === 0) continue;
           const byId = new Map(step.rooms.map((r) => [r.id, r]));
-          const where = (id: number) => byId.get(id)?.code ?? `教室${id}`;
+          const where = (id: number) => byId.get(id)?.code ?? fill(T("教室{0}"), id);
 
           const { data, error } = await supabase.rpc("register_slots", {
             p_kind: kind,
@@ -854,7 +855,7 @@ export default function SchedulePage() {
               : "";
           for (const b of res.blocked) {
             const names = b.blocked_by
-              .map((x) => `${KIND_LABEL[x.kind]}「${x.title || "（名称なし）"}」`)
+              .map((x) => fill(T("{0}「{1}」"), KIND_LABEL[x.kind], x.title || T("（名称なし）")))
               .join("・");
             if (b.blocked_by.some((x) => x.kind === "class"))
               blockedByClass.push(`${day}${where(b.room_id)}（${names}）`);
@@ -880,7 +881,7 @@ export default function SchedulePage() {
         if (ask.length > 0) {
           setPending(ask);
           if (done > 0) {
-            setMsg({ kind: "warn", text: `${done}件を登録しました。残りは確認が必要です。` });
+            setMsg({ kind: "warn", text: fill(T("{0}件を登録しました。残りは確認が必要です。"), done) });
           }
           return;
         }
@@ -892,17 +893,15 @@ export default function SchedulePage() {
           const many = dates.length > 1 || (kind === "class" && periodIds.length > 1);
           parts.push(
             many
-              ? `${dates.length}日 × ${
-                  kind === "class" ? `${periodIds.length}時限` : "1件"
-                }ぶん、あわせて${done}件を登録しました。`
-              : `${done}室に登録しました。`,
+              ? fill(T("{0}日 × {1}ぶん、あわせて{2}件を登録しました。"), dates.length, kind === "class" ? fill(T("{0}時限"), periodIds.length) : T("1件"), done)
+              : fill(T("{0}室に登録しました。"), done),
           );
         }
-        if (removed > 0) parts.push(`重なっていた予定 ${removed} 件を取り消し、登録者に知らせました。`);
+        if (removed > 0) parts.push(fill(T("重なっていた予定 {0} 件を取り消し、登録者に知らせました。"), removed));
         if (blockedByClass.length > 0)
-          parts.push(`授業があるため登録できませんでした：${blockedByClass.join(" / ")}`);
+          parts.push(fill(T("授業があるため登録できませんでした：{0}"), blockedByClass.join(" / ")));
         if (blockedOther.length > 0)
-          parts.push(`すでに予定があり、先に入れたものが優先されます：${blockedOther.join(" / ")}`);
+          parts.push(fill(T("すでに予定があり、先に入れたものが優先されます：{0}"), blockedOther.join(" / ")));
 
         setMsg({
           kind: done > 0 ? (blockedByClass.length || blockedOther.length ? "warn" : "ok") : "err",
@@ -913,14 +912,14 @@ export default function SchedulePage() {
         setMsg({
           kind: "err",
           text: isMissingTable(err)
-            ? "データベースの更新がまだです。SQL を実行してください。"
-            : (err.message ?? "登録できませんでした"),
+            ? T("データベースの更新がまだです。SQL を実行してください。")
+            : (err.message ?? T("登録できませんでした")),
         });
       } finally {
         setBusy(false);
       }
     },
-    [kind, chosen, dates, periodIds, periods, courseId, courseName, classes, teacher, deptIds, grade, teaching, activityId, title, startAt, endAt],
+    [kind, chosen, dates, periodIds, periods, courseId, courseName, classes, teacher, deptIds, grade, teaching, activityId, title, startAt, endAt, T],
   );
 
   /* ---------------- その日の予定を消す ---------------- */
@@ -963,7 +962,7 @@ export default function SchedulePage() {
       );
       setConfirmDelete(null);
     },
-    [booked.length, loadBooked],
+    [booked.length, loadBooked, T],
   );
 
   /**
@@ -977,17 +976,17 @@ export default function SchedulePage() {
     if (booked.length === 0) return;
     const first = window.confirm(
       [
-        `${shownDate} に入っている予定を、すべて消します。`,
+        fill(T("{0} に入っている予定を、すべて消します。"), shownDate),
         "",
-        `  ${booked.length} 件（授業・イベント・課外活動すべて）`,
+        fill(T("  {0} 件（授業・イベント・課外活動すべて）"), booked.length),
         "",
-        "他の人が立てた予定も消えます。元には戻せません。",
-        "続けますか？",
+        T("他の人が立てた予定も消えます。元には戻せません。"),
+        T("続けますか？"),
       ].join(BR),
     );
     if (!first) return;
     const second = window.confirm(
-      `本当に消しますか？（${booked.length} 件）${BR}${BR}これが最後の確認です。`,
+      fill(T("本当に消しますか？（{0} 件）{1}{2}これが最後の確認です。"), booked.length, BR, BR),
     );
     if (!second) return;
 
@@ -999,13 +998,13 @@ export default function SchedulePage() {
       if (error) throw error;
       const before = booked.length;
       await loadBooked();
-      setMsg({ kind: "ok", text: `${before} 件の予定を消しました` });
+      setMsg({ kind: "ok", text: fill(T("{0} 件の予定を消しました"), before) });
     } catch (e) {
-      setMsg({ kind: "err", text: e instanceof Error ? e.message : String(e) });
+      setMsg({ kind: "err", text: e instanceof Error ? T(e.message) : String(e) });
     } finally {
       setBusy(false);
     }
-  }, [booked, shownDate, loadBooked]);
+  }, [booked, shownDate, loadBooked, T]);
 
   /* ---------------- 表示 ---------------- */
 
@@ -1046,7 +1045,7 @@ export default function SchedulePage() {
           <br />
           {T("学科・課外活動・イベントの表がまだ作られていないため、下の一覧は空のままです。")}
           <br />
-          Supabase の SQL Editor で <code className="font-mono">supabase/setup.sql</code>{" "}
+          {T("Supabase の SQL Editor で")} <code className="font-mono">supabase/setup.sql</code>{" "}
           {T("を貼り付けて実行すると、必要なものが一度にそろいます。")}
         </div>
       )}
@@ -1077,7 +1076,7 @@ export default function SchedulePage() {
                 : "bg-slate-100 text-slate-700 hover:bg-slate-200"
             }`}
           >
-            {KIND_LABEL[k]}
+            {T(KIND_LABEL[k])}
           </button>
         ))}
       </div>
@@ -1089,23 +1088,22 @@ export default function SchedulePage() {
           授業は同じ組み合わせを毎週くり返すので、一日ずつ入れると
           15回ぶん同じ操作になる。一日押して「＋15週」で前期ぶんが埋まる。
         */}
-        <Field label="日にち（いくつでも選べます）">
+        <Field label={T("日にち（いくつでも選べます）")}>
           <MultiDatePicker value={dates} onChange={setDates} />
           {kind === "class" && dates.length === 1 && (
             <p className="mt-1.5 rounded-lg bg-blue-50 px-2.5 py-1.5 text-[10px] leading-relaxed text-blue-900">
-              毎週ある授業なら、上の<b>{T("「＋15週」")}</b>を押すと、同じ曜日が
-              {T("15週ぶんまとめて選ばれます。")}
+              {T("毎週ある授業なら、上の")}<b>{T("「＋15週」")}</b>{fill(T("を押すと、同じ曜日が{0}"), T("15週ぶんまとめて選ばれます。"))}
             </p>
           )}
         </Field>
 
         {/* ---- 教室。まとめて同じ予定を入れられるよう、いくつでも選べる ---- */}
-        <Field label="場所（号館・グラウンド・テニスコート）">
+        <Field label={T("場所（号館・グラウンド・テニスコート）")}>
           {/* 号館を選ぶ。番号を打たなくても押すだけで選べるようにする */}
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-bold text-slate-500">{T("場所")}</span>
             <span className="text-[11px] font-bold text-slate-600">
-              {roomIds.length > 0 ? `${roomIds.length}室を選択中` : "未選択"}
+              {roomIds.length > 0 ? fill(T("{0}室を選択中"), roomIds.length) : T("未選択")}
             </span>
           </div>
 
@@ -1116,8 +1114,7 @@ export default function SchedulePage() {
           */}
           {dates.length > 1 && (
             <p className="mt-1 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[10px] leading-relaxed text-slate-500">
-              「使用中」の印は <b>{niceDate(shownDate)}</b> のぶんです。
-              {T("ほかの日で埋まっている教室は、登録したあとに日付つきでお知らせします。")}
+              {T("「使用中」の印は")} <b>{niceDate(shownDate)}</b> {fill(T("のぶんです。{0}"), T("ほかの日で埋まっている教室は、登録したあとに日付つきでお知らせします。"))}
             </p>
           )}
 
@@ -1136,7 +1133,7 @@ export default function SchedulePage() {
                     : "bg-slate-200 text-slate-700 hover:bg-slate-300"
                 }`}
               >
-                {T("すべての場所")}（{usableBuildings.length}か所・{rooms.length}室）
+                {fill(T("{0}（{1}か所・{2}室）"), T("すべての場所"), usableBuildings.length, rooms.length)}
               </button>
               <button
                 onClick={() => {
@@ -1164,8 +1161,8 @@ export default function SchedulePage() {
                   key={b.id}
                   title={
                     n === 0
-                      ? `${b.label}：押すと「全体」を作って、そこに予定を入れられます`
-                      : `${b.label} ${n} 室`
+                      ? fill(T("{0}：押すと「全体」を作って、そこに予定を入れられます"), b.label)
+                      : fill(T("{0} {1} 室"), b.label, n)
                   }
                   onClick={() => void pickPlace(b, on)}
                   className={`flex flex-col items-center justify-center rounded-lg px-1 py-2.5 transition active:scale-95 ${
@@ -1182,14 +1179,14 @@ export default function SchedulePage() {
                       b.code ? "text-sm" : "text-[10px]"
                     }`}
                   >
-                    {b.code || b.label}
+                    {b.code || T(b.label)}
                   </span>
                   <span
                     className={`mt-0.5 text-[9px] leading-none ${
                       n === 0 ? "text-slate-300" : on ? "text-blue-100" : "text-slate-400"
                     }`}
                   >
-                    {n === 0 ? T("全体で使う") : `${n}室`}
+                    {n === 0 ? T("全体で使う") : fill(T("{0}室"), n)}
                   </span>
                 </button>
               );
@@ -1249,8 +1246,7 @@ export default function SchedulePage() {
                     }
                     className="flex-1 rounded-lg bg-slate-200 px-2 py-2 text-[11px] font-bold text-slate-700 transition hover:bg-slate-300"
                   >
-                    {T("空いている教室をすべて選ぶ（")}
-                    {roomsInScope.filter((r) => !takenRooms.has(r.id)).length}室）
+                    {fill(T("{0}{1}室）"), T("空いている教室をすべて選ぶ（"), roomsInScope.filter((r) => !takenRooms.has(r.id)).length)}
                   </button>
                 )}
                 <button
@@ -1301,7 +1297,7 @@ export default function SchedulePage() {
                           <span
                             className={`w-14 shrink-0 truncate text-[10px] ${on && !taken ? "text-blue-100" : "text-slate-400"}`}
                           >
-                            {placeLabel.get(r.building_id) ?? `${r.building_code}号館`}
+                            {placeLabel.get(r.building_id) ?? fill(T("{0}号館"), r.building_code)}
                           </span>
                         )}
                         <span className="w-14 shrink-0 text-xs font-bold">{r.code}</span>
@@ -1309,8 +1305,8 @@ export default function SchedulePage() {
                           className={`min-w-0 flex-1 truncate text-[11px] ${on && !taken ? "text-blue-100" : "text-slate-500"}`}
                         >
                           {taken
-                            ? `使用中：${KIND_LABEL[taken.kind]}`
-                            : r.name || "（部屋名なし）"}
+                            ? fill(T("使用中：{0}"), KIND_LABEL[taken.kind])
+                            : r.name || T("（部屋名なし）")}
                         </span>
                         {/* 種類。講義室以外も入れられることが、並びから分かるように */}
                         {!taken && roomKind === "" && (
@@ -1328,7 +1324,7 @@ export default function SchedulePage() {
                 })}
                 {roomsInScope.length > 300 && (
                   <li className="px-2 py-1.5 text-[10px] text-slate-500">
-                    ほか {roomsInScope.length - 300} 室（「すべて選ぶ」にはこれらも含まれます）
+                    {fill(T("ほか {0} 室（「すべて選ぶ」にはこれらも含まれます）"), roomsInScope.length - 300)}
                   </li>
                 )}
               </ul>
@@ -1342,13 +1338,13 @@ export default function SchedulePage() {
                 .slice(0, 12)
                 .map((r) => `${r.code}`)
                 .join(" ／ ")}
-              {chosen.length > 12 && ` ほか ${chosen.length - 12} 室`}
+              {chosen.length > 12 && fill(T(" ほか {0} 室"), chosen.length - 12)}
             </p>
           )}
 
           {chosen.length >= 100 && (
             <p className="mt-1 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[10px] leading-relaxed text-amber-800">
-              {chosen.length}室にまとめて登録します。数が多いので、日付と時間を確かめてください。
+              {fill(T("{0}室にまとめて登録します。数が多いので、日付と時間を確かめてください。"), chosen.length)}
             </p>
           )}
         </Field>
@@ -1356,7 +1352,7 @@ export default function SchedulePage() {
         {/* ---- 授業 ---- */}
         {kind === "class" && (
           <>
-            <Field label="時限（いくつでも選べます）">
+            <Field label={T("時限（いくつでも選べます）")}>
               {/*
                 時限は複数選べる。同じ科目を1限と2限で続けて行う入れ方があり、
                 一つずつ登録し直すのは手間なので、まとめて入れられるようにする。
@@ -1393,7 +1389,7 @@ export default function SchedulePage() {
                         : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                     }`}
                   >
-                    {p.label}
+                    {T(p.label)}
                     <span className="mt-0.5 block text-[9px] font-normal opacity-70">
                       {hhmm(p.starts_at)}
                     </span>
@@ -1412,7 +1408,7 @@ export default function SchedulePage() {
               学部ごとにまとめて並べ、押して選ぶ形にしてある。
               選んだものは上に大きく出して、その場で外せるようにする。
             */}
-            <Field label="どの学科の授業か（いくつでも選べます）">
+            <Field label={T("どの学科の授業か（いくつでも選べます）")}>
               {deptIds.length > 0 ? (
                 <div className="mb-1.5 flex flex-wrap gap-1">
                   {deptIds.map((id) => {
@@ -1502,7 +1498,7 @@ export default function SchedulePage() {
               時間割は学生の学年で絞って出しているので、ここを入れておくと
               その学年の人にだけ出る。分からないときは「すべての学年」。
             */}
-            <Field label="何年生の授業か">
+            <Field label={T("何年生の授業か")}>
               <div className="grid grid-cols-5 gap-1.5">
                 {[0, 1, 2, 3, 4].map((g) => (
                   <button
@@ -1514,13 +1510,13 @@ export default function SchedulePage() {
                         : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                     }`}
                   >
-                    {g === 0 ? T("すべて") : `${g}年`}
+                    {g === 0 ? T("すべて") : fill(T("{0}年"), g)}
                   </button>
                 ))}
               </div>
             </Field>
 
-            <Field label="授業名">
+            <Field label={T("授業名")}>
               <select
                 value={courseId ?? ""}
                 onChange={(e) => setCourseId(e.target.value ? Number(e.target.value) : null)}
@@ -1708,17 +1704,17 @@ export default function SchedulePage() {
                 <p className="mt-1 text-[10px] leading-relaxed text-slate-400">
                   {T("クラスは、同じ科目を分けて受ける組のこと。")}
                   {deptCodes.length > 0
-                    ? `選んだ学科の記号は ${deptCodes.join("・")} なので、${deptCodes
+                    ? fill(T("選んだ学科の記号は {0} なので、{1} のように並びます。"), deptCodes.join("・"), deptCodes
                         .map((c) => `${c}1`)
-                        .join("・")} のように並びます。`
-                    : "KM1・CC2 のように、学科の記号と組の番号で書きます。"}
+                        .join("・"))
+                    : T("KM1・CC2 のように、学科の記号と組の番号で書きます。")}
                   <br />
-                  何も選ばなければ<b>{T("すべて")}</b>（分かれていない）になります。
+                  {T("何も選ばなければ")}<b>{T("すべて")}</b>{T("（分かれていない）になります。")}
                 </p>
               )}
             </Field>
 
-            <Field label="登録者・担当">
+            <Field label={T("登録者・担当")}>
               <input
                 value={teacher}
                 onChange={(e) => setTeacher(e.target.value)}
@@ -1729,7 +1725,7 @@ export default function SchedulePage() {
                 {T("ここに書いた名前が、時間割に出ます。")}
                 {T("担当の先生が別の人なら、その名前に書き換えてください。")}
                 <br />
-                登録した人（{email}）は、これとは別に記録されます。
+                {fill(T("登録した人（{0}）は、これとは別に記録されます。"), email)}
               </p>
             </Field>
           </>
@@ -1738,7 +1734,7 @@ export default function SchedulePage() {
         {/* ---- イベント・課外活動 ---- */}
         {kind !== "class" && (
           <>
-            <Field label="何時から何時まで">
+            <Field label={T("何時から何時まで")}>
               <div className="flex items-center gap-2">
                 <input
                   type="time"
@@ -1757,7 +1753,7 @@ export default function SchedulePage() {
             </Field>
 
             {kind === "activity" && (
-              <Field label="団体">
+              <Field label={T("団体")}>
                 <select
                   value={catId ?? ""}
                   onChange={(e) => {
@@ -1793,11 +1789,11 @@ export default function SchedulePage() {
               </Field>
             )}
 
-            <Field label={kind === "event" ? "イベント名" : "活動の内容（任意）"}>
+            <Field label={kind === "event" ? T("イベント名") : T("活動の内容（任意）")}>
               <input
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder={kind === "event" ? "オープンキャンパス" : "練習・打ち合わせ など"}
+                placeholder={kind === "event" ? T("オープンキャンパス") : T("練習・打ち合わせ など")}
                 className="w-full rounded-xl bg-slate-100 px-3 py-2.5 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-blue-500"
               />
             </Field>
@@ -1808,7 +1804,7 @@ export default function SchedulePage() {
         {pending && (
           <div className="rounded-xl bg-amber-50 p-3">
             <p className="text-xs font-bold text-amber-900">
-              次の{pending.length}件には、すでに予定が入っています。
+              {fill(T("次の{0}件には、すでに予定が入っています。"), pending.length)}
             </p>
             <ul className="mt-1.5 flex flex-col gap-1.5">
               {pending.map(({ date: d, room: rm, conflicts }) => (
@@ -1819,7 +1815,7 @@ export default function SchedulePage() {
                   <ul className="mt-0.5 pl-3">
                     {conflicts.map((c) => (
                       <li key={c.id}>
-                        ・{KIND_LABEL[c.kind]}「{c.title || "（名称なし）"}」{hhmm(c.starts_at)}〜
+                        ・{T(KIND_LABEL[c.kind])}「{c.title || T("（名称なし）")}」{hhmm(c.starts_at)}〜
                         {hhmm(c.ends_at)}
                       </li>
                     ))}
@@ -1828,8 +1824,7 @@ export default function SchedulePage() {
               ))}
             </ul>
             <p className="mt-1.5 text-[11px] leading-relaxed text-amber-900">
-              {KIND_LABEL[kind]}を登録すると、上の予定は取り消されます。
-              {T("登録した人には知らせが届きます。よろしいですか？")}
+              {fill(T("{0}を登録すると、上の予定は取り消されます。{1}"), KIND_LABEL[kind], T("登録した人には知らせが届きます。よろしいですか？"))}
             </p>
             <div className="mt-2 flex gap-2">
               <button
@@ -1892,14 +1887,14 @@ export default function SchedulePage() {
 
             <ul className="mt-1.5 grid gap-0.5 text-[11px] leading-relaxed text-blue-900">
               <li>
-                <b>{T("種類")}</b>：{KIND_LABEL[kind]}
+                <b>{T("種類")}</b>：{T(KIND_LABEL[kind])}
               </li>
               <li>
                 <b>{T("教室")}</b>：{chosen.length} {T("室")}
                 {chosen.length > 0 && (
                   <span className="ml-1 text-blue-700">
                     （{chosen.slice(0, 6).map((r) => r.code).join("・")}
-                    {chosen.length > 6 ? ` ほか${chosen.length - 6}` : ""}）
+                    {chosen.length > 6 ? fill(T(" ほか{0}"), chosen.length - 6) : ""}）
                   </span>
                 )}
               </li>
@@ -1908,7 +1903,7 @@ export default function SchedulePage() {
                   <b>{T("時限")}</b>：
                   {periods
                     .filter((p) => periodIds.includes(p.id))
-                    .map((p) => p.label)
+                    .map((p) => T(p.label))
                     .join("・") || T("（選ばれていません）")}
                 </li>
               )}
@@ -1960,12 +1955,12 @@ export default function SchedulePage() {
             className="rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700 disabled:bg-slate-300"
           >
             {busy
-              ? "登録中…"
+              ? T("登録中…")
               : dates.length === 0
-                ? "日にちを選んでください"
+                ? T("日にちを選んでください")
                 : dates.length === 1
-                  ? `${KIND_LABEL[kind]}を登録する`
-                  : `${dates.length}日ぶんの${KIND_LABEL[kind]}を登録する（${chosen.length}室 × ${dates.length}日）`}
+                  ? fill(T("{0}を登録する"), KIND_LABEL[kind])
+                  : fill(T("{0}日ぶんの{1}を登録する（{2}室 × {3}日）"), dates.length, KIND_LABEL[kind], chosen.length, dates.length)}
           </button>
         )}
 
@@ -2011,7 +2006,7 @@ export default function SchedulePage() {
           )}
 
           <p className="mb-2 text-[11px] font-bold text-slate-500">
-            {shownDate} に入っている予定（{booked.length}件）
+            {fill(T("{0} に入っている予定（{1}件）"), shownDate, booked.length)}
             {/* 他人が立てたものも含めてまとめて消せるのは、副管理者と管理者だけ */}
             {canDeleteAny && booked.length > 0 && (
               <button
@@ -2033,10 +2028,10 @@ export default function SchedulePage() {
               {booked.map((b) => {
                 const label =
                   b.kind === "class"
-                    ? `${b.courses?.name ?? "授業"}${b.courses?.class_name ? `（${b.courses.class_name}）` : ""}`
+                    ? `${b.courses?.name ?? T("授業")}${b.courses?.class_name ? `（${b.courses.class_name}）` : ""}`
                     : b.kind === "activity"
-                      ? (b.club_activities?.name ?? "課外活動")
-                      : b.title || "イベント";
+                      ? (b.club_activities?.name ?? T("課外活動"))
+                      : b.title || T("イベント");
                 return (
                   <li key={b.id} className="rounded-xl bg-slate-50 p-2.5">
                     <div className="flex items-start justify-between gap-2">
@@ -2051,12 +2046,12 @@ export default function SchedulePage() {
                                   : "bg-violet-600"
                             }`}
                           >
-                            {KIND_LABEL[b.kind]}
+                            {T(KIND_LABEL[b.kind])}
                           </span>
                           <span className="truncate text-sm font-bold text-slate-900">{label}</span>
                         </div>
                         <div className="mt-0.5 text-[11px] text-slate-600">
-                          {b.rooms?.code ?? "教室未定"}
+                          {b.rooms?.code ?? T("教室未定")}
                           <span className="ml-2 text-slate-500">
                             {hhmm(b.starts_at)}〜{hhmm(b.ends_at)}
                           </span>
@@ -2140,13 +2135,14 @@ function Shell({ children, wide }: { children: React.ReactNode; wide?: boolean }
  * 「思っていた日と違う」に気づくのは、たいてい初めのほうで足りる。
  */
 function MiniCalendar({ dates }: { dates: string[] }) {
+  const T = useAdminT();
   const set = new Set(dates);
   const all = [...new Set(dates.map((d) => d.slice(0, 7)))].sort();
   const months = all.slice(0, 3);
   const hidden = all.length - months.length;
 
   if (dates.length === 0)
-    return <p className="text-[10px] text-slate-400">日にちが選ばれていません</p>;
+    return <p className="text-[10px] text-slate-400">{T("日にちが選ばれていません")}</p>;
 
   return (
     <div className="grid gap-2">
@@ -2160,10 +2156,10 @@ function MiniCalendar({ dates }: { dates: string[] }) {
         return (
           <div key={ym}>
             <div className="text-[10px] font-bold text-slate-600">
-              {y}年 {m}月<span className="ml-1 font-normal text-slate-400">（{n}日）</span>
+              {fill(T("{0}年 {1}月"), y, m)}<span className="ml-1 font-normal text-slate-400">{fill(T("（{0}日）"), n)}</span>
             </div>
             <div className="mt-0.5 grid grid-cols-7 gap-0.5">
-              {["日", "月", "火", "水", "木", "金", "土"].map((w, i) => (
+              {[T("日"), T("月"), T("火"), T("水"), T("木"), T("金"), T("土")].map((w, i) => (
                 <div
                   key={w}
                   className={`text-center text-[8px] font-bold ${
@@ -2201,7 +2197,7 @@ function MiniCalendar({ dates }: { dates: string[] }) {
         );
       })}
       {hidden > 0 && (
-        <p className="text-[10px] text-slate-500">ほか {hidden} か月ぶんにも入ります</p>
+        <p className="text-[10px] text-slate-500">{fill(T("ほか {0} か月ぶんにも入ります"), hidden)}</p>
       )}
     </div>
   );

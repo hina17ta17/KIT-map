@@ -54,6 +54,7 @@ import { AdminHeader, AdminMenu } from "@/components/AdminNav";
 import { useAdminT } from "@/lib/adminLang";
 import { canManageAll, type Role } from "@/lib/auth";
 import { soon } from "@/lib/soon";
+import { fill, monthDayTime } from "@/lib/i18n";
 
 type Status = {
   state: "working" | "idle" | "stuck";
@@ -122,9 +123,7 @@ const DECISION: Record<string, { label: string; cls: string; mark: string }> = {
 function when(iso: string): string {
   const d = new Date(iso);
   const p = (n: number) => String(n).padStart(2, "0");
-  return `${d.getMonth() + 1}月${d.getDate()}日 ${p(d.getHours())}:${p(d.getMinutes())}:${p(
-    d.getSeconds(),
-  )}`;
+  return `${monthDayTime(d)}:${p(d.getSeconds())}`;
 }
 
 export default function AgentPage() {
@@ -195,11 +194,11 @@ export default function AgentPage() {
     } catch (e) {
       setMsg(
         e instanceof Error
-          ? `${e.message}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）`
+          ? fill(T("{0}（base/03_roster.sql をまだ入れていない場合は、先に入れてください）"), e.message)
           : String(e),
       );
     }
-  }, []);
+  }, [T]);
 
   /**
    * 選び手に並べるものを、一度だけ読む。
@@ -262,10 +261,10 @@ export default function AgentPage() {
   const state = st?.state ?? "idle";
   const badge =
     state === "working"
-      ? { text: "働いています", cls: "bg-emerald-500" }
+      ? { text: T("働いています"), cls: "bg-emerald-500" }
       : state === "stuck"
-        ? { text: "詰まっています", cls: "bg-red-500" }
-        : { text: "待っています", cls: "bg-slate-400" };
+        ? { text: T("詰まっています"), cls: "bg-red-500" }
+        : { text: T("待っています"), cls: "bg-slate-400" };
 
   return (
     <Shell>
@@ -306,10 +305,10 @@ export default function AgentPage() {
         {/* 数字。いま何を抱えていて、どれだけさばいたか */}
         <div className="grid grid-cols-2 gap-px bg-slate-800 sm:grid-cols-4">
           {[
-            { label: "待っている人", v: st?.waiting ?? 0, hot: (st?.waiting ?? 0) > 0 },
-            { label: "見ている最中", v: st?.claimed ?? 0, hot: false },
-            { label: "この1時間", v: st?.in_hour ?? 0, hot: false },
-            { label: "きょう", v: st?.in_day ?? 0, hot: false },
+            { label: T("待っている人"), v: st?.waiting ?? 0, hot: (st?.waiting ?? 0) > 0 },
+            { label: T("見ている最中"), v: st?.claimed ?? 0, hot: false },
+            { label: T("この1時間"), v: st?.in_hour ?? 0, hot: false },
+            { label: T("きょう"), v: st?.in_day ?? 0, hot: false },
           ].map((x) => (
             <div key={x.label} className="bg-slate-900 px-3 py-2.5">
               <div className="text-[10px] text-slate-400">{T(x.label)}</div>
@@ -353,10 +352,10 @@ export default function AgentPage() {
       {/* 何を見るか */}
       <div className="mt-3 flex flex-wrap gap-1">
         {[
-          ["", "ぜんぶ"],
-          ["approved", "通した"],
-          ["reset", "はじいた"],
-          ["skipped", "人に回した"],
+          ["", T("ぜんぶ")],
+          ["approved", T("通した")],
+          ["reset", T("はじいた")],
+          ["skipped", T("人に回した")],
         ].map(([id, label]) => (
           <button
             key={id}
@@ -401,7 +400,7 @@ export default function AgentPage() {
             all={T("どの学年も")}
             items={(choices?.grades?.length ? choices.grades : [1, 2, 3, 4]).map((g) => [
               String(g),
-              `${g}${T("年")}`,
+              `${fill(T("{0}年"), g)}`,
             ])}
           />
 
@@ -495,8 +494,7 @@ export default function AgentPage() {
                 <div className="mt-0.5 flex flex-wrap gap-1">
                   {Number(r.grade ?? 0) > 0 && (
                     <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-slate-600">
-                      {r.grade}
-                      {T("年")}
+                      {fill(T("{0}年"), r.grade)}
                     </span>
                   )}
                   {(r.class_code ?? "") !== "" && (

@@ -62,6 +62,7 @@ import { type Role } from "@/lib/auth";
 import { shrinkPhoto } from "@/lib/photo";
 import { noteError, noteEvent } from "@/lib/note";
 import { soon } from "@/lib/soon";
+import { fill, monthDay } from "@/lib/i18n";
 
 type Mine = {
   id: number;
@@ -149,8 +150,7 @@ const NO_SWAP =
 
 /** 2026-09-09 → 9月9日 */
 function md(d: string): string {
-  const x = new Date(d);
-  return `${x.getMonth() + 1}月${x.getDate()}日`;
+  return monthDay(new Date(d));
 }
 
 /** きょうを "2026-09-09" の形で */
@@ -247,7 +247,7 @@ export default function NewsPage() {
       setRowMsg({
         id,
         kind: "err",
-        text: missing(e) ? onMissing : e instanceof Error ? e.message : String(e),
+        text: missing(e) ? onMissing : e instanceof Error ? T(e.message) : String(e),
       });
       return false;
     } finally {
@@ -272,7 +272,7 @@ export default function NewsPage() {
         return;
       }
       setImage(r.data);
-      setMsg({ kind: "ok", text: `写真を入れました（${Math.round(r.bytes / 1024)}KB）` });
+      setMsg({ kind: "ok", text: fill(T("写真を入れました（{0}KB）"), Math.round(r.bytes / 1024)) });
     } finally {
       setImgBusy(false);
     }
@@ -304,7 +304,7 @@ export default function NewsPage() {
         kind: "err",
         text:
           e instanceof Error
-            ? `${e.message}（base/04_news.sql をまだ入れていない場合は、先に入れてください）`
+            ? fill(T("{0}（base/04_news.sql をまだ入れていない場合は、先に入れてください）"), e.message)
             : String(e),
       });
       noteError("system", "ニュースを申請できませんでした", e);
@@ -337,7 +337,7 @@ export default function NewsPage() {
     setAsk(null);
     const ok = await runRow(n.id, () => createClient().rpc("news_forget", { p_id: n.id }));
     /* 消えた一枚の下には出せないので、上に出す */
-    if (ok) setMsg({ kind: "ok", text: "控えを消しました。" });
+    if (ok) setMsg({ kind: "ok", text: T("控えを消しました。") });
   };
 
   /** 終了・断られたものを、まとめて消す（二回たしかめたあと） */
@@ -386,7 +386,7 @@ export default function NewsPage() {
         setNoSwap(true);
         setSwapErr({ id: n.id, text: NO_SWAP });
       } else {
-        setSwapErr({ id: n.id, text: e instanceof Error ? e.message : String(e) });
+        setSwapErr({ id: n.id, text: e instanceof Error ? T(e.message) : String(e) });
       }
       noteError("system", "ニュースの写真を差し替えられませんでした", e);
     } finally {
@@ -408,7 +408,7 @@ export default function NewsPage() {
       if (missing(e)) setNoSwap(true);
       setSwapErr({
         id: n.id,
-        text: missing(e) ? NO_SWAP : e instanceof Error ? e.message : String(e),
+        text: missing(e) ? NO_SWAP : e instanceof Error ? T(e.message) : String(e),
       });
     } finally {
       setBusy(false);
@@ -443,11 +443,11 @@ export default function NewsPage() {
    */
   const savePeriod = async (n: Mine) => {
     if (!editFrom || !editTo) {
-      setRowMsg({ id: n.id, kind: "err", text: "いつからいつまで出すかを決めてください。" });
+      setRowMsg({ id: n.id, kind: "err", text: T("いつからいつまで出すかを決めてください。") });
       return;
     }
     if (editTo < editFrom) {
-      setRowMsg({ id: n.id, kind: "err", text: "終わりの日が、始まりより前になっています。" });
+      setRowMsg({ id: n.id, kind: "err", text: T("終わりの日が、始まりより前になっています。") });
       return;
     }
     const ok = await runRow(
@@ -843,18 +843,18 @@ export default function NewsPage() {
           n.id,
           "drop",
           n.state === "waiting"
-            ? "この申請を取り下げます。取り下げたものは「終了」になります。"
-            : "このニュースを取り下げます。地図からすぐに消え、「終了」になります。",
-          "本当に取り下げますか？ また出すには、期間を決めて申請し、通してもらう必要があります。",
-          "取り下げる",
+            ? T("この申請を取り下げます。取り下げたものは「終了」になります。")
+            : T("このニュースを取り下げます。地図からすぐに消え、「終了」になります。"),
+          T("本当に取り下げますか？ また出すには、期間を決めて申請し、通してもらう必要があります。"),
+          T("取り下げる"),
           () => void drop(n),
         )}
         {confirmBox(
           n.id,
           "forget",
-          "この控えを消します。",
-          "本当に消しますか？ 消した控えは元に戻せません。",
-          "消す",
+          T("この控えを消します。"),
+          T("本当に消しますか？ 消した控えは元に戻せません。"),
+          T("消す"),
           () => void forget(n),
         )}
       </li>
@@ -1055,9 +1055,9 @@ export default function NewsPage() {
                 {confirmBox(
                   "all",
                   "forget",
-                  "終了したものと断られたものの控えを、まとめて消します。",
-                  "本当に消しますか？ 消した控えは元に戻せません。",
-                  "まとめて消す",
+                  T("終了したものと断られたものの控えを、まとめて消します。"),
+                  T("本当に消しますか？ 消した控えは元に戻せません。"),
+                  T("まとめて消す"),
                   () => void forgetAll(),
                 )}
                 {rowMsg?.id === "all" && (
