@@ -109,17 +109,10 @@ body {
  * 右上の縦の並び。上から順に重ならないよう場所を空ける。
  *
  *   カスタマイズの丸ボタン（12〜52px）
- *   ログイン中の表示（80〜116px、入っているときだけ）
  *   MapLibre の操作系（拡大縮小・縮尺・向きを戻す）
- *
- * ログイン中の表示は 80px から始める。56px だと、左に出る
- * 「圏外」の表示と高さが重なり、狭い画面では文字がぶつかっていた。
  */
 .kit-map .maplibregl-ctrl-top-right {
   margin-top: 52px;
-}
-.kit-map.kit-signed .maplibregl-ctrl-top-right {
-  margin-top: 124px;
 }
 
 /*

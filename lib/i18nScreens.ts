@@ -652,7 +652,7 @@ export const EN_SCREENS: Record<string, string> = {
   送る: "Send",
   うまく開けませんでした: "The page could not be opened",
   "一時的なものかもしれません。まず「やり直す」を押してみてください。": "It may be temporary. Try pressing “Try again” first.",
-  "何度も同じところで止まるときは、下の「設定を捨てて開き直す」をお試しください。 ログインの状態はそのままです。": "If it keeps stopping at the same place, try “Reset settings and reopen” below. You stay logged in.",
+  "何度も同じところで止まるときは、下の「設定を捨てて開き直す」をお試しください。": "If it keeps stopping at the same place, try “Reset settings and reopen” below.",
   やり直す: "Try again",
   設定を捨てて開き直す: "Reset settings and reopen",
   詳しい内容を閉じる: "Hide details",

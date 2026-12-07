@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { SessionEpoch } from "@/components/SessionEpoch";
-import ErrorNote from "@/components/ErrorNote";
-import { SiteGate } from "@/components/SiteGate";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 
 export const metadata: Metadata = {
@@ -33,12 +30,8 @@ export default function RootLayout({
   return (
     <html lang="ja" className="h-full antialiased">
       <body className="h-full overflow-hidden">
-        {/* ログインの版が上がっていたら、入り直してもらう。見た目には出ない */}
-        <SessionEpoch />
-        {/* 画面で起きたエラーを、そのままの言葉で履歴に残す */}
-        <ErrorNote />
-        {/* サイトを止めているあいだ（緊急停止）、管理者以外にはメンテナンス中の画面を出す */}
-        <SiteGate>{children}</SiteGate>
+        {/* 公開版はログインもデータベースも持たない。地図だけを出す */}
+        {children}
         {/* アクセス解析。バーセルの上でだけ（手元には受け口が無い） */}
         {process.env.VERCEL ? <SiteAnalytics /> : null}
       </body>

@@ -3,15 +3,6 @@ import type { NextConfig } from "next";
 /** `next dev` で動いているか。`next build` のときは false になる */
 const DEV = process.env.NODE_ENV === "development";
 
-/** データベース（Supabase）の置き場所。画面はここへだけ問い合わせる */
-const SUPABASE = (() => {
-  try {
-    return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").origin;
-  } catch {
-    return "";
-  }
-})();
-
 /** 地図の航空写真（国土地理院のタイル）。地図の部品が直接取りに行く */
 const TILES = "https://cyberjapandata.gsi.go.jp";
 
@@ -21,21 +12,21 @@ const TILES = "https://cyberjapandata.gsi.go.jp";
  * ■ 何を止めるか
  *   万一、画面に他人のスクリプトを差し込まれても（XSS）、
  *     ・よそのサイトからスクリプトを読み込む
- *     ・ログインの鍵を、よそのサイトへ fetch で送り出す
+ *     ・画面の中身を、よそのサイトへ fetch で送り出す
  *     ・<base> を書き換えて、読み込む先をすり替える
  *     ・フォームの送り先を、よそのサイトにする
  *   を、ブラウザの側で止める。
  *
  * ■ 許している先（これで全部）
- *   自分のサイト・データベース（Supabase）・国土地理院のタイル。
+ *   自分のサイト・国土地理院のタイル。公開版はデータベースを持たない。
  *   画面の fetch は、どれも自分のサイトあて（/data・/api）。
  *
  * ■ 甘くしてあるところ
  *   script-src の 'unsafe-inline' … ページを前もって作っておく形
  *     （静的なページ）では、毎回変わる合言葉（nonce）を付けられない。
  *     Next.js が埋め込む起動用のスクリプトのために要る。
- *   img-src の https: … 食堂の写真は https の置き場所も入れられる（23）。
- *     ニュースの写真は、画面からは写真そのもの（data:）しか送らない。
+ *   img-src の https: … ログインのある版で、食堂の写真のために開けたもの。
+ *     公開版では使わないので、地図の表示を確かめてから絞ってよい。
  *   開発中（next dev）だけ 'unsafe-eval' を足す。書き換えの即時反映に要る。
  */
 const CSP = [
@@ -44,7 +35,7 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  ["connect-src 'self'", SUPABASE, SUPABASE.replace(/^http/, "ws"), TILES].filter(Boolean).join(" "),
+  ["connect-src 'self'", TILES].join(" "),
   // 地図の部品は、自分のサイトに置いた worker（/maplibre）を使う
   "worker-src 'self' blob:",
   "child-src 'self' blob:",
@@ -54,8 +45,8 @@ const CSP = [
   "form-action 'self'",
   "frame-ancestors 'none'",
   "manifest-src 'self'",
-  // 本番（https のデータベース）では、http の読み込みを https に上げる
-  ...(SUPABASE.startsWith("https:") ? ["upgrade-insecure-requests"] : []),
+  // 組み立てた版（本番）では、http の読み込みを https に上げる。手元の開発は http のまま
+  ...(DEV ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 const nextConfig: NextConfig = {

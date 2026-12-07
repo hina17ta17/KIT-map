@@ -19,22 +19,14 @@ import { BASES, GSI_ATTRIBUTION, INITIAL_VIEW } from "@/lib/gsi";
 import { type CheckpointFeature } from "@/lib/features";
 import {
   loadAppData,
-  loadRooms,
   matchesQuery,
   search,
   type AppData,
   type SearchHit,
 } from "@/lib/appdata";
-import {
-  ROLE_LABEL,
-  ROLE_SHORT,
-  canViewCampusInfo,
-  type Role,
-} from "@/lib/auth";
 import { LANG_KEY, floorLabelIn, placeName, t, tNow, type Lang, fill } from "@/lib/i18n";
 import { buildGraph, findBestPath, nearestNode } from "@/lib/route";
 import { soon } from "@/lib/soon";
-import CampusPanel from "./CampusPanel";
 import MapOverlay, { type LabelHit } from "./MapOverlay";
 import { PerfHud } from "./PerfHud";
 import Customize from "./Customize";
@@ -194,9 +186,6 @@ const TAP_PAD = 10;
 const HOME_PAD = { top: 140, bottom: 80, left: 24, right: 24 };
 
 
-/** 右上の狭い場所に出す用の、短い権限名 */
-const SHORT_ROLE = ROLE_SHORT;
-
 /**
  * 起動したときの見え方に戻すボタン。
  *
@@ -341,10 +330,6 @@ export default function Guide() {
     const t = window.setTimeout(closeSplash, 900);
     return () => clearTimeout(t);
   }, [closeSplash]);
-  /** 左のサイドバーを開いているか */
-  const [side, setSide] = useState(false);
-  /** ログイン画面を開いているか */
-  const [login, setLogin] = useState(false);
   /** 一覧から選んで注目している建物 */
   const [focusId, setFocusId] = useState<string | null>(null);
   /** 建物一覧を開いているか */
@@ -372,18 +357,6 @@ export default function Guide() {
   const [lang, setLang] = useState<Lang>("ja");
   /** 一覧をスワイプで開閉するための、指を置いた位置 */
   const touchY = useRef<number | null>(null);
-  /** ログインしている人の権限。未ログインなら null */
-  const [role, setRole] = useState<Role | null>(null);
-  /** ログインしている人のメールアドレス。未ログインなら null */
-  const [email, setEmail] = useState<string | null>(null);
-  /**
-   * この端末で、まだ認証アプリの6桁を確かめていないか。
-   * 承認された人でも、データベースが確かめ済みと見ないログインには学内の情報を出さない
-   * （lib/device.ts）。そのときは引き出しに「6桁を入れる」案内を出す。
-   */
-  const [needCode, setNeedCode] = useState(false);
-  /** 学内の情報（教室を含む）を見られるか */
-  const campusOk = canViewCampusInfo(role) && !needCode;
   /** 経路検索のパネルを開いているか */
   const [panel, setPanel] = useState(false);
   const [origin, setOrigin] = useState<Origin>({ kind: "me" });
@@ -1125,52 +1098,6 @@ export default function Guide() {
       }
       return next;
     });
-  }, []);
-
-  /**
-   * ログイン状態と教室。
-   *
-   * 教室（rooms）は承認された人だけが読める。
-   * 未ログインでは RLS が空を返すので、検索候補にも出てこない。
-   */
-  useEffect(() => {
-    void (async () => {
-      const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-      if (!url) return;
-      try {
-        const { createClient } = await import("@/lib/supabase/client");
-        const supabase = createClient();
-        const { data: u } = await supabase.auth.getUser();
-        if (!u.user) return;
-        setEmail(u.user.email ?? null);
-
-        const read = async () =>
-          (await supabase.from("profiles").select("role").eq("id", u.user!.id).single()).data;
-
-        let p = await read();
-        // 席はあるのに情報が無いことがある。その場で作り直してから読み直す
-        if (!p) {
-          await supabase.rpc("ensure_profile");
-          p = await read();
-        }
-
-        const r = (p?.role as Role) ?? null;
-        setRole(r);
-        if (!canViewCampusInfo(r)) return;
-
-        /* データベースから見て、この端末のログインが確かめ済みか。まだなら合言葉を見せる */
-        const { checkDevice } = await import("@/lib/device");
-        if ((await checkDevice(u.user.id)) === "need-code") {
-          setNeedCode(true);
-          return;
-        }
-
-        const rooms = await loadRooms();
-        setData((prev) => (prev ? { ...prev, rooms } : prev));
-      } catch {
-        // 未設定・未接続なら地図だけで動く
-      }
-    })();
   }, []);
 
   /* ---------------- 現在地 ---------------- */
@@ -2372,7 +2299,7 @@ export default function Guide() {
 
   return (
     <div
-      className={`kit-map relative w-full select-none ${custom.dark ? "kit-dark" : ""} ${email ? "kit-signed" : ""}`}
+      className={`kit-map relative w-full select-none ${custom.dark ? "kit-dark" : ""}`}
       style={{ height: "100dvh" }}
     >
       <div ref={boxRef} style={{ position: "absolute", inset: 0 }} />
@@ -2389,7 +2316,6 @@ export default function Guide() {
 
       <Customize
         t={T}
-        lang={lang}
         open={customOpen}
         onClose={() => setCustomOpen(false)}
         data={data}
@@ -2512,110 +2438,6 @@ export default function Guide() {
       />
 
       {/*
-        右上に、いま誰で入っているかを出す。
-
-        ■ 学生は押せない
-          押した先（/login）には管理の行き先が並ぶ。学生には使えるものが
-          一つも無いので、行っても用のない画面を見るだけになる。
-          「押せそうなのに何も起きない」より、はじめから押せない形にする。
-
-        ■ 押せる人
-          承認を待っている人（まだ手続きの途中）と、
-          何かしら管理を任されている人。どちらもその先に用がある。
-
-        押せるときは <a>、押せないときは <div>。見た目は同じにして、
-        押せる合図（指の形・押したときの縮み）だけを外す。
-      */}
-      {email &&
-        (() => {
-          const canGo = role === "pending" || (role !== null && role !== "student");
-          const look =
-            "absolute right-3 top-20 z-10 flex max-w-[11rem] items-center gap-2 rounded-full bg-white py-1.5 pl-2 pr-3 shadow-md";
-          const inner = (
-            <>
-              <span
-                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white ${
-                  campusOk ? "bg-blue-600" : "bg-amber-500"
-                }`}
-              >
-                {email.slice(0, 1).toUpperCase()}
-              </span>
-              <span className="min-w-0">
-                <span className="block truncate text-[11px] font-bold leading-tight text-slate-800">
-                  {email}
-                </span>
-                <span className="block truncate text-[9px] leading-tight text-slate-500">
-                  {/* 言葉によって並びが変わるので、まるごと差し替える */}
-                  {T("{r}でログイン中").replace("{r}", T(SHORT_ROLE[role ?? "pending"]))}
-                </span>
-              </span>
-            </>
-          );
-          const title = `${email}（${T(ROLE_LABEL[role ?? "pending"])}）`;
-
-          return canGo ? (
-            <a href="/login" className={`${look} transition active:scale-95`} title={title}>
-              {inner}
-            </a>
-          ) : (
-            <div className={look} title={title}>
-              {inner}
-            </div>
-          );
-        })()}
-
-      {/* 学内の情報。
-          ボタンの列の中に入れると、列の幅と高さに縛られて
-          下のほうが画面の外に出てしまう。上下を画面に留めた
-          別の引き出しにして、中身は必ず送れるようにする */}
-      {side && (
-        <div
-          className="absolute left-4 z-20 flex w-[min(21rem,calc(100vw-2rem))] flex-col rounded-2xl bg-white/95 p-3 shadow-2xl backdrop-blur"
-          style={{ top: "1rem", bottom: "1rem" }}
-        >
-          <div className="mb-2 flex shrink-0 items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-500">{T("学内の情報")}</span>
-            <button
-              onClick={() => setSide(false)}
-              aria-label={T("閉じる")}
-              className="h-7 w-7 rounded-lg bg-slate-100 text-xs font-bold text-slate-600 transition hover:bg-slate-200"
-            >
-              ✕
-            </button>
-          </div>
-          <div className="min-h-0 flex-1 overflow-hidden">
-            <CampusPanel role={role} needCode={needCode} onNeedLogin={() => setLogin(true)} lang={lang} />
-          </div>
-
-          {/*
-            感想を読める人への入口。
-
-            これまでは地図から直接は行けず、右上の小さな
-            「〜でログイン中」を押して、そこからメニューをたどる
-            必要があった。二回たどらないと届かないので、
-            届いていることに気づけない。ここから一回で行けるようにする。
-
-            読めない権限の人には出さない。押せない行き先が並んでいても
-            迷うだけなので、その人が使えるものだけを見せる。
-          */}
-          {/*
-            みんなの感想への入口も、ここには置かない。
-
-            管理の行き先は、ログインの画面の並びにまとまっている。
-            地図の脇に増やしていくと、地図を見るための画面が
-            管理の道で埋まる。学内の情報を見に来た人には要らない。
-          */}
-          {/*
-            履歴への入口は、ここには置かない。
-
-            ログインの画面の並び（みんなの感想のすぐ下）に移した。
-            管理の行き先は一箇所にまとまっていたほうが探しやすい。
-            ここから増やしていくと、地図の脇が管理の道で埋まる。
-          */}
-        </div>
-      )}
-
-      {/*
         左上に縦に積む。重なりが起きないよう1つの列にまとめる。
 
         ★指を受けるのはボタンの枠だけ。それ以外は地図へ素通しにする
@@ -2707,7 +2529,7 @@ export default function Guide() {
               {geoState === "on" ? "🛰" : "📶"} ±{Math.round(fix?.accuracy ?? 0)}m
             </span>
           )}
-          {/* 敷地の外。右上のログイン表示と重なるので短く出す。
+          {/* 敷地の外。右上の表示と重なるので短く出す。
               1km より遠いときは現在地そのものを出していないので、
               点が消えている理由が分かるよう「遠い」と添える */}
           {(geoState === "on" || geoState === "rough") && inCampus === false && (
@@ -2733,7 +2555,7 @@ export default function Guide() {
           {T("案内")}
         </button>
 
-        {/* お気に入り。案内と学内の情報のあいだに置く */}
+        {/* お気に入り。案内と言葉の切り替えのあいだに置く */}
         <button
           onClick={() => setFavPanel(true)}
           aria-label={T("お気に入り")}
@@ -2743,20 +2565,7 @@ export default function Guide() {
           <span className={favs.length ? "text-amber-500" : "text-slate-300"}>★</span>
         </button>
 
-        {/* 学内の情報。四角いボタンを押すと横に開く */}
-        <div className="flex items-start gap-2">
-          <button
-            onClick={() => setSide((v) => !v)}
-            aria-label={T("学内の情報")}
-            className="flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-1 rounded-xl bg-white shadow-md transition hover:bg-white active:scale-95"
-          >
-            <span className={`block h-0.5 w-5 rounded-full bg-slate-700 transition ${side ? "translate-y-[6px] rotate-45" : ""}`} />
-            <span className={`block h-0.5 w-5 rounded-full bg-slate-700 transition ${side ? "opacity-0" : ""}`} />
-            <span className={`block h-0.5 w-5 rounded-full bg-slate-700 transition ${side ? "-translate-y-[6px] -rotate-45" : ""}`} />
-          </button>
-        </div>
-
-        {/* 言葉の切り替え。サイドバーの下に置く。
+        {/* 言葉の切り替え。お気に入りの下に置く。
             英語のあいだは光らせて、いま切り替わっていることを見せる */}
         <button
           onClick={toggleLang}
@@ -2948,32 +2757,6 @@ export default function Guide() {
                 {T("閉じる")}
               </button>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* ログイン。フェーズ2で実際に動くようにする */}
-      {login && (
-        <div className="absolute inset-0 z-20 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-xs rounded-2xl bg-white p-5 shadow-2xl">
-            <h2 className="text-base font-bold tracking-tight text-slate-900">
-              {T("ログイン")}
-            </h2>
-            <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
-              {T("大学のアカウントのみ利用できます。承認された学生・教職員が対象です。")}
-            </p>
-            <a
-              href="/login"
-              className="mt-3 block w-full rounded-xl bg-blue-600 px-4 py-2.5 text-center text-sm font-bold text-white transition hover:bg-blue-700"
-            >
-              {T("ログイン画面へ")}
-            </a>
-            <button
-              onClick={() => setLogin(false)}
-              className="mt-2 w-full rounded-xl px-4 py-2 text-xs font-semibold text-slate-500 transition hover:bg-slate-100"
-            >
-              {T("閉じる")}
-            </button>
           </div>
         </div>
       )}
@@ -3296,18 +3079,6 @@ export default function Guide() {
               lang={lang}
               names={custom.names}
             />
-
-            {/* 教室は承認された人だけが見られる。未ログインには理由を伝える */}
-            {!campusOk && (
-              <p className="mt-2 rounded-xl bg-slate-100 p-2.5 text-[10px] leading-relaxed text-slate-500">
-                {T("いまは建物どうしの案内だけ使えます。")}
-                {T("教室（何号館の何階の何番）で探すには、")}
-                <a href="/login" className="font-bold text-blue-600 underline">
-                  {T("ログイン")}
-                </a>
-                {T("して管理者の承認を受けてください。")}
-              </p>
-            )}
 
             <button
               disabled={!dest}

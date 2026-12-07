@@ -32,37 +32,6 @@ const EMPTY: AppData = {
 };
 
 /**
- * 教室をデータベースから読む。
- *
- * rooms は承認された人だけが読める。未ログインなら RLS が空を返すので、
- * ここでは特別な分岐をしなくても自然に「教室なし」になる。
- */
-export async function loadRooms(): Promise<Room[]> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return [];
-
-  try {
-    const { createClient } = await import("./supabase/client");
-    const { data, error } = await createClient()
-      .from("rooms")
-      .select("id, building_id, floor, code, name, category, hint");
-    if (error || !data) return [];
-    return data.map((r) => ({
-      id: String(r.id),
-      buildingId: r.building_id as string,
-      code: (r.code as string) ?? "",
-      name: (r.name as string) ?? "",
-      floor: (r.floor as number) ?? 0,
-      category: (r.category as Room["category"]) ?? "other",
-      hint: (r.hint as string) ?? "",
-    }));
-  } catch {
-    return [];
-  }
-}
-
-/**
  * 地図データを読み、読めなかったファイルも一緒に返す。
  *
  * 案内画面は「読めなければ何も出ない」で構わないが、作図ツールでは

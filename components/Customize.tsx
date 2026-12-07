@@ -7,10 +7,8 @@
  * 誰かに送るものではないので、データベースには触らない。
  */
 
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import type { AppData } from "@/lib/appdata";
-import { createClient, supabaseReady } from "@/lib/supabase/client";
-import type { Lang } from "@/lib/i18n";
 import { LABEL_COLORS, colorOf, type Custom } from "@/lib/custom";
 import { GROUP_LABEL, compareOrder, orderKey } from "@/lib/order";
 import { fill } from "@/lib/i18n";
@@ -18,36 +16,17 @@ import { fill } from "@/lib/i18n";
 /** 確認の文を組み立てるときの改行。書き換えの途中で消えないよう、変数にしてある */
 const BR = String.fromCharCode(10);
 
-/**
- * 書きかけの感想。
- *
- * カスタマイズは閉じると丸ごと消える作りなので、書いている途中で
- * 地図を見に戻ると、それまで書いた文が失われていた。
- * 「送れなかった」の一部は、これだった。
- *
- * 端末には残さない（localStorage を使わない）。感想は名前を取らない
- * ことにしてあるので、書いたものが端末に残り続けるのは筋が通らない。
- * このページを開いているあいだだけ覚えておく。
- */
-const draft: { open: boolean; body: string; rating: number | null } = {
-  open: false,
-  body: "",
-  rating: null,
-};
-
 type Props = {
   open: boolean;
   /** 言葉の言い換え。英語に切り替えているときはこの画面も英語にする */
   t: (ja: string) => string;
-  /** いまの言葉。感想と一緒に預けて、読むときの手がかりにする */
-  lang: Lang;
   onClose: () => void;
   data: AppData | null;
   value: Custom;
   onChange: (next: Custom) => void;
 };
 
-export default function Customize({ open, onClose, data, value, onChange, t, lang }: Props) {
+export default function Customize({ open, onClose, data, value, onChange, t }: Props) {
   const [q, setQ] = useState("");
 
   /**
@@ -314,232 +293,8 @@ export default function Customize({ open, onClose, data, value, onChange, t, lan
               )}
             </ul>
           </section>
-
-          {/* ---------------- 感想 ---------------- */}
-          <section className="mt-4 border-t border-slate-200 pt-3">
-            <Feedback t={t} lang={lang} />
-          </section>
         </div>
       </div>
-    </div>
-  );
-}
-
-/**
- * 感想を送る。
- *
- * ■ 名前を取らない
- *   誰が書いたかを残さない。ログインしているかどうかも見ない。
- *   残すと「誰が何を書いたか」が分かってしまい、思ったことを
- *   そのまま書けなくなる。書いてもらうことが目的なので、
- *   たどれないことを決まりとして先に置く。
- *
- * ■ ここに置いた理由
- *   カスタマイズは「この人自身の設定」を触る場所で、
- *   地図の操作を邪魔しない。感想もその並びに置くのが自然だった。
- *   案内の途中に出すと、急いでいる人の邪魔になる。
- */
-function Feedback({ t, lang }: { t: (ja: string) => string; lang: Lang }) {
-  const [open, setOpen] = useState(draft.open);
-  const [body, setBody] = useState(draft.body);
-  const [rating, setRating] = useState<number | null>(draft.rating);
-  const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
-
-  const MAX = 2000;
-  const left = MAX - body.length;
-
-  /*
-   * 書きかけを覚えのほうへ写す。
-   *
-   * 押した瞬間ではなく、描き終わったあとに写す。描いている最中に
-   * 外側のものを書き換えると、React が同じ結果を二度作れなくなる。
-   */
-  useEffect(() => {
-    draft.open = open;
-    draft.body = body;
-    draft.rating = rating;
-  }, [open, body, rating]);
-
-  // 送り先が無いときは、書かせてから捨てることになる。出さない
-  if (!supabaseReady) return null;
-
-  /**
-   * 送る。
-   *
-   * ■ 送れなかったときに、書いたものを消さない
-   *   前は失敗しても本文をそのまま残していたが、成功と同じ道を通って
-   *   いたので分かりにくかった。成功したときだけ空にする。
-   *
-   * ■ 一度だけ送り直す
-   *   電波が切れかけているときに一度で諦めると「送れなかった」になる。
-   *   間を空けて一度だけやり直す。二度目も駄目なら理由を出す。
-   *
-   * ■ 二重送信を止める
-   *   busy を見ているが、押した瞬間に二度目が入ることがある。
-   *   送っている最中は、そもそも入口で返す。
-   *
-   * ■ 中身の決まりは、送る前に自分で確かめる
-   *   星は1〜5、本文は1〜2000字。データベース側にも同じ決まりがあるが、
-   *   そちらで弾かれると「new row for relation ... violates」という
-   *   読めない文言がそのまま出る。ここで先に、日本語で伝える。
-   */
-  const send = async () => {
-    if (busy) return;
-    const text = body.trim();
-    if (!text) {
-      setErr(t("何か書いてから送ってください"));
-      return;
-    }
-    if (text.length > MAX) {
-      setErr(`${t("長すぎます。")}${MAX}${t("字までにしてください")}`);
-      return;
-    }
-    const star = rating !== null && rating >= 1 && rating <= 5 ? rating : null;
-
-    setBusy(true);
-    setErr(null);
-
-    const once = async () => {
-      const { error } = await createClient()
-        .from("feedback")
-        // ここで .select() を付けてはいけない。
-        // 書いた行を読み返すことになり、読める人が限られるため弾かれる
-        .insert({ body: text, rating: star, lang });
-      return error;
-    };
-
-    try {
-      let error = await once();
-      if (error) {
-        // 一度だけ、間を空けてやり直す
-        await new Promise((r) => setTimeout(r, 900));
-        error = await once();
-      }
-      if (error) throw error;
-      setDone(true);
-      setBody("");
-      setRating(null);
-    } catch (e) {
-      setErr(
-        e instanceof Error && e.message
-          ? fill(t("{0}（{1}）"), t("送れませんでした"), e.message)
-          : t("送れませんでした。電波の届く所でもう一度お試しください"),
-      );
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  if (done)
-    return (
-      <div className="rounded-xl bg-emerald-50 p-3">
-        <p className="text-xs font-bold text-emerald-900">{t("ありがとうございました")}</p>
-        <p className="mt-1 text-[10px] leading-relaxed text-emerald-800">
-          {t("読む人の画面には、名前は出ません。")}
-        </p>
-        <button
-          onClick={() => setDone(false)}
-          className="mt-2 text-[10px] font-bold text-emerald-700 underline"
-        >
-          {t("もう一つ送る")}
-        </button>
-      </div>
-    );
-
-  if (!open)
-    return (
-      <button
-        onClick={() => setOpen(true)}
-        className="w-full rounded-xl bg-slate-100 px-3 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-200 active:scale-95"
-      >
-        {t("感想を送る（名前は出ません）")}
-      </button>
-    );
-
-  return (
-    <div>
-      <div className="flex items-center justify-between">
-        <h3 className="text-xs font-bold text-slate-900">{t("感想を送る")}</h3>
-        <button
-          onClick={() => setOpen(false)}
-          className="rounded-lg px-2 py-1 text-[10px] font-bold text-slate-500 hover:bg-slate-100"
-        >
-          {t("閉じる")}
-        </button>
-      </div>
-      {/*
-        名前の扱いは、正直に書く。
-
-        読む人の画面に名前は並ばないが、目にあまるものだけは
-        書いた人を確かめられるようにしてある（05_feedback_history.sql の 05-1）。
-        「名前は伝わりません」と書いたまま控えるのは嘘になるので、
-        できることをそのまま書く。
-      */}
-      <p className="mt-0.5 text-[10px] leading-relaxed text-slate-500">
-        {t("よかった所も、使いにくい所も、そのまま書いてください。")}
-        <br />
-        <span className="text-slate-400">
-          {t(
-            "読む人の画面に名前は出ません。ただし、ひどい書き込みがあったときだけ、送った人を確かめることがあります。",
-          )}
-        </span>
-      </p>
-
-      {/* 星。付けなくても送れる */}
-      <div className="mt-2 flex items-center gap-1">
-        {[1, 2, 3, 4, 5].map((n) => (
-          <button
-            key={n}
-            onClick={() => setRating(rating === n ? null : n)}
-            aria-label={`${n}`}
-            className={`h-8 w-8 rounded-lg text-sm transition active:scale-90 ${
-              rating !== null && n <= rating
-                ? "bg-amber-100 text-amber-600"
-                : "bg-slate-100 text-slate-300"
-            }`}
-          >
-            ★
-          </button>
-        ))}
-        {rating !== null && (
-          <span className="ml-1 text-[10px] font-bold text-slate-500">{rating} / 5</span>
-        )}
-      </div>
-
-      {/*
-        書く欄の薄い文字。例文は置かない。
-
-        具体的な例を出すと、それに近いことしか書かれなくなる。
-        思ったことをそのまま書いてもらうのが目的なので、
-        何を書いてもよいと分かる言い方にする。
-      */}
-      <textarea
-        value={body}
-        onChange={(e) => setBody(e.target.value.slice(0, MAX))}
-        rows={4}
-        placeholder={t("なんでも書いてください")}
-        className="mt-2 w-full rounded-xl bg-slate-100 px-3 py-2.5 text-xs leading-relaxed outline-none focus:bg-white focus:ring-2 focus:ring-blue-500"
-      />
-      <div
-        className={`mt-0.5 text-right text-[10px] ${
-          left <= 0 ? "font-bold text-red-600" : left < 100 ? "text-amber-600" : "text-slate-400"
-        }`}
-      >
-        {t("残り")} {left}
-        {left <= 0 && <span className="ml-1">{t("（これ以上は入りません）")}</span>}
-      </div>
-
-      {err && <p className="mt-1 rounded-lg bg-red-50 p-2 text-[10px] text-red-800">{err}</p>}
-
-      <button
-        onClick={() => void send()}
-        disabled={busy || body.trim().length === 0}
-        className="mt-1 w-full rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-slate-800 active:scale-95 disabled:bg-slate-200 disabled:text-slate-400"
-      >
-        {busy ? t("送っています…") : t("送る")}
-      </button>
     </div>
   );
 }

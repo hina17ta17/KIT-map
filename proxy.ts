@@ -1,39 +1,28 @@
 /**
  * サイトの処理より先に動くところ。二つの役目がある。
  *
+ * 公開版はログインが無いので、ログインの札（セッション）の更新はしない。
+ *
  * ■ ① AgentGuard の検査（いちばん先）
  *   届いたアクセスを AgentGuard に見てもらい、攻撃と判断されたものは
  *   403 で止める。止まったものは、この下の処理にもページにも届かない。
  *   中身は lib/agentguard.ts。
  *
- * ■ ② ログイン状態（セッション）の更新
- *   Cookie のトークンは期限が来ると切れる。Server Component からは
- *   Cookie を書けないため、ここで毎リクエスト更新しておく。
- *   これが無いと、しばらく経つとログインが切れたように見える。
+ * ■ ② 正しい URL へ集める
+ *   使い捨ての URL から来た人を、配っている URL へ送り返す。
  *
  * ■ 順番が大事
- *   検査を先にする。あとに回すと、攻撃であってもセッションの更新までは
- *   走ってしまう。
+ *   検査を先にする。攻撃は、送り返す前に止める。
  *
  * ■ 通す範囲（matcher）
  *   AgentGuard は「組み立て済みのファイル以外ぜんぶ」を見る決まりなので、
- *   範囲をそちらに合わせて広げた。ただし②のセッション更新は、もとのとおり
- *   地図データや画像では動かさない（無駄に重くしないため）。
+ *   範囲をそちらに合わせて広げてある。
  *
  * この版の Next.js では `middleware` は非推奨で、`proxy` に改名された。
  */
 
-import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { agentguard } from "@/lib/agentguard";
-
-/**
- * セッションの更新をしない道。
- *
- * 地図データ（/data/…）と画像は、ログインに関係がない。
- * もとの matcher がここを外していたので、同じものをここで見る。
- */
-const SKIP_SESSION = new RegExp("^/(data/|.*\.(?:svg|png|jpg|jpeg|gif|webp)$)");
 
 /**
  * 配る URL。ここ以外から来た人は、ここへ送り返す。
@@ -94,39 +83,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(to, 308);
   }
 
-  let response = NextResponse.next({ request });
-
-  /*
-   * 地図データと画像は、ここで終わり。
-   *
-   * AgentGuard の検査は受けるが、セッションの更新は要らない。
-   * 一回の表示で地図データだけで4つ飛ぶので、ここで毎回 Supabase に
-   * 問い合わせると、開くのが目に見えて遅くなる。
-   */
-  if (SKIP_SESSION.test(request.nextUrl.pathname)) return response;
-
-  // 環境変数が未設定の間は何もしない（フェーズ1はログイン無しで動く）
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return response;
-
-  const supabase = createServerClient(url, key, {
-    cookies: {
-      getAll() {
-        return request.cookies.getAll();
-      },
-      setAll(list) {
-        for (const { name, value } of list) request.cookies.set(name, value);
-        response = NextResponse.next({ request });
-        for (const { name, value, options } of list) response.cookies.set(name, value, options);
-      },
-    },
-  });
-
-  // 呼ぶだけでトークンが更新される
-  await supabase.auth.getUser();
-
-  return response;
+  return NextResponse.next({ request });
 }
 
 export const config = {
@@ -134,11 +91,8 @@ export const config = {
     /*
      * AgentGuard の範囲に合わせてある（組み立て済みのファイルと favicon だけ除く）。
      *
-     * もとは地図データと画像も外していたが、検査はそこにも要る。
-     * 代わりに、重いセッションの更新のほうを上の SKIP_SESSION で外した。
-     *
      * /_vercel/ はバーセルそのものの受け口（アクセス解析の数え口など）で、
-     * こちらのコードは無い。ページを開くたびに届くので、検査とセッションの更新から外す。
+     * こちらのコードは無い。ページを開くたびに届くので、検査から外す。
      */
     "/((?!_next/static|_next/image|_vercel/|favicon.ico).*)",
   ],
