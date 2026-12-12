@@ -42,6 +42,17 @@ const EN: Record<string, string> = {
   ログイン: "Log in",
   "ログイン画面へ": "Go to log in",
   "目的地を選んでください": "Choose a destination",
+
+  /* 施設をさがす（components/FacilityPanel.tsx） */
+  施設をさがす: "Find a facility",
+  "金沢工業大学の公式サイトに載っている施設だけを載せています。各号館のすべての施設ではありません。":
+    "Only facilities listed on the Kanazawa Institute of Technology website are shown. This is not every facility in each building.",
+  "施設名・号館・よみで探す（例：自習室、23号館）": "Search by facility, building or reading (e.g. 自習室, 23号館)",
+  あいうえお順: "In Japanese a-i-u-e-o order",
+  "{0}行": "{0}",
+  ズーム: "Zoom",
+  地図の外: "Off this map",
+  "やつかほリサーチキャンパス（この地図の外）": "Yatsukaho Research Campus (outside this map)",
   "次に目的地のラベルを押してください": "Now tap the destination",
 
   /* 案内中の帯 */
