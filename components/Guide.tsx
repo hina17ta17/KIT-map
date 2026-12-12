@@ -30,6 +30,7 @@ import { soon } from "@/lib/soon";
 import MapOverlay, { type LabelHit } from "./MapOverlay";
 import { PerfHud } from "./PerfHud";
 import Customize from "./Customize";
+import FacilityPanel from "./FacilityPanel";
 import { EMPTY_CUSTOM, colorOf, loadCustom, saveCustom, type Custom } from "@/lib/custom";
 import { GROUP_LABEL, compareOrder, orderKey } from "@/lib/order";
 import { metersBetween, metersToRing } from "@/lib/geo";
@@ -351,6 +352,8 @@ export default function Guide() {
   const labelColor = useMemo(() => colorOf(custom.color), [custom.color]);
   /** お気に入りを選ぶ画面を開いているか */
   const [favPanel, setFavPanel] = useState(false);
+  /** 施設をさがす画面を開いているか */
+  const [facilityPanel, setFacilityPanel] = useState(false);
   /** 地図のラベルで最初に押した建物。次に押した建物が目的地になる */
   const [pickedFrom, setPickedFrom] = useState<SearchHit | null>(null);
   /** 表示の言葉。既定は日本語 */
@@ -2077,25 +2080,27 @@ export default function Guide() {
       }
 
       setFocusId(id);
-      let w = Infinity,
-        s = Infinity,
-        e = -Infinity,
-        n = -Infinity;
-      for (const [lon, lat] of ring) {
-        if (lon < w) w = lon;
-        if (lon > e) e = lon;
-        if (lat < s) s = lat;
-        if (lat > n) n = lat;
-      }
-      map.fitBounds(
-        [
-          [w, s],
-          [e, n],
-        ],
-        { padding: 120, maxZoom: 19, duration: 700 },
-      );
+      fitRing(map, ring);
     },
     [focusId],
+  );
+
+  /**
+   * 施設をさがす画面の［ズーム］。その号館まで寄る。
+   *
+   * 建物一覧の名前と違い、押すたびに寄る／戻るを入れ替えない。
+   * 同じ号館の施設を続けて押したとき、二度目で引いてしまうと
+   * 「ズーム」と書いたボタンの動きと逆になるため。
+   */
+  const zoomToBuilding = useCallback(
+    (id: string) => {
+      const map = mapRef.current;
+      const f = data?.buildings.features.find((x) => x.properties.tempId === id);
+      if (!map || !f) return;
+      setFocusId(id);
+      fitRing(map, f.geometry.coordinates[0]);
+    },
+    [data],
   );
 
   /**
@@ -2565,7 +2570,21 @@ export default function Guide() {
           <span className={favs.length ? "text-amber-500" : "text-slate-300"}>★</span>
         </button>
 
-        {/* 言葉の切り替え。お気に入りの下に置く。
+        {/* 施設をさがす。お気に入りの下に置く。
+            学内の施設（公式サイトに載っているもの）を、あいうえお順に並べて探せる */}
+        <button
+          onClick={() => setFacilityPanel(true)}
+          aria-label={T("施設をさがす")}
+          title={T("施設をさがす")}
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-700 shadow-md transition hover:bg-white active:scale-95"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <line x1="15.5" y1="15.5" x2="21" y2="21" />
+          </svg>
+        </button>
+
+        {/* 言葉の切り替え。施設をさがすの下に置く。
             英語のあいだは光らせて、いま切り替わっていることを見せる */}
         <button
           onClick={toggleLang}
@@ -2808,6 +2827,19 @@ export default function Guide() {
             </ul>
           </div>
         </div>
+      )}
+
+      {/* 施設をさがす。［ズーム］を押したら閉じて、その号館へ寄る */}
+      {facilityPanel && (
+        <FacilityPanel
+          T={T}
+          onClose={() => setFacilityPanel(false)}
+          onZoom={(id) => {
+            setFacilityPanel(false);
+            setListOpen(false);
+            zoomToBuilding(id);
+          }}
+        />
       )}
 
       {/* 建物一覧。下からせり上がって広がる */}
@@ -3253,6 +3285,30 @@ function Field({
         </ul>
       )}
     </div>
+  );
+}
+
+/**
+ * 建物の形がちょうど画面に入るように寄せる（建物一覧と、施設のズームで使う）。
+ * 余白 120px・最大 19 まで。それより寄ると航空写真が粗くなるため。
+ */
+function fitRing(map: MlMap, ring: Position[]) {
+  let w = Infinity,
+    s = Infinity,
+    e = -Infinity,
+    n = -Infinity;
+  for (const [lon, lat] of ring) {
+    if (lon < w) w = lon;
+    if (lon > e) e = lon;
+    if (lat < s) s = lat;
+    if (lat > n) n = lat;
+  }
+  map.fitBounds(
+    [
+      [w, s],
+      [e, n],
+    ],
+    { padding: 120, maxZoom: 19, duration: 700 },
   );
 }
 
