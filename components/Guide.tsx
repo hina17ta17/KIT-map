@@ -31,6 +31,7 @@ import MapOverlay, { type LabelHit } from "./MapOverlay";
 import { PerfHud } from "./PerfHud";
 import Customize from "./Customize";
 import FacilityPanel from "./FacilityPanel";
+import { facilityHits } from "@/lib/facilities";
 import { EMPTY_CUSTOM, colorOf, loadCustom, saveCustom, type Custom } from "@/lib/custom";
 import { GROUP_LABEL, compareOrder, orderKey } from "@/lib/order";
 import { metersBetween, metersToRing } from "@/lib/geo";
@@ -2237,6 +2238,10 @@ export default function Guide() {
             <div className="min-w-0 flex-1">
               <div className="truncate text-sm font-bold leading-tight text-slate-900">
                 {P(trip.dest.title)}
+                {/* 施設を選んだときは、どの号館に向かっているのかも添える */}
+                {trip.dest.place && (
+                  <span className="ml-1.5 text-xs font-medium text-slate-500">{P(trip.dest.place)}</span>
+                )}
               </div>
               <div className="truncate text-[11px] leading-tight text-slate-500">
                 {route && !("error" in route)
@@ -3199,6 +3204,8 @@ function Field({
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const hits = useMemo(() => (q ? search(data, q, 8, names) : []), [data, q, names]);
+  /** 施設（公式サイトに載っているもの）。選ぶと、その施設のある号館が行き先になる */
+  const facHits = useMemo(() => facilityHits(q, 8), [q]);
 
   /**
    * 出すお気に入り。
@@ -3224,7 +3231,7 @@ function Field({
           setQ("");
           setOpen(true);
         }}
-        placeholder={t(lang, "23号館 / 23 302 / 図書館")}
+        placeholder={t(lang, "23号館 / 自習室 / 学生食堂")}
         className="w-full rounded-xl bg-slate-100 px-4 py-3 text-sm font-medium text-slate-900 outline-none transition focus:bg-white focus:ring-2 focus:ring-blue-500"
       />
       {open && (
@@ -3279,7 +3286,32 @@ function Field({
               </button>
             </li>
           ))}
-          {q && hits.length === 0 && (
+          {/*
+            施設。建物の下に、見出しを付けて分けて出す。
+            「どの号館の何階か」を名前の下に出す（階は分かっているものだけ）。
+          */}
+          {facHits.length > 0 && (
+            <li className="border-t border-slate-100 bg-slate-50 px-4 py-1 text-[10px] font-bold text-slate-500">
+              {T("施設（公式サイトに載っているもの）")}
+            </li>
+          )}
+          {facHits.map((h) => (
+            <li key={`fac-${h.place}-${h.title}`}>
+              <button
+                onClick={() => {
+                  onPick(h);
+                  setOpen(false);
+                }}
+                className="w-full px-4 py-2 text-left text-sm transition hover:bg-slate-50"
+              >
+                <span className="block font-semibold text-slate-900">{h.title}</span>
+                <span className="block text-xs text-slate-500">
+                  {[placeName(lang, h.place ?? ""), floorLabelIn(lang, h.sub)].filter(Boolean).join("・")}
+                </span>
+              </button>
+            </li>
+          ))}
+          {q && hits.length === 0 && facHits.length === 0 && (
             <li className="px-4 py-3 text-xs text-slate-400">{t(lang, "見つかりません")}</li>
           )}
         </ul>

@@ -18,7 +18,14 @@
  */
 
 import { Fragment, useMemo, useState } from "react";
-import { FACILITIES, FACILITY_NOTE, kanaRow, searchFacilities, type Facility } from "@/lib/facilities";
+import {
+  FACILITIES,
+  FACILITY_NOTE,
+  floorJa,
+  kanaRow,
+  searchFacilities,
+  type Facility,
+} from "@/lib/facilities";
 
 type Props = {
   /** 画面の文言を訳す（地図の画面と同じもの） */
@@ -109,7 +116,8 @@ function Rows({ list, T, onZoom }: { list: Facility[]; T: Props["T"]; onZoom: Pr
       {list.map((f, i) => {
         const row = kanaRow(f.yomi);
         const head = row !== kanaRow(list[i - 1]?.yomi ?? "") || i === 0;
-        const where = [f.building, f.floor].filter(Boolean).join("・");
+        // 階は分かっているものだけ出す（「7号館・1階」。分からなければ「36号館」だけ）
+        const where = [f.building, floorJa(f.floor)].filter(Boolean).join("・");
         return (
           <Fragment key={`${f.building}-${f.name}`}>
             {head && (
