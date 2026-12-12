@@ -1,7 +1,15 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { FACILITIES, kanaRow, normalize, searchFacilities } from "@/lib/facilities";
+import {
+  FACILITIES,
+  facilityHits,
+  floorJa,
+  kanaRow,
+  normalize,
+  searchFacilities,
+} from "@/lib/facilities";
+import { floorLabelIn } from "@/lib/i18n";
 
 /*
  * 施設をさがす画面のデータ（lib/facilities.ts）。
@@ -81,5 +89,60 @@ describe("探す", () => {
 
   it("当たらなければ空", () => {
     expect(searchFacilities("存在しない施設")).toEqual([]);
+  });
+});
+
+describe("階の書き方", () => {
+  it("公式サイトの 1F を、地図と同じ 1階 にそろえる", () => {
+    expect(floorJa("1F")).toBe("1階");
+    expect(floorJa("2・3F")).toBe("2・3階");
+    expect(floorJa("1F・4F")).toBe("1階・4階");
+    expect(floorJa("2F（ライブラリーセンター内）")).toBe("2階（ライブラリーセンター内）");
+    expect(floorJa("")).toBe("");
+  });
+
+  it("英語では 1F に戻す（いくつか並んでいても）", () => {
+    expect(floorLabelIn("en", "1階")).toBe("1F");
+    expect(floorLabelIn("en", "1階・4階")).toBe("1F・4F");
+    expect(floorLabelIn("en", "地下1階")).toBe("B1F");
+    expect(floorLabelIn("ja", "2・3階")).toBe("2・3階");
+  });
+
+  it("階で探しても当たる（1階 でも 1F でも）", () => {
+    expect(searchFacilities("1階").map((f) => f.name)).toContain("自習室");
+    expect(searchFacilities("1階").map((f) => f.name)).toEqual(searchFacilities("1F").map((f) => f.name));
+  });
+});
+
+describe("案内の欄で施設を探す", () => {
+  it("選ぶと施設のある号館が行き先になり、階が分かれば sub に入る", () => {
+    const [h] = facilityHits("自習室");
+    expect(h).toMatchObject({ buildingId: "B-02", title: "自習室", sub: "1階", place: "7号館" });
+  });
+
+  it("階が書いていない施設は sub が空（案内中の札に階を出さない）", () => {
+    const [h] = facilityHits("カウンセリング");
+    expect(h).toMatchObject({ title: "カウンセリングセンター", sub: "", place: "36号館" });
+  });
+
+  it("よみ・カタカナでも当たる", () => {
+    expect(facilityHits("がくせいしょくどう").map((h) => h.title)).toContain("学生食堂");
+    expect(facilityHits("ジシュウ").map((h) => h.title)).toEqual(["自習室"]);
+  });
+
+  it("名前に当たるものを先に、号館だけに当たるものを後に", () => {
+    const hits = facilityHits("23号館");
+    expect(hits).toHaveLength(5);
+    expect(hits.every((h) => h.buildingId === "B-04" && h.score === 3)).toBe(true);
+  });
+
+  it("やつかほ（地図の外）は案内できないので出さない", () => {
+    expect(facilityHits("八束穂")).toEqual([]);
+    expect(facilityHits("航空宇宙")).toEqual([]);
+  });
+
+  it("空なら何も出さない", () => {
+    expect(facilityHits("")).toEqual([]);
+    expect(facilityHits("  ")).toEqual([]);
   });
 });

@@ -18,6 +18,8 @@
  *   やつかほリサーチキャンパスは地図の外なので null（ズームしない）。
  */
 
+import type { SearchHit } from "./appdata";
+
 export type Campus = "ogigaoka" | "yatsukaho";
 
 export type Facility = {
@@ -133,9 +135,55 @@ export function byYomi(a: Facility, b: Facility): number {
 export function searchFacilities(query: string, list: readonly Facility[] = FACILITIES): Facility[] {
   const q = normalize(query);
   const hits = q
-    ? list.filter((f) => normalize(`${f.name} ${f.yomi} ${f.building} ${f.floor}`).includes(q))
+    ? list.filter((f) =>
+        normalize(`${f.name} ${f.yomi} ${f.building} ${f.floor} ${floorJa(f.floor)}`).includes(q),
+      )
     : [...list];
   return hits.sort(byYomi);
+}
+
+/**
+ * 公式サイトの階の書き方（1F、2・3F、1F・4F）を、地図の書き方（1階、2・3階、1階・4階）にそろえる。
+ * 書いていないときは空のまま。
+ */
+export function floorJa(floor: string): string {
+  return floor.replace(/(\d+)F/g, "$1階");
+}
+
+/**
+ * 案内の欄（出発地・目的地）で探すための施設。
+ *
+ * 地図にある建物の施設だけ（やつかほは案内できないので出さない）。
+ * 名前かよみに当たるものを先に、号館だけに当たるもの（「23号館」→ 23号館の施設）を後に出す。
+ * 行き先は施設のある号館。階が分かっているものは sub に入れ、案内中の札に「建物の中では 1階」と出す。
+ */
+export function facilityHits(query: string, limit = 8): SearchHit[] {
+  const q = normalize(query);
+  if (!q) return [];
+  const rank = (s: string) => {
+    const t = normalize(s);
+    if (t === q) return 0;
+    if (t.startsWith(q)) return 1;
+    if (t.includes(q)) return 2;
+    return -1;
+  };
+  const found: { f: Facility; buildingId: string; score: number }[] = [];
+  for (const f of FACILITIES) {
+    if (!f.buildingId) continue;
+    const named = [rank(f.name), rank(f.yomi)].filter((r) => r >= 0);
+    const score = named.length ? Math.min(...named) : rank(f.building) >= 0 ? 3 : -1;
+    if (score >= 0) found.push({ f, buildingId: f.buildingId, score });
+  }
+  return found
+    .sort((a, b) => a.score - b.score || byYomi(a.f, b.f))
+    .slice(0, limit)
+    .map(({ f, buildingId, score }) => ({
+      buildingId,
+      title: f.name,
+      sub: floorJa(f.floor),
+      place: f.building,
+      score,
+    }));
 }
 
 /** よみの最初の文字が、あ行〜わ行のどれか（見出しに使う）。かなでなければ「その他」 */

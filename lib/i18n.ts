@@ -59,7 +59,8 @@ const EN: Record<string, string> = {
   "{from} から 徒歩{n}分・{m}m": "{n} min walk from {from} · {m} m",
   "全体に戻す": "Whole campus",
   "地図を表示できません": "The map cannot be shown",
-  "23号館 / 23 302 / 図書館": "Bldg. 23 / 23 302 / Library",
+  "23号館 / 自習室 / 学生食堂": "Bldg. 23 / 自習室 / 学生食堂",
+  "施設（公式サイトに載っているもの）": "Facilities (from the official website)",
   "見つかりません": "Nothing found",
   "いまは建物どうしの案内だけ使えます。": "Right now only building-to-building routes work.",
   "教室（何号館の何階の何番）で探すには、": "To search by room (building, floor, number), ",
@@ -1262,12 +1263,11 @@ export function placeName(lang: Lang, name: string): string {
   return name.replace(/(\d+)\s*号館/g, "Bldg. $1");
 }
 
-/** 「3階」「地下1階」を訳す */
+/**
+ * 「3階」「地下1階」を訳す。
+ * 施設の「2・3階」「1階・4階」のように、いくつか並んでいるものもそれぞれ訳す。
+ */
 export function floorLabelIn(lang: Lang, sub: string): string {
   if (lang === "ja" || !sub) return sub;
-  const b = /^地下(\d+)階$/.exec(sub);
-  if (b) return `B${b[1]}F`;
-  const f = /^(\d+)階$/.exec(sub);
-  if (f) return `${f[1]}F`;
-  return sub;
+  return sub.replace(/地下(\d+)階/g, "B$1F").replace(/(\d+)階/g, "$1F");
 }

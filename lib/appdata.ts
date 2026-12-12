@@ -112,8 +112,10 @@ export type SearchHit = {
   buildingId: string;
   /** 一覧に出す見出し。例: "23号館 302" */
   title: string;
-  /** 補足。例: "3階" */
+  /** 補足。例: "3階"（案内中の札の「建物の中では」にも出す） */
   sub: string;
+  /** 施設のときだけ。どの号館にあるか。例: "7号館" */
+  place?: string;
   /** 並べ替え用。小さいほど良い */
   score: number;
 };
