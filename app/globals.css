@@ -133,6 +133,115 @@ body {
 }
 
 /*
+ * KIT の色のボタン。
+ *
+ * 色は金沢工業大学の公式サイトの決まりの色（style.css の --key-color など）から取った。
+ *   紺   #00447E（キーカラー）  … 線・文字・影
+ *   淡い #CEDBE6・#E5ECF2       … 押したときの面
+ *   金   #AA965C                … お気に入りの星（学章のいぬ鷲の金）
+ *
+ * 白い丸に影を落とす「パステル調の丸ボタン」をやめ、紺の線で縁取った
+ * 角の丸い四角に、ずらした影（紙に描いたような）を付ける。宣伝サイトの貼り紙と同じ作り。
+ *
+ * @layer components に入れるのは、Tailwind の指定（text-… や px-… など）で
+ * 一つずつ上書きできるようにするため。層の外に書くと、こちらが必ず勝ってしまう。
+ */
+@layer components {
+.kit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #00447e;
+  border: 2px solid #00447e;
+  border-radius: 12px;
+  box-shadow: 2px 2px 0 #00447e;
+  transition:
+    translate 0.08s ease,
+    box-shadow 0.08s ease,
+    background-color 0.15s ease;
+}
+.kit-btn:hover {
+  background: #e5ecf2;
+}
+.kit-btn:active {
+  translate: 2px 2px;
+  box-shadow: 0 0 0 #00447e;
+}
+.kit-btn:focus-visible {
+  outline: 3px solid #80a1bf;
+  outline-offset: 2px;
+}
+/* 塗りつぶし（案内・英語のとき） */
+.kit-btn-solid {
+  background: #00447e;
+  color: #ffffff;
+}
+.kit-btn-solid:hover {
+  background: #0b5596;
+}
+.kit-gold {
+  color: #aa965c;
+}
+}
+
+/* MapLibre の拡大縮小・向き・起動時の見え方のボタンも、同じ縁取りにそろえる */
+.kit-map .maplibregl-ctrl.maplibregl-ctrl-group {
+  border: 2px solid #00447e;
+  border-radius: 12px;
+  box-shadow: 2px 2px 0 #00447e;
+  overflow: hidden;
+}
+.kit-map .maplibregl-ctrl-group button + button {
+  border-top: 1px solid #cedbe6;
+}
+
+/* 使い方の吹き出し。右上の「？」から下へ向けて出す */
+@layer components {
+.kit-bubble {
+  position: relative;
+  background: #ffffff;
+  color: #0f2740;
+  border: 2px solid #00447e;
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 #00447e;
+}
+.kit-bubble::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  right: var(--kit-tail, 18px);
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border-left: 2px solid #00447e;
+  border-top: 2px solid #00447e;
+  rotate: 45deg;
+}
+/* しっぽの無い札（使い方の画面そのもの） */
+.kit-bubble-plain::before {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kit-bubble-in {
+    animation: kitBubble 360ms cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+}
+}
+@keyframes kitBubble {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/*
  * ダークモード。
  *
  * 地図（航空写真）はそのまま。地図の上に重ねているボタンや一覧だけを黒くする。
@@ -146,6 +255,30 @@ body {
  * 地図に置く名前は対象外。あちらは本人が選んだ色を直接指定しているので、
  * ここでの上書きより強く、そのまま残る。
  */
+
+/* KIT の色のボタンと吹き出し。暗い面に、淡い紺の線と影 */
+.kit-dark .kit-btn,
+.kit-dark .kit-bubble,
+.kit-dark .kit-bubble::before {
+  background: #0d1b2a;
+  color: #cedbe6;
+  border-color: #80a1bf;
+}
+.kit-dark .kit-btn,
+.kit-dark .kit-bubble,
+.kit-dark .maplibregl-ctrl.maplibregl-ctrl-group {
+  box-shadow: 2px 2px 0 #80a1bf;
+}
+.kit-dark .kit-btn:hover {
+  background: #16304a;
+}
+.kit-dark .kit-btn-solid {
+  background: #80a1bf;
+  color: #0d1b2a;
+}
+.kit-dark .maplibregl-ctrl.maplibregl-ctrl-group {
+  border-color: #80a1bf;
+}
 
 /* 浮いている面 */
 .kit-dark .bg-white,
