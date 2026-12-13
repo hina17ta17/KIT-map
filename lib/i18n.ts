@@ -55,6 +55,50 @@ const EN: Record<string, string> = {
   "やつかほリサーチキャンパス（この地図の外）": "Yatsukaho Research Campus (outside this map)",
   "次に目的地のラベルを押してください": "Now tap the destination",
 
+  /* 使い方（components/Tutorial.tsx・lib/tutorial.ts） */
+  使い方: "How to use",
+  使い方を見る: "How to use",
+  "使い方（チュートリアル）を見る": "Show the tutorial",
+  "どのボタンで何ができるかを、1つずつ説明します。": "Explains what each button does, one at a time.",
+  "はじめての方へ。ボタンの使い方を見ますか？": "New here? Want a quick tour of the buttons?",
+  あとで: "Later",
+  地図をつかう: "Start using the map",
+  "翻訳（日本語 / English）": "Language (日本語 / English)",
+  "左の列のいちばん下の「あ」": "The “あ” button at the bottom of the left column",
+  "押すたびに、日本語と英語が切り替わります。": "Each tap switches between Japanese and English.",
+  "英語のあいだはボタンが「EN」になって紺色に塗られ、建物の名前も英語で出ます。":
+    "While in English the button shows “EN” in navy, and building names are shown in English too.",
+  "施設をさがす（サーチ）": "Find a facility (search)",
+  左の列の虫めがね: "The magnifier in the left column",
+  "公式サイトに載っている学内の施設（自習室・学生食堂など）を、あいうえお順の一覧から選ぶか、名前で探せます。":
+    "Pick a campus facility from the official website (study rooms, cafeteria and more) from the list, or search by name.",
+  "施設の横の［ズーム］を押すと、その号館まで地図が寄ります。": "Tap [Zoom] next to a facility to zoom the map to its building.",
+  "左の列の★": "The ★ in the left column",
+  "お気に入りがあるあいだは、★が金色になります。": "While you have favorites, the ★ turns gold.",
+  "右上の、つまみの絵のボタン（表示のカスタマイズ）": "The slider button at the top right (Customize)",
+  "建物の名前を、自分の呼び方（例：41号館 →「夢考房」）に変えられます。地図にも一覧にも、その名前で出ます。":
+    "Give buildings your own names (e.g. Bldg. 41 → “夢考房”). The map and the list show your name.",
+  "付け替えた名前でも、元の名前でも探せます。「すべて元に戻す」で元の名前に戻ります。名前の色やダークモードもここで変えられます。":
+    "You can search by either name. “Reset all” brings back the original names. Label color and dark mode are here too.",
+  "左の列の「案内」": "The “Route” button in the left column",
+  "出発地と目的地を選ぶと、道すじと歩く時間が出ます。号館・建物名・施設名（自習室など）で探せます。":
+    "Choose where you start and where you go to see the path and walking time. Search by building or facility name.",
+  "地図の名前を2つ続けて押しても始められます。施設を選ぶと、何階にあるかも出ます。":
+    "You can also tap two names on the map. If you pick a facility, its floor is shown.",
+  "△ボタン（向きを北に戻す）": "△ button (north up)",
+  "右上の「＋」「−」のすぐ下": "Just below “+” and “−” at the top right",
+  "地図を二本指で回したときに押すと、北が上に戻ります。": "After rotating the map with two fingers, tap it to put north back on top.",
+  "三角の向きで、いま北がどちらかが分かります。": "The triangle points to north.",
+  はじめの見え方に戻す: "Back to the starting view",
+  "右上の目盛り（30 m など）の下の ▲": "The ▲ below the scale (e.g. 30 m) at the top right",
+  "向き・傾き・場所・大きさを、まとめて開いたときの見え方に戻します。":
+    "Resets rotation, tilt, position and zoom to how the map looked when it opened.",
+  "地図を動かしすぎて分からなくなったら、これを押してください。": "If you get lost moving the map, tap this.",
+  この説明をもう一度見るには: "To see this again",
+  "右上の「？」": "The “?” at the top right",
+  "この説明は、右上の「？」からいつでも見返せます。": "You can open this tour any time from the “?” at the top right.",
+  "表示のカスタマイズのいちばん下からも開けます。": "It is also at the bottom of Customize.",
+
   /* 案内中の帯 */
   "{from} から 徒歩{n}分・{m}m": "{n} min walk from {from} · {m} m",
   "全体に戻す": "Whole campus",
