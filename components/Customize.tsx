@@ -12,6 +12,7 @@ import type { AppData } from "@/lib/appdata";
 import { LABEL_COLORS, colorOf, type Custom } from "@/lib/custom";
 import { GROUP_LABEL, compareOrder, orderKey } from "@/lib/order";
 import { fill } from "@/lib/i18n";
+import { HelpIcon } from "./Icons";
 
 /** 確認の文を組み立てるときの改行。書き換えの途中で消えないよう、変数にしてある */
 const BR = String.fromCharCode(10);
@@ -24,9 +25,11 @@ type Props = {
   data: AppData | null;
   value: Custom;
   onChange: (next: Custom) => void;
+  /** 使い方（チュートリアル）を開く。この画面のいちばん下のボタンから呼ぶ */
+  onTutorial?: () => void;
 };
 
-export default function Customize({ open, onClose, data, value, onChange, t }: Props) {
+export default function Customize({ open, onClose, data, value, onChange, t, onTutorial }: Props) {
   const [q, setQ] = useState("");
 
   /**
@@ -177,7 +180,7 @@ export default function Customize({ open, onClose, data, value, onChange, t }: P
                 onClick={() => onChange({ ...value, dark: !value.dark })}
                 aria-pressed={value.dark}
                 className={`relative h-7 w-12 shrink-0 rounded-full transition ${
-                  value.dark ? "bg-indigo-600" : "bg-slate-300"
+                  value.dark ? "bg-[#00447E]" : "bg-slate-300"
                 }`}
               >
                 <span
@@ -293,6 +296,25 @@ export default function Customize({ open, onClose, data, value, onChange, t }: P
               )}
             </ul>
           </section>
+
+          {/* ---------------- 使い方 ----------------
+              右上の「？」と同じものを、この画面のいちばん下にも置く。
+              吹き出しを閉じてしまった人や、「？」に気づかなかった人がここから開ける */}
+          {onTutorial && (
+            <section className="mt-4 border-t border-slate-200 pb-1 pt-3">
+              <h3 className="text-xs font-bold text-slate-900">{t("使い方")}</h3>
+              <p className="mt-0.5 text-[10px] leading-relaxed text-slate-500">
+                {t("どのボタンで何ができるかを、1つずつ説明します。")}
+              </p>
+              <button
+                onClick={onTutorial}
+                className="kit-btn kit-btn-solid mt-2 h-11 w-full gap-2 text-sm font-bold"
+              >
+                <HelpIcon size={20} />
+                {t("使い方（チュートリアル）を見る")}
+              </button>
+            </section>
+          )}
         </div>
       </div>
     </div>

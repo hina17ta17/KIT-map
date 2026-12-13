@@ -31,7 +31,10 @@ import MapOverlay, { type LabelHit } from "./MapOverlay";
 import { PerfHud } from "./PerfHud";
 import Customize from "./Customize";
 import FacilityPanel from "./FacilityPanel";
+import Tutorial, { TutorialHint } from "./Tutorial";
+import { HelpIcon, RouteIcon, SearchIcon, StarIcon, TuneIcon } from "./Icons";
 import { facilityHits } from "@/lib/facilities";
+import { markTutorialSeen, tutorialSeen } from "@/lib/tutorial";
 import { EMPTY_CUSTOM, colorOf, loadCustom, saveCustom, type Custom } from "@/lib/custom";
 import { GROUP_LABEL, compareOrder, orderKey } from "@/lib/order";
 import { metersBetween, metersToRing } from "@/lib/geo";
@@ -355,6 +358,28 @@ export default function Guide() {
   const [favPanel, setFavPanel] = useState(false);
   /** 施設をさがす画面を開いているか */
   const [facilityPanel, setFacilityPanel] = useState(false);
+
+  /** 使い方（チュートリアル）を開いているか */
+  const [tutorialOpen, setTutorialOpen] = useState(false);
+  /**
+   * 「使い方を見る？」の吹き出しを出すか。
+   * 起動画面が消えてから、この端末で一度も見ていないときだけ出す（lib/tutorial.ts）。
+   */
+  const [tutorialHint, setTutorialHint] = useState(false);
+  useEffect(
+    () => (splash === "done" ? soon(() => setTutorialHint(!tutorialSeen())) : undefined),
+    [splash],
+  );
+  const openTutorial = useCallback(() => {
+    markTutorialSeen();
+    setTutorialHint(false);
+    setCustomOpen(false);
+    setTutorialOpen(true);
+  }, []);
+  const dismissTutorialHint = useCallback(() => {
+    markTutorialSeen();
+    setTutorialHint(false);
+  }, []);
   /** 地図のラベルで最初に押した建物。次に押した建物が目的地になる */
   const [pickedFrom, setPickedFrom] = useState<SearchHit | null>(null);
   /** 表示の言葉。既定は日本語 */
@@ -2314,20 +2339,47 @@ export default function Guide() {
     >
       <div ref={boxRef} style={{ position: "absolute", inset: 0 }} />
 
-      {/* 一番右上。表示のカスタマイズを開く */}
+      {/* 一番右上。表示のカスタマイズを開く（つまみの絵。KIT の紺で縁取る） */}
       <button
         onClick={() => setCustomOpen(true)}
         aria-label={T("表示のカスタマイズ")}
         title={T("表示のカスタマイズ")}
-        className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-base shadow-md transition hover:bg-white active:scale-90"
+        className="kit-btn absolute right-3 top-3 z-20 h-10 w-10"
       >
-        🎨
+        <TuneIcon size={22} />
       </button>
+
+      {/* その左隣。使い方（チュートリアル）を開く */}
+      <button
+        onClick={openTutorial}
+        aria-label={T("使い方を見る")}
+        title={T("使い方を見る")}
+        className="kit-btn absolute right-[3.75rem] top-3 z-20 h-10 w-10"
+      >
+        <HelpIcon size={22} />
+      </button>
+
+      {/*
+        初めての端末だけ、「？」の下から呼びかける。
+        右の列（拡大縮小など）にかからないよう、右端を「？」の右端にそろえ、
+        しっぽを「？」の真ん中（右から 20px）に向ける。
+      */}
+      {tutorialHint && !tutorialOpen && !customOpen && (
+        <div
+          className="absolute right-[3.75rem] top-[3.9rem] z-20"
+          style={{ ["--kit-tail" as string]: "13px" }}
+        >
+          <TutorialHint T={T} onOpen={openTutorial} onDismiss={dismissTutorialHint} />
+        </div>
+      )}
+
+      {tutorialOpen && <Tutorial T={T} onClose={() => setTutorialOpen(false)} />}
 
       <Customize
         t={T}
         open={customOpen}
         onClose={() => setCustomOpen(false)}
+        onTutorial={openTutorial}
         data={data}
         value={custom}
         onChange={updateCustom}
@@ -2503,7 +2555,7 @@ export default function Guide() {
         <div className="flex items-center gap-1.5">
           <button
             onClick={startWatch}
-            className="flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-md transition hover:bg-white active:scale-95"
+            className="kit-btn min-h-11 shrink-0 gap-2 px-4 py-2 text-sm font-bold"
           >
             <span
               className={`inline-block h-2.5 w-2.5 rounded-full ${
@@ -2558,21 +2610,24 @@ export default function Guide() {
           )}
         </div>
 
+        {/* 案内。いちばん使うので、KIT の紺で塗りつぶす */}
         <button
           onClick={() => setPanel(true)}
-          className="min-h-11 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:bg-slate-800 active:scale-95"
+          className="kit-btn kit-btn-solid min-h-11 gap-1.5 px-4 py-2 text-sm font-bold"
         >
+          <RouteIcon size={18} />
           {T("案内")}
         </button>
 
-        {/* お気に入り。案内と言葉の切り替えのあいだに置く */}
+        {/* お気に入り。案内と言葉の切り替えのあいだに置く。
+            お気に入りがあるあいだは、星を金（学章のいぬ鷲の金）で塗る */}
         <button
           onClick={() => setFavPanel(true)}
           aria-label={T("お気に入り")}
           title={T("お気に入り")}
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-lg shadow-md transition hover:bg-white active:scale-95"
+          className="kit-btn h-11 w-11"
         >
-          <span className={favs.length ? "text-amber-500" : "text-slate-300"}>★</span>
+          <StarIcon size={22} filled={favs.length > 0} className={favs.length ? "kit-gold" : undefined} />
         </button>
 
         {/* 施設をさがす。お気に入りの下に置く。
@@ -2581,24 +2636,18 @@ export default function Guide() {
           onClick={() => setFacilityPanel(true)}
           aria-label={T("施設をさがす")}
           title={T("施設をさがす")}
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-700 shadow-md transition hover:bg-white active:scale-95"
+          className="kit-btn h-11 w-11"
         >
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
-            <circle cx="10.5" cy="10.5" r="6.5" />
-            <line x1="15.5" y1="15.5" x2="21" y2="21" />
-          </svg>
+          <SearchIcon size={22} />
         </button>
 
         {/* 言葉の切り替え。施設をさがすの下に置く。
-            英語のあいだは光らせて、いま切り替わっていることを見せる */}
+            英語のあいだは紺で塗りつぶして、いま切り替わっていることを見せる */}
         <button
           onClick={toggleLang}
           aria-label={lang === "ja" ? "Switch to English" : "日本語に切り替え"}
-          className={`flex h-11 w-11 items-center justify-center rounded-xl text-[11px] font-bold shadow-md transition active:scale-95 ${
-            lang === "en"
-              ? "bg-blue-600 text-white shadow-blue-500/50 ring-2 ring-blue-300"
-              : "bg-white/95 text-slate-700 hover:bg-white"
-          }`}
+          aria-pressed={lang === "en"}
+          className={`kit-btn h-11 w-11 font-bold ${lang === "en" ? "kit-btn-solid text-[12px]" : "text-[15px]"}`}
         >
           {lang === "en" ? "EN" : "あ"}
         </button>
