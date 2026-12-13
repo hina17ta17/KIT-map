@@ -21,10 +21,12 @@ import { Fragment, useMemo, useState } from "react";
 import {
   FACILITIES,
   FACILITY_NOTE,
+  buildingLabel,
   floorJa,
   kanaRow,
   searchFacilities,
   type Facility,
+  type Renames,
 } from "@/lib/facilities";
 
 type Props = {
@@ -33,11 +35,16 @@ type Props = {
   onClose: () => void;
   /** その号館まで地図を寄せる（地図の建物の tempId） */
   onZoom: (buildingId: string) => void;
+  /**
+   * 付け替えた名前（建物ID → その人が付けた名前）。
+   * 号館を付け替えていれば、その名前で出し、その名前でも元の名前でも探せる。
+   */
+  names?: Renames;
 };
 
-export default function FacilityPanel({ T, onClose, onZoom }: Props) {
+export default function FacilityPanel({ T, onClose, onZoom, names = {} }: Props) {
   const [q, setQ] = useState("");
-  const hits = useMemo(() => searchFacilities(q), [q]);
+  const hits = useMemo(() => searchFacilities(q, FACILITIES, names), [q, names]);
   const near = hits.filter((f) => f.campus === "ogigaoka");
   const far = hits.filter((f) => f.campus === "yatsukaho");
 
@@ -93,14 +100,14 @@ export default function FacilityPanel({ T, onClose, onZoom }: Props) {
             <p className="px-2 py-6 text-center text-sm text-slate-500">{T("見つかりません")}</p>
           )}
 
-          <Rows list={near} T={T} onZoom={onZoom} />
+          <Rows list={near} T={T} onZoom={onZoom} names={names} />
 
           {far.length > 0 && (
             <>
               <div className="mt-3 border-t border-slate-200 px-1 pb-1 pt-2 text-[11px] font-bold text-slate-500">
                 {T("やつかほリサーチキャンパス（この地図の外）")}
               </div>
-              <Rows list={far} T={T} onZoom={onZoom} />
+              <Rows list={far} T={T} onZoom={onZoom} names={names} />
             </>
           )}
         </div>
@@ -110,14 +117,25 @@ export default function FacilityPanel({ T, onClose, onZoom }: Props) {
 }
 
 /** あいうえお順の並び。行（あ行・か行…）が変わるところに見出しを挟む */
-function Rows({ list, T, onZoom }: { list: Facility[]; T: Props["T"]; onZoom: Props["onZoom"] }) {
+function Rows({
+  list,
+  T,
+  onZoom,
+  names,
+}: {
+  list: Facility[];
+  T: Props["T"];
+  onZoom: Props["onZoom"];
+  names: Renames;
+}) {
   return (
     <ul>
       {list.map((f, i) => {
         const row = kanaRow(f.yomi);
         const head = row !== kanaRow(list[i - 1]?.yomi ?? "") || i === 0;
         // 階は分かっているものだけ出す（「7号館・1階」。分からなければ「36号館」だけ）
-        const where = [f.building, floorJa(f.floor)].filter(Boolean).join("・");
+        // 号館は付け替えた名前があればそちら（地図・建物一覧と同じ名前）
+        const where = [buildingLabel(f, names), floorJa(f.floor)].filter(Boolean).join("・");
         return (
           <Fragment key={`${f.building}-${f.name}`}>
             {head && (
@@ -133,7 +151,7 @@ function Rows({ list, T, onZoom }: { list: Facility[]; T: Props["T"]; onZoom: Pr
               {f.buildingId ? (
                 <button
                   onClick={() => onZoom(f.buildingId!)}
-                  aria-label={`${f.building} ${T("ズーム")}`}
+                  aria-label={`${buildingLabel(f, names)} ${T("ズーム")}`}
                   className="shrink-0 rounded-lg bg-blue-600 px-3 py-2 text-[12px] font-bold text-white transition hover:bg-blue-700 active:scale-95"
                 >
                   {T("ズーム")}

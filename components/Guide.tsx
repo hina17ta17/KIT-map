@@ -2838,6 +2838,7 @@ export default function Guide() {
       {facilityPanel && (
         <FacilityPanel
           T={T}
+          names={custom.names}
           onClose={() => setFacilityPanel(false)}
           onZoom={(id) => {
             setFacilityPanel(false);
@@ -3205,7 +3206,7 @@ function Field({
   const [open, setOpen] = useState(false);
   const hits = useMemo(() => (q ? search(data, q, 8, names) : []), [data, q, names]);
   /** 施設（公式サイトに載っているもの）。選ぶと、その施設のある号館が行き先になる */
-  const facHits = useMemo(() => facilityHits(q, 8), [q]);
+  const facHits = useMemo(() => facilityHits(q, 8, names), [q, names]);
 
   /**
    * 出すお気に入り。
@@ -3213,10 +3214,19 @@ function Field({
    * 何も打っていないうちは全部出す。打ち始めたら、その語に当たるものだけ残す。
    * 当たらないお気に入りが居座ると、探しているものが埋もれるため。
    */
-  const shownFavs = useMemo(
-    () => favs.filter((f) => matchesQuery(f.title, q)),
-    [favs, q],
-  );
+  const shownFavs = useMemo(() => {
+    if (!q) return favs;
+    /*
+     * 名前を付け替えたお気に入りは、付け替えた名前（title）でも、元の名前・番号でも残す。
+     * 付け替えた名前だけで比べると、元の名前（「41号館」）で打ったとたんに消えてしまう。
+     */
+    const props = new Map(data.buildings.features.map((b) => [b.properties.tempId, b.properties]));
+    return favs.filter((f) => {
+      const p = props.get(f.buildingId);
+      const cands = [f.title, p?.name ?? "", p?.code ? `${p.code}号館` : ""];
+      return cands.some((c) => c && matchesQuery(c, q));
+    });
+  }, [favs, q, data]);
 
   return (
     <div>
