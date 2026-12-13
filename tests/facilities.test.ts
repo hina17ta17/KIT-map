@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   FACILITIES,
+  buildingLabel,
   facilityHits,
   floorJa,
   kanaRow,
@@ -10,6 +11,7 @@ import {
   searchFacilities,
 } from "@/lib/facilities";
 import { floorLabelIn } from "@/lib/i18n";
+import { search, type AppData } from "@/lib/appdata";
 
 /*
  * 施設をさがす画面のデータ（lib/facilities.ts）。
@@ -144,5 +146,50 @@ describe("案内の欄で施設を探す", () => {
   it("空なら何も出さない", () => {
     expect(facilityHits("")).toEqual([]);
     expect(facilityHits("  ")).toEqual([]);
+  });
+});
+
+describe("号館の名前を付け替えているとき", () => {
+  // 7号館（B-02）を「自習棟」、23号館（B-04）を「メイン棟」に付け替えた人
+  const names = { "B-02": "自習棟", "B-04": "メイン棟" };
+
+  it("案内の欄：付け替えた名前でその号館の施設が出る", () => {
+    const hits = facilityHits("メイン棟", 8, names);
+    expect(hits).toHaveLength(5);
+    expect(hits.every((h) => h.buildingId === "B-04" && h.place === "メイン棟")).toBe(true);
+  });
+
+  it("案内の欄：元の名前（23号館）でも今までどおり出る。号館は付け替えた名前で出す", () => {
+    const hits = facilityHits("23号館", 8, names);
+    expect(hits).toHaveLength(5);
+    expect(hits.every((h) => h.place === "メイン棟")).toBe(true);
+  });
+
+  it("案内の欄：施設の名前で探しても、号館は付け替えた名前で出る", () => {
+    expect(facilityHits("自習室", 8, names)[0]).toMatchObject({ place: "自習棟", sub: "1階", buildingId: "B-02" });
+  });
+
+  it("付け替えていない号館は元の名前のまま", () => {
+    expect(facilityHits("学生食堂", 8, names)[0].place).toBe("21号館");
+    expect(buildingLabel(FACILITIES.find((f) => f.name === "学生食堂")!, names)).toBe("21号館");
+  });
+
+  it("施設をさがす画面：付け替えた名前でも元の名前でも当たる", () => {
+    expect(searchFacilities("自習棟", FACILITIES, names).map((f) => f.name)).toEqual(["自習室"]);
+    // 「7号館」は 17号館・27号館 などにも入っているので、自習室が含まれることだけを見る
+    expect(searchFacilities("7号館", FACILITIES, names).map((f) => f.name)).toContain("自習室");
+  });
+
+  it("案内の欄の建物：付け替えた名前でも元の名前でも当たり、付け替えた名前で出る", () => {
+    const data = {
+      buildings: { features: [{ properties: { tempId: "B-02", name: "", code: "7" } }] },
+      rooms: [],
+    } as unknown as AppData;
+    expect(search(data, "自習棟", 8, names).map((h) => h.title)).toEqual(["自習棟"]);
+    expect(search(data, "7号館", 8, names).map((h) => h.title)).toEqual(["自習棟"]);
+  });
+
+  it("空白だけの名前は付け替えていない扱い", () => {
+    expect(facilityHits("自習室", 8, { "B-02": "  " })[0].place).toBe("7号館");
   });
 });

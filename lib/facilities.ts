@@ -128,15 +128,38 @@ export function byYomi(a: Facility, b: Facility): number {
   return collator.compare(a.yomi, b.yomi) || buildingNo(a) - buildingNo(b);
 }
 
+/** 付け替えた名前（建物ID → その人が付けた名前）。カスタマイズで付けるもの */
+export type Renames = Record<string, string>;
+
+/** その施設のある号館に、付け替えた名前があればそれ。無ければ空 */
+function renamedOf(f: Facility, names: Renames): string {
+  return f.buildingId ? (names[f.buildingId] ?? "").trim() : "";
+}
+
+/**
+ * 施設のある号館を、画面に出す名前で。
+ * 号館の名前を付け替えていればそちら（地図・建物一覧と同じ名前にそろえる）。
+ */
+export function buildingLabel(f: Facility, names: Renames = {}): string {
+  return renamedOf(f, names) || f.building;
+}
+
 /**
  * 探す。空ならすべて。どちらも、あいうえお順で返す。
  * 名前・よみ・号館・階のどれかに、入れた言葉が入っていれば当たり。
+ * 号館は、元の名前でも付け替えた名前でも当たる。
  */
-export function searchFacilities(query: string, list: readonly Facility[] = FACILITIES): Facility[] {
+export function searchFacilities(
+  query: string,
+  list: readonly Facility[] = FACILITIES,
+  names: Renames = {},
+): Facility[] {
   const q = normalize(query);
   const hits = q
     ? list.filter((f) =>
-        normalize(`${f.name} ${f.yomi} ${f.building} ${f.floor} ${floorJa(f.floor)}`).includes(q),
+        normalize(
+          `${f.name} ${f.yomi} ${f.building} ${renamedOf(f, names)} ${f.floor} ${floorJa(f.floor)}`,
+        ).includes(q),
       )
     : [...list];
   return hits.sort(byYomi);
@@ -156,8 +179,12 @@ export function floorJa(floor: string): string {
  * 地図にある建物の施設だけ（やつかほは案内できないので出さない）。
  * 名前かよみに当たるものを先に、号館だけに当たるもの（「23号館」→ 23号館の施設）を後に出す。
  * 行き先は施設のある号館。階が分かっているものは sub に入れ、案内中の札に「建物の中では 1階」と出す。
+ *
+ * 号館の名前を付け替えている人（例：41号館 →「夢考房」）には、
+ *   ・付け替えた名前でも元の名前でも、その号館の施設が出る（どちらで覚えていても探せる）
+ *   ・号館は付け替えた名前で出す（地図・建物一覧と同じ）
  */
-export function facilityHits(query: string, limit = 8): SearchHit[] {
+export function facilityHits(query: string, limit = 8, names: Renames = {}): SearchHit[] {
   const q = normalize(query);
   if (!q) return [];
   const rank = (s: string) => {
@@ -171,7 +198,9 @@ export function facilityHits(query: string, limit = 8): SearchHit[] {
   for (const f of FACILITIES) {
     if (!f.buildingId) continue;
     const named = [rank(f.name), rank(f.yomi)].filter((r) => r >= 0);
-    const score = named.length ? Math.min(...named) : rank(f.building) >= 0 ? 3 : -1;
+    const mine = renamedOf(f, names);
+    const inBuilding = rank(f.building) >= 0 || (mine !== "" && rank(mine) >= 0);
+    const score = named.length ? Math.min(...named) : inBuilding ? 3 : -1;
     if (score >= 0) found.push({ f, buildingId: f.buildingId, score });
   }
   return found
@@ -181,7 +210,7 @@ export function facilityHits(query: string, limit = 8): SearchHit[] {
       buildingId,
       title: f.name,
       sub: floorJa(f.floor),
-      place: f.building,
+      place: buildingLabel(f, names),
       score,
     }));
 }
