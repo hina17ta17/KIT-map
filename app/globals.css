@@ -185,6 +185,71 @@ body {
 }
 }
 
+/*
+ * 建物一覧。ボタンと同じ KIT の色を、うっすらと。
+ *
+ * 一覧は数が多いので、色を強くすると地図より目立ってしまう。
+ * ふだんの行はごく薄い青、［案内］は薄い青の地に紺の字（押すと紺の地に白）、
+ * お気に入りの行は薄い金、見出しとつまみは薄い紺。
+ * 選んでいる建物は今までどおりオレンジ（地図の上で選んだ建物と同じ色）にして、ここでは触らない。
+ * @layer components に入れてあるので、Tailwind の指定（選んでいるときのオレンジ）のほうが勝つ。
+ */
+@layer components {
+.kit-list-grip {
+  background: #cedbe6;
+}
+.kit-list-title {
+  color: #00447e;
+}
+.kit-list-count {
+  color: #80a1bf;
+}
+.kit-list-head {
+  color: #80a1bf;
+  border-color: #e5ecf2;
+}
+.kit-list-row {
+  background: #eef3f8;
+}
+.kit-list-name {
+  color: #1e3a56;
+}
+.kit-list-name:hover {
+  background: #e5ecf2;
+}
+.kit-list-go {
+  background: #e5ecf2;
+  color: #00447e;
+  border-left: 1px solid #cedbe6;
+}
+.kit-list-go:hover {
+  background: #00447e;
+  color: #ffffff;
+}
+.kit-list-fav-head {
+  color: #aa965c;
+}
+.kit-list-fav {
+  background: #f8f4ea;
+  box-shadow: inset 0 0 0 1px #e9dfc2;
+}
+.kit-list-fav .kit-list-name {
+  color: #3d3520;
+}
+.kit-list-fav .kit-list-name:hover {
+  background: #f1e9d4;
+}
+.kit-list-fav .kit-list-go {
+  background: #efe6cc;
+  color: #6b5a2a;
+  border-left-color: #e9dfc2;
+}
+.kit-list-fav .kit-list-go:hover {
+  background: #00447e;
+  color: #ffffff;
+}
+}
+
 /* MapLibre の拡大縮小・向き・起動時の見え方のボタンも、同じ縁取りにそろえる */
 .kit-map .maplibregl-ctrl.maplibregl-ctrl-group {
   border: 2px solid #00447e;
@@ -278,6 +343,49 @@ body {
 }
 .kit-dark .maplibregl-ctrl.maplibregl-ctrl-group {
   border-color: #80a1bf;
+}
+
+/* 建物一覧（暗い側）。紺の気配だけ残す */
+.kit-dark .kit-list-grip {
+  background: #334155;
+}
+.kit-dark .kit-list-title {
+  color: #cedbe6;
+}
+.kit-dark .kit-list-head {
+  border-color: #334155;
+}
+.kit-dark .kit-list-row {
+  background: #1a2a3c;
+}
+.kit-dark .kit-list-name {
+  color: #e2e8f0;
+}
+.kit-dark .kit-list-name:hover,
+.kit-dark .kit-list-fav .kit-list-name:hover {
+  background: #23384f;
+}
+.kit-dark .kit-list-go {
+  background: #16304a;
+  color: #cedbe6;
+  border-left-color: #2b4560;
+}
+.kit-dark .kit-list-fav {
+  background: #2e2a20;
+  box-shadow: inset 0 0 0 1px #5c5236;
+}
+.kit-dark .kit-list-fav .kit-list-name {
+  color: #f1e9d4;
+}
+.kit-dark .kit-list-fav .kit-list-go {
+  background: #4a4230;
+  color: #f1e9d4;
+  border-left-color: #5c5236;
+}
+.kit-dark .kit-list-go:hover,
+.kit-dark .kit-list-fav .kit-list-go:hover {
+  background: #80a1bf;
+  color: #0d1b2a;
 }
 
 /* 浮いている面 */

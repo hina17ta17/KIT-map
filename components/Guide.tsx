@@ -2925,12 +2925,12 @@ export default function Guide() {
             }}
             className="w-full px-4 pb-2 pt-2.5 transition hover:bg-slate-50"
           >
-            <span className="mx-auto mb-1.5 block h-1 w-10 rounded-full bg-slate-300" />
-            <span className="flex items-center justify-center gap-1.5 text-[12px] font-bold text-slate-700">
+            <span className="kit-list-grip mx-auto mb-1.5 block h-1 w-10 rounded-full" />
+            <span className="kit-list-title flex items-center justify-center gap-1.5 text-[12px] font-bold">
               {T("建物一覧")}
-              <span className="font-normal text-slate-400">{listed.length}</span>
+              <span className="kit-list-count font-normal">{listed.length}</span>
               <span
-                className="text-slate-400 transition"
+                className="kit-list-count transition"
                 style={{ transform: listOpen ? "rotate(180deg)" : "none" }}
               >
                 ▲
@@ -2946,7 +2946,7 @@ export default function Guide() {
             <ul className="grid grid-cols-2 gap-1 sm:grid-cols-3">
               {/* お気に入りがあれば、いちばん上にまとめて出す */}
               {favListed.length > 0 && (
-                <li className="col-span-full pb-1 text-[10px] font-bold text-amber-600">
+                <li className="kit-list-fav-head col-span-full pb-1 text-[10px] font-bold">
                   {T("★ お気に入り")}
                 </li>
               )}
@@ -2955,8 +2955,8 @@ export default function Guide() {
                 return (
                   <li key={`fav-${f.properties.tempId}`}>
                     <div
-                      className={`flex overflow-hidden rounded-lg ring-1 ${
-                        on ? "bg-orange-500 ring-orange-500" : "bg-amber-50 ring-amber-200"
+                      className={`flex overflow-hidden rounded-lg ${
+                        on ? "bg-orange-500 ring-1 ring-orange-500" : "kit-list-fav"
                       }`}
                     >
                       <button
@@ -2964,7 +2964,7 @@ export default function Guide() {
                           focusBuilding(f.geometry.coordinates[0], f.properties.tempId)
                         }
                         className={`min-w-0 flex-1 truncate px-3 py-2 text-left text-[12px] font-medium transition ${
-                          on ? "text-white" : "text-slate-800 hover:bg-amber-100"
+                          on ? "text-white" : "kit-list-name"
                         }`}
                       >
                         {renamed ? label : P(label)}
@@ -2988,7 +2988,7 @@ export default function Guide() {
                         className={`shrink-0 px-2.5 text-[11px] font-bold transition ${
                           on
                             ? "bg-orange-600 text-white hover:bg-orange-700"
-                            : "bg-amber-200 text-amber-900 hover:bg-blue-600 hover:text-white"
+                            : "kit-list-go"
                         }`}
                       >
                         {T("案内")}
@@ -3011,7 +3011,7 @@ export default function Guide() {
                   <Fragment key={f.properties.tempId}>
                     {head && (
                       <li className="col-span-full mt-2 first:mt-0">
-                        <div className="border-t border-slate-200 pb-1 pt-2 text-[10px] font-bold text-slate-400">
+                        <div className="kit-list-head border-t pb-1 pt-2 text-[10px] font-bold">
                           {head}
                         </div>
                       </li>
@@ -3019,7 +3019,7 @@ export default function Guide() {
                   <li>
                     <div
                       className={`flex overflow-hidden rounded-lg ${
-                        on ? "bg-orange-500" : "bg-slate-100"
+                        on ? "bg-orange-500" : "kit-list-row"
                       }`}
                     >
                       {/* 名前を押すとその場所へ寄る */}
@@ -3028,7 +3028,7 @@ export default function Guide() {
                           focusBuilding(f.geometry.coordinates[0], f.properties.tempId)
                         }
                         className={`min-w-0 flex-1 truncate px-3 py-2 text-left text-[12px] font-medium transition ${
-                          on ? "text-white" : "text-slate-700 hover:bg-slate-200"
+                          on ? "text-white" : "kit-list-name"
                         }`}
                       >
                         {renamed ? label : P(label)}
@@ -3053,7 +3053,7 @@ export default function Guide() {
                         className={`shrink-0 px-2.5 text-[11px] font-bold transition ${
                           on
                             ? "bg-orange-600 text-white hover:bg-orange-700"
-                            : "bg-slate-200 text-slate-600 hover:bg-blue-600 hover:text-white"
+                            : "kit-list-go"
                         }`}
                       >
                         {T("案内")}
