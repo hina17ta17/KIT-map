@@ -19,8 +19,8 @@
 
 <p align="center">
   <a href="https://kit-map.vercel.app/"><b>アプリを開く</b></a> ・
-  <a href="https://hina17ta17.github.io/map-senden/"><b>紹介サイト</b></a> ・
-  <a href="https://hina17ta17.github.io/map-senden/#cm"><b>60秒のCM</b></a>
+  <a href="https://kit-map-senden.pages.dev/"><b>紹介サイト</b></a> ・
+  <a href="https://kit-map-senden.pages.dev/#cm"><b>60秒のCM</b></a>
 </p>
 
 ---
@@ -117,12 +117,12 @@
 ## 紹介サイトとCM
 
 <p align="center">
-  <a href="https://hina17ta17.github.io/map-senden/">
+  <a href="https://kit-map-senden.pages.dev/">
     <img src="assets/readme/promo-site-2026-12.jpg" width="640" alt="KIT map の紹介サイト。温かい白の方眼の地に、紺と金の「KIT map」の文字とマスコットのピン。右にスマートフォンで開いた道案内の画面と「自習室は7号館の1階！」の吹き出し、下に60秒のCM">
   </a>
 </p>
 
-**https://hina17ta17.github.io/map-senden/**
+**https://kit-map-senden.pages.dev/**
 
 作ったものを 60 秒にまとめた CM を置いてあります。
 押した人にだけ流れます（開いただけでは動画を読み込みません）。
@@ -367,7 +367,7 @@ DEV_ALLOWED_ORIGINS=…                  # 開発中にスマホから開くと�
 ## もう一度、置いておきます
 
 - アプリ … **https://kit-map.vercel.app/**
-- 紹介サイトと CM … **https://hina17ta17.github.io/map-senden/**
+- 紹介サイトと CM … **https://kit-map-senden.pages.dev/**
 
 ## 使ってよい条件
 
