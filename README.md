@@ -118,7 +118,7 @@
 
 <p align="center">
   <a href="https://hina17ta17.github.io/map-senden/">
-    <img src="assets/readme/promo-site.jpg" width="640" alt="KIT map の紹介サイト。温かい白の方眼の地に、紺と金の「KIT map」の文字とマスコットのピン。右にスマートフォンで開いた道案内の画面と「自習室は7号館の1階！」の吹き出し、下に60秒のCM">
+    <img src="assets/readme/promo-site-2026-12.jpg" width="640" alt="KIT map の紹介サイト。温かい白の方眼の地に、紺と金の「KIT map」の文字とマスコットのピン。右にスマートフォンで開いた道案内の画面と「自習室は7号館の1階！」の吹き出し、下に60秒のCM">
   </a>
 </p>
 
