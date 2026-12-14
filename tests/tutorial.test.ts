@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { t } from "@/lib/i18n";
-import { TUTORIAL_KEY, TUTORIAL_STEPS, markTutorialSeen, tutorialSeen } from "@/lib/tutorial";
+import { PROMO_URL, TUTORIAL_KEY, TUTORIAL_STEPS, markTutorialSeen, tutorialSeen } from "@/lib/tutorial";
 
 /*
  * 使い方（チュートリアル）。
@@ -12,7 +12,7 @@ import { TUTORIAL_KEY, TUTORIAL_STEPS, markTutorialSeen, tutorialSeen } from "@/
  */
 
 describe("説明するボタン", () => {
-  it("頼まれたボタンをすべて、この順で説明する。最後は見返し方", () => {
+  it("頼まれたボタンをすべて、この順で説明する。そのあと見返し方、最後は紹介サイト", () => {
     expect(TUTORIAL_STEPS.map((s) => s.icon)).toEqual([
       "lang",
       "search",
@@ -22,7 +22,16 @@ describe("説明するボタン", () => {
       "compass",
       "home",
       "help",
+      "promo",
     ]);
+  });
+
+  it("最後の1枚に、紹介サイトへのボタンがある（https のみ）", () => {
+    const last = TUTORIAL_STEPS[TUTORIAL_STEPS.length - 1];
+    expect(last.link?.href).toBe(PROMO_URL);
+    expect(PROMO_URL).toMatch(/^https:\/\/[^/]+\/$/);
+    // ほかの説明には外へのボタンを付けない（地図から離れる入口を増やさない）
+    expect(TUTORIAL_STEPS.slice(0, -1).filter((s) => s.link)).toEqual([]);
   });
 
   it("どの説明にも、見出し・場所・本文がある", () => {
@@ -34,7 +43,7 @@ describe("説明するボタン", () => {
   });
 
   it("英語に切り替えても、説明が日本語のまま残らない", () => {
-    const missing = TUTORIAL_STEPS.flatMap((s) => [s.title, s.where, ...s.body]).filter(
+    const missing = TUTORIAL_STEPS.flatMap((s) => [s.title, s.where, ...s.body, ...(s.link ? [s.link.label] : [])]).filter(
       (ja) => t("en", ja) === ja,
     );
     expect(missing).toEqual([]);

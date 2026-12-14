@@ -4,6 +4,7 @@
  * ■ 何を説明するか
  *   地図の上のボタンで、何ができるか。並びは、外から来た人が最初に困る順
  *   （言葉 → 探す → お気に入り → 名前の付け替え → 案内 → 地図の向き → 元に戻す）。
+ *   そのあと見返し方を伝え、最後の1枚で紹介サイト（CM つき）へのボタンを出す。
  *
  * ■ 一度見たら呼びかけない
  *   右上の「？」の横に「使い方を見る？」の吹き出しを出すのは、その端末で初めてのときだけ。
@@ -15,8 +16,14 @@
 /** 控えの名前。中身を大きく変えてもう一度見てほしいときは、末尾の番号を上げる */
 export const TUTORIAL_KEY = "kitmap.tutorial.seen.v1";
 
+/**
+ * 紹介サイト（CM つき）。チュートリアルの最後の1枚から、別のタブで開く。
+ * 置き場は Cloudflare Pages（中身は GitHub の hina17ta17/KIT-map-Promotion）。
+ */
+export const PROMO_URL = "https://kit-map-senden.pages.dev/";
+
 /** 説明の横に出す、ボタンの見本の種類 */
-export type TutorialIcon = "lang" | "search" | "star" | "tune" | "route" | "compass" | "home" | "help";
+export type TutorialIcon = "lang" | "search" | "star" | "tune" | "route" | "compass" | "home" | "help" | "promo";
 
 export type TutorialStep = {
   icon: TutorialIcon;
@@ -26,6 +33,8 @@ export type TutorialStep = {
   where: string;
   /** 説明（段落ごと） */
   body: string[];
+  /** 説明の下に出す、外のページへのボタン（別のタブで開く） */
+  link?: { href: string; label: string };
 };
 
 export const TUTORIAL_STEPS: readonly TutorialStep[] = [
@@ -100,6 +109,16 @@ export const TUTORIAL_STEPS: readonly TutorialStep[] = [
       "この説明は、右上の「？」からいつでも見返せます。",
       "表示のカスタマイズのいちばん下からも開けます。",
     ],
+  },
+  {
+    icon: "promo",
+    title: "紹介サイトと CM",
+    where: "下のボタン（別のタブで開きます）",
+    body: [
+      "KIT map の紹介サイトです。できることを、60秒の CM でまとめて見られます。",
+      "友だちに KIT map を教えるときは、このサイトを送ると伝わりやすいです。",
+    ],
+    link: { href: PROMO_URL, label: "紹介サイトをひらく" },
   },
 ];
 

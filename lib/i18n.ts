@@ -98,6 +98,13 @@ const EN: Record<string, string> = {
   "右上の「？」": "The “?” at the top right",
   "この説明は、右上の「？」からいつでも見返せます。": "You can open this tour any time from the “?” at the top right.",
   "表示のカスタマイズのいちばん下からも開けます。": "It is also at the bottom of Customize.",
+  "紹介サイトと CM": "Promo site & video",
+  "下のボタン（別のタブで開きます）": "The button below (opens in a new tab)",
+  "KIT map の紹介サイトです。できることを、60秒の CM でまとめて見られます。":
+    "The KIT map promo site. A 60-second video shows everything it can do.",
+  "友だちに KIT map を教えるときは、このサイトを送ると伝わりやすいです。":
+    "Telling a friend about KIT map? Sending this site is the easiest way.",
+  紹介サイトをひらく: "Open the promo site",
 
   /* 案内中の帯 */
   "{from} から 徒歩{n}分・{m}m": "{n} min walk from {from} · {m} m",

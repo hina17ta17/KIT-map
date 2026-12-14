@@ -6,6 +6,7 @@
  * ■ 画面
  *   一枚に一つのボタン。上にそのボタンの見本を大きく出し、
  *   「どこにあるか」と「何ができるか」を書く。［次へ］［戻る］と下の点で行き来する。
+ *   最後の1枚は紹介サイト（CM つき）。ボタンで別のタブに開く。
  *   中身は lib/tutorial.ts。
  *
  * ■ 吹き出し
@@ -68,6 +69,15 @@ function Sample({ icon, T }: { icon: TutorialIcon; T: T }) {
           <HelpIcon size={28} />
         </span>
       );
+    case "promo":
+      // CM の再生ボタン（紺の丸に白い三角。紹介サイトのボタンと同じ形）
+      return (
+        <span className={`${box} kit-btn-solid`}>
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path d="M9 6.8v10.4c0 .6.7 1 1.2.7l8-5.2c.5-.3.5-1 0-1.3l-8-5.2c-.5-.4-1.2 0-1.2.6Z" fill="currentColor" />
+          </svg>
+        </span>
+      );
   }
 }
 
@@ -125,6 +135,21 @@ export default function Tutorial({ T, onClose }: { T: T; onClose: () => void }) 
               <p key={b}>{T(b)}</p>
             ))}
           </div>
+          {/* 外のページへのボタン（紹介サイトなど）。地図はそのまま残るよう、別のタブで開く */}
+          {step.link ? (
+            <a
+              href={step.link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="kit-btn kit-btn-solid mt-4 h-11 gap-1.5 px-6 text-sm font-bold"
+            >
+              {T(step.link.label)}
+              <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
+          {step.link ? (
+            <p className="mt-1.5 break-all text-[11px] text-slate-400">{step.link.href.replace(/^https:\/\//, "").replace(/\/$/, "")}</p>
+          ) : null}
         </div>
 
         {/* 点。押すとその説明へ飛ぶ */}
