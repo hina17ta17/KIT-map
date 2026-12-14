@@ -5,7 +5,7 @@ import { SiteAnalytics } from "@/components/SiteAnalytics";
 export const metadata: Metadata = {
   // タブに出る名前。案内画面が入口なのでこれだけにする
   title: "KIT map",
-  description: "金沢工業大学 扇が丘キャンパスの案内マップ",
+  description: "金沢工業大学扇が丘キャンパスの案内マップ、KIT-map。このマップは大学内の人でなくても、迷子になることはない。現在地をキャンパス内に入るとGPS機能で取得でき、現在地から目的地までの最短経路を案内できる、とても便利なマップです!!",
 };
 
 /**
