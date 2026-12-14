@@ -130,6 +130,45 @@
 CM と紹介サイトは、同じ見た目にそろえてあります。金沢工業大学の紺と金、丸い文字、マスコットの「ピン」を使っています。
 CM のはじまりでは K・I・T・map が一文字ずつ落ちてきます。そのあと、今の公開版の画面で、道案内・施設をさがす・お気に入り・呼び方の付け替え・日本語／English と使い方を順に見せます。
 
+### 15秒の CM（できることを1つずつ）
+
+「ロゴ → できることを1つ → 締め」の 15 秒が 5 本あります。
+下の動く絵は、それぞれのまん中の部分です。**押すと、音つきの 15 秒が開きます。**
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://kit-map-senden.pages.dev/cm15/guide.mp4"><img src="assets/readme/cm15-guide.gif" width="100%" alt="15秒のCM、できること1の道案内。左にスマホの録画、右に「行き先を入れて［案内をはじめる］」などの説明"></a><br>
+      <b>1 道案内</b><br>行き先を入れるだけ。歩いて何分・何階まで
+    </td>
+    <td align="center" width="50%">
+      <a href="https://kit-map-senden.pages.dev/cm15/facility.mp4"><img src="assets/readme/cm15-facility.gif" width="100%" alt="15秒のCM、できること2の施設をさがす。「じしゅ」と入れて自習室を選び、7号館へズームする録画"></a><br>
+      <b>2 施設をさがす</b><br>「自習室」→ 7号館へひとっとび
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://kit-map-senden.pages.dev/cm15/favorite.mp4"><img src="assets/readme/cm15-favorite.gif" width="100%" alt="15秒のCM、できること3のお気に入り。★を付けた建物が一覧のいちばん上に出る録画"></a><br>
+      <b>3 お気に入り</b><br>★ をつけると、一覧のいちばん上に
+    </td>
+    <td align="center">
+      <a href="https://kit-map-senden.pages.dev/cm15/custom.mp4"><img src="assets/readme/cm15-custom.gif" width="100%" alt="15秒のCM、できること4の自分の呼び方に。41号館を夢考房に付け替え、暗い表示にする録画"></a><br>
+      <b>4 自分の呼び方に</b><br>41号館 →「夢考房」、暗い表示も
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://kit-map-senden.pages.dev/cm15/more.mp4"><img src="assets/readme/cm15-more.gif" width="100%" alt="15秒のCM、できること5の日本語・使い方。日本語とEnglishの切り替えと、右上の「？」の使い方の説明"></a><br>
+      <b>5 日本語・使い方</b><br>English に切り替え。使い方は「？」から
+    </td>
+    <td align="center">
+      CM は Remotion（React で動画を作る道具）で作っています。<br>
+      画面は今の公開版の録画です。<br>
+      地図は国土地理院のタイルです。
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## 開発の歩み
