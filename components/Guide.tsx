@@ -28,6 +28,7 @@ import { LANG_KEY, floorLabelIn, placeName, t, tNow, type Lang, fill } from "@/l
 import { buildGraph, findBestPath, nearestNode } from "@/lib/route";
 import { soon } from "@/lib/soon";
 import MapOverlay, { type LabelHit } from "./MapOverlay";
+import LiveMarker from "./LiveMarker";
 import { PerfHud } from "./PerfHud";
 import Customize from "./Customize";
 import FacilityPanel from "./FacilityPanel";
@@ -38,6 +39,7 @@ import { markTutorialSeen, tutorialSeen } from "@/lib/tutorial";
 import { EMPTY_CUSTOM, colorOf, loadCustom, saveCustom, type Custom } from "@/lib/custom";
 import { GROUP_LABEL, compareOrder, orderKey } from "@/lib/order";
 import { metersBetween, metersToRing } from "@/lib/geo";
+import { DECLINATION_DEG, Locator, headingFromEuler, normDeg } from "@/lib/locate";
 import {
   guessBrowser,
   guessPlatform,
@@ -304,8 +306,12 @@ export default function Guide() {
   }, [glLost]);
 
   const [fix, setFix] = useState<Fix | null>(null);
-  /** 向いている方角。真北を0として時計回りの度数。分からなければ null */
-  const [heading, setHeading] = useState<number | null>(null);
+  /**
+   * 現在地と向きの計算（GPS・歩数・方位磁針をまとめてならす。lib/locate.ts）。
+   * 向きは1秒に数十回変わるので、この画面の状態には入れない。
+   * 地図の上の点と扇（LiveMarker）が、ここから直接読んで毎コマ動かす。
+   */
+  const [locator] = useState(() => new Locator());
   /** 方位磁針をもう読み始めたか */
   const compassOn = useRef(false);
   const [geoState, setGeoState] = useState<
@@ -1132,55 +1138,60 @@ export default function Guide() {
   /* ---------------- 現在地 ---------------- */
 
   /** 位置を受け取ったときの共通処理 */
-  const accept = useCallback((p: GeolocationPosition) => {
-    const acc = p.coords.accuracy;
-    const now = Date.now();
-    const next: Fix = { pos: [p.coords.longitude, p.coords.latitude], accuracy: acc, at: now };
-    setFix((prev) => {
-      if (!prev) return next;
-      // iOS/Android は最初に基地局やWi-Fiの粗い位置を返し、
-      // 数秒〜十数秒かけて GPS の精度に上がっていく。
-      // より精度の良いものだけ採用する。ただし古い値に居座られないよう、
-      // 15秒経ったら無条件に入れ替える。
-      const stale = now - prev.at > 15_000;
-      if (!(acc <= prev.accuracy || stale)) return prev;
-
+  const accept = useCallback(
+    (p: GeolocationPosition) => {
+      const acc = p.coords.accuracy;
+      const now = Date.now();
       /*
-       * ほとんど動いていない位置は捨てる。
+       * まず計算（lib/locate.ts）に入れて、ならした位置を受け取る。
        *
-       * 屋外や構内の外では衛星の見え方が安定せず、止まっていても
-       * 位置が細かく揺れ続ける。そのたびに新しい値として受け取ると、
-       * 画面ぜんぶを組み直すことになり、指で拡大縮小しているあいだに
-       * 何度も割り込む。これが「GPSを入れると操作が鈍る」正体。
-       *
-       * 動いた距離が誤差よりずっと小さければ、それは揺れであって
-       * 移動ではない。少なくとも2mは動いていることを求める。
-       * 誤差が縮まったときは、揺れでも受け取る（表示が良くなるため）。
+       * 前は「前より精度が良い位置だけ使う（15秒たてば入れかえ）」だった。
+       * 歩いていると誤差は 6m → 9m → 7m と上下するので、少し悪くなるたびに
+       * 位置が捨てられ、点が最大15秒止まってから飛んでいた。
+       * いまは誤差の大きさで重みを付けて混ぜるので、どの位置も無駄にしない。
        */
-      const moved = metersBetween(prev.pos, next.pos);
-      const better = acc < prev.accuracy - 1;
-      if (!stale && !better && moved < FIX_MIN_MOVE) return prev;
-      return next;
-    });
-    // 進んでいるときは、位置から向きが分かることがある。
-    // 止まっていると null や NaN が来るので、そのときは触らない
-    const h = p.coords.heading;
-    if (h != null && Number.isFinite(h) && (p.coords.speed ?? 0) > 0.5) {
-      setHeading(h);
-    }
-    /*
-     * 粗いあいだも位置は出す（円で誤差を正直に見せる）。
-     *
-     * 境目ちょうどで揺れると「粗い」と「良い」を行き来し、そのたびに
-     * 画面を組み直す。行きと帰りで境目をずらして、へばりつかせる。
-     */
-    setGeoState((prev) => {
-      if (prev !== "on" && prev !== "rough") return acc > ACC_ROUGH ? "rough" : "on";
-      if (prev === "on" && acc > ACC_ROUGH + 10) return "rough";
-      if (prev === "rough" && acc <= ACC_ROUGH) return "on";
-      return prev;
-    });
-  }, []);
+      locator.feedFix({
+        lon: p.coords.longitude,
+        lat: p.coords.latitude,
+        acc,
+        t: now,
+        speed: p.coords.speed,
+        course: p.coords.heading,
+      });
+      const est = locator.estimate();
+      if (est) {
+        const next: Fix = { pos: est.pos, accuracy: est.accuracy, at: now };
+        setFix((prev) => {
+          if (!prev) return next;
+          /*
+           * 画面（経路・残りの距離・着いたかどうか）を組み直すのは、
+           * 2m 以上動いたか、誤差が縮んだか、5秒たったときだけ。
+           * 止まっていても位置は細かく揺れるので、そのたびに組み直すと
+           * 指で拡大縮小しているあいだに何度も割り込む。
+           * 地図の上の点は LiveMarker が別に毎コマ動かすので、ここが間引いても点は止まらない。
+           */
+          const moved = metersBetween(prev.pos, next.pos);
+          const better = next.accuracy < prev.accuracy - 1;
+          const stale = now - prev.at > 5_000;
+          if (!stale && !better && moved < FIX_MIN_MOVE) return prev;
+          return next;
+        });
+      }
+      /*
+       * 粗いあいだも位置は出す（円で誤差を正直に見せる）。
+       *
+       * 境目ちょうどで揺れると「粗い」と「良い」を行き来し、そのたびに
+       * 画面を組み直す。行きと帰りで境目をずらして、へばりつかせる。
+       */
+      setGeoState((prev) => {
+        if (prev !== "on" && prev !== "rough") return acc > ACC_ROUGH ? "rough" : "on";
+        if (prev === "on" && acc > ACC_ROUGH + 10) return "rough";
+        if (prev === "rough" && acc <= ACC_ROUGH) return "on";
+        return prev;
+      });
+    },
+    [locator],
+  );
 
   /**
    * 端末の向き（方位磁針）を読み始める。
@@ -1194,38 +1205,70 @@ export default function Guide() {
   const startCompass = useCallback(() => {
     if (compassOn.current) return;
 
+    /*
+     * 向きの受け取り方。
+     *   iPhone   … 端末が地図の北からの角度（webkitCompassHeading）をくれる。誤差もくれる
+     *   アンドロイド … 3方向の傾き（alpha・beta・gamma）から計算する（headingFromEuler）。
+     *               alpha だけだと、スマホを立てて持ったときに大きくずれる。
+     *               こちらは磁石の北が基準なので、金沢のずれ（約8度西）を直す
+     * 両方の合図が届く端末では、地球を基準にした（absolute）ほうだけを使う。
+     */
+    let gotAbsolute = false;
     const onOrient = (ev: DeviceOrientationEvent) => {
-      // iOS は真北からの角度をそのままくれる。
-      // Android は alpha が反時計回りなので、向きを合わせる
-      const ios = (ev as DeviceOrientationEvent & { webkitCompassHeading?: number })
-        .webkitCompassHeading;
-      if (ios != null && Number.isFinite(ios)) {
-        setHeading(ios);
+      const now = Date.now();
+      const e = ev as DeviceOrientationEvent & { webkitCompassHeading?: number; webkitCompassAccuracy?: number };
+      if (e.webkitCompassHeading != null && Number.isFinite(e.webkitCompassHeading)) {
+        locator.feedCompass(e.webkitCompassHeading, e.webkitCompassAccuracy ?? null, now);
         return;
       }
-      if (ev.absolute && ev.alpha != null && Number.isFinite(ev.alpha)) {
-        setHeading((360 - ev.alpha) % 360);
-      }
+      const absolute = ev.type === "deviceorientationabsolute" || ev.absolute;
+      if (!absolute) return;
+      if (ev.type === "deviceorientationabsolute") gotAbsolute = true;
+      else if (gotAbsolute) return;
+      if (ev.alpha == null || ev.beta == null || ev.gamma == null) return;
+      const h = headingFromEuler(ev.alpha, ev.beta, ev.gamma);
+      if (h != null) locator.feedCompass(normDeg(h + DECLINATION_DEG), null, now);
+    };
+
+    /*
+     * 加速度。一歩ごとに現在地を少し進め、止まっているときは GPS の揺れを抑える。
+     * 届かない端末では、GPS だけで動く。
+     */
+    const onMotion = (ev: DeviceMotionEvent) => {
+      const a = ev.accelerationIncludingGravity;
+      if (!a || a.x == null || a.y == null || a.z == null) return;
+      locator.feedMotion(a.x, a.y, a.z, Date.now());
     };
 
     const attach = () => {
       compassOn.current = true;
       window.addEventListener("deviceorientationabsolute", onOrient as EventListener);
       window.addEventListener("deviceorientation", onOrient as EventListener);
+      window.addEventListener("devicemotion", onMotion);
     };
 
-    const anyDOE = DeviceOrientationEvent as unknown as {
-      requestPermission?: () => Promise<"granted" | "denied">;
-    };
-    if (typeof anyDOE?.requestPermission === "function") {
-      // 断られても現在地そのものは使えるので、黙って諦める
-      void anyDOE.requestPermission().then((r) => {
-        if (r === "granted") attach();
-      }).catch(() => {});
+    type Asker = { requestPermission?: () => Promise<"granted" | "denied"> };
+    const askOrient = (typeof DeviceOrientationEvent !== "undefined" ? DeviceOrientationEvent : undefined) as
+      | Asker
+      | undefined;
+    const askMotion = (typeof DeviceMotionEvent !== "undefined" ? DeviceMotionEvent : undefined) as
+      | Asker
+      | undefined;
+    if (typeof askOrient?.requestPermission === "function") {
+      // iPhone。許可はタップと同じ流れで求める。向きと動きは同じ許可なので、
+      // 向きが通れば動きも通る。断られても現在地そのものは使えるので、黙って諦める
+      void askOrient
+        .requestPermission()
+        .then((r) => {
+          if (r !== "granted") return;
+          const motion = askMotion?.requestPermission?.() ?? Promise.resolve("granted" as const);
+          return motion.catch(() => "denied" as const).then(() => attach());
+        })
+        .catch(() => {});
     } else if (typeof window !== "undefined" && "DeviceOrientationEvent" in window) {
       attach();
     }
-  }, []);
+  }, [locator]);
 
   /**
    * 現在地の取得を始める。
@@ -1264,11 +1307,11 @@ export default function Guide() {
       retryTimer.current = null;
     }
     setFix(null);
-    setHeading(null);
+    locator.reset();
     setGeoState("idle");
     // 次に押したときは、また現在地へ寄せてよい
     centeredRef.current = false;
-  }, []);
+  }, [locator]);
 
   const startWatch = useCallback(() => {
     // すでに出ているなら、もう一度押したら消す
@@ -2483,9 +2526,6 @@ export default function Guide() {
         data={data}
         route={route}
         graph={graph}
-        fix={fix}
-        tooFar={tooFar}
-        heading={heading}
         highlight={highlight}
         areaOf={areaOf}
         pickedFrom={pickedFrom}
@@ -2498,6 +2538,8 @@ export default function Guide() {
         t={T}
         hitRef={hitRef}
       />
+      {/* 現在地の点と向きの扇。毎コマ動くので、ほかとは分けて描く */}
+      <LiveMarker map={mapObj} locator={locator} hidden={tooFar} />
 
       {/*
         左上に縦に積む。重なりが起きないよう1つの列にまとめる。

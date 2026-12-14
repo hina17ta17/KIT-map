@@ -25,9 +25,6 @@ import { categoryOf } from "@/lib/features";
 import type { AppData, SearchHit } from "@/lib/appdata";
 import type { Graph } from "@/lib/route";
 
-/** 精度がこれ以下なら、現在地の点をはっきり出す */
-const ACC_TRUST = 20;
-
 /** 画面の上での名前の置き場所。左上を起点にした四角 */
 export type LabelBox = { x: number; y: number; w: number; h: number };
 
@@ -88,12 +85,6 @@ function centroid(ring: Position[]): Position {
   return [s[0] / pts.length, s[1] / pts.length];
 }
 
-/** メートルを画面上の長さに直す。誤差の円を実距離で描くため */
-function radiusPx(map: MlMap, at: Position, meters: number): number {
-  const a = map.project([at[0], at[1]]);
-  const b = map.project([at[0], at[1] + meters / 111320]);
-  return Math.abs(a.y - b.y);
-}
 
 /**
  * 押されたときに見る、名前の位置と大きさ。
@@ -126,11 +117,6 @@ type Props = {
     | { error: string }
     | null;
   graph: Graph | null;
-  fix: { pos: Position; accuracy: number } | null;
-  /** 守備範囲より遠い。現在地を出さない */
-  tooFar: boolean;
-  /** 方位。分からなければ null */
-  heading: number | null;
   /** 目立たせる建物 */
   highlight: Set<string>;
   /** 建物の広さ。大きいものから場所を取る */
@@ -160,9 +146,6 @@ function MapOverlayInner({
   data,
   route,
   graph,
-  fix,
-  tooFar,
-  heading,
   highlight,
   areaOf,
   pickedFrom,
@@ -403,14 +386,12 @@ function MapOverlayInner({
      * 半径が数万pxの円になる。画面いっぱいを超えた先は見えないので、
      * そこで止めても見え方は変わらない。
      */
-    const maxR = Math.hypot(W, H);
 
     return {
       buildings,
       routeRuns: thinRuns,
       goal: drawn ? p(drawn.goal.geometry.coordinates) : null,
       start: drawn && graph ? p(graph.pos.get(drawn.startId)!) : null,
-      maxR,
     };
     /*
      * 現在地（fix）はここに入れない。
@@ -418,27 +399,9 @@ function MapOverlayInner({
      * 名前の並べ替えは、42件を画面の位置に直し、大きい順に並べ、
      * 互いにぶつからないか総当たりで見る、いちばん重い処理。
      * ここに現在地を混ぜると、GPSが届くたびに全部やり直しになる。
-     * 現在地の点だけは、下で別に作る。
+     * 現在地の点と向きの扇は、components/LiveMarker.tsx が別に毎コマ描く。
      */
   }, [map, ready, data, tick, route, graph, highlight, areaOf, offCampusNames, nameOf, favs, centerOf]);
-
-  /**
-   * 現在地の点と、誤差の円。
-   *
-   * 名前の並べ替えとは切り離してある。GPSは動いていなくても
-   * 細かく届き続けるので、そのたびに並べ替えまでやり直すと
-   * 指の操作に割り込む。ここは位置を1つ画面に直すだけで済む。
-   */
-  const meMark = useMemo(() => {
-    if (!map || !view || !fix || tooFar) return null;
-    void tick;
-    const q = map.project([fix.pos[0], fix.pos[1]]);
-    return {
-      x: q.x,
-      y: q.y,
-      r: Math.min(radiusPx(map, fix.pos, fix.accuracy), view.maxR),
-    };
-  }, [map, view, tick, fix, tooFar]);
 
   /* 押されたときに見る値を、描き終わるたびに入れ直す（描いている最中に ref を触らない） */
   useEffect(() => {
@@ -482,29 +445,6 @@ function MapOverlayInner({
 
         {view.start && (
           <circle cx={view.start.x} cy={view.start.y} r={8} fill="#ffffff" stroke="#38bdf8" strokeWidth={4} />
-        )}
-
-        {meMark && (
-          <>
-            <circle cx={meMark.x} cy={meMark.y} r={meMark.r} fill="#38bdf8" fillOpacity={0.12} />
-            <circle
-              cx={meMark.x}
-              cy={meMark.y}
-              r={9}
-              fill="#38bdf8"
-              stroke="#ffffff"
-              strokeWidth={3.5}
-              opacity={fix && fix.accuracy <= ACC_TRUST ? 1 : 0.55}
-            />
-
-            {/* 向いている方角。地図を回していても正しい方角を指すよう、地図の向きを差し引く */}
-            {heading != null && (
-              <g transform={`translate(${meMark.x},${meMark.y}) rotate(${heading - (map?.getBearing() ?? 0)})`}>
-                <path d="M -13 -16 A 20 20 0 0 1 13 -16 L 0 -40 Z" fill="#38bdf8" opacity={0.22} />
-                <path d="M 0 -20 L 7 -8 L 0 -11 L -7 -8 Z" fill="#38bdf8" stroke="#ffffff" strokeWidth={2} strokeLinejoin="round" />
-              </g>
-            )}
-          </>
         )}
 
         {/* 目的地。ひと目で分かるよう、赤いピンを大きく立てる */}
