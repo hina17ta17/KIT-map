@@ -1,28 +1,16 @@
 /**
- * サイトの処理より先に動くところ。二つの役目がある。
+ * サイトの処理より先に動くところ。役目は一つ。
  *
- * 公開版はログインが無いので、ログインの札（セッション）の更新はしない。
- *
- * ■ ① AgentGuard の検査（いちばん先）
- *   届いたアクセスを AgentGuard に見てもらい、攻撃と判断されたものは
- *   403 で止める。止まったものは、この下の処理にもページにも届かない。
- *   中身は lib/agentguard.ts。
- *
- * ■ ② 正しい URL へ集める
+ * ■ 正しい URL へ集める
  *   使い捨ての URL から来た人を、配っている URL へ送り返す。
  *
- * ■ 順番が大事
- *   検査を先にする。攻撃は、送り返す前に止める。
- *
- * ■ 通す範囲（matcher）
- *   AgentGuard は「組み立て済みのファイル以外ぜんぶ」を見る決まりなので、
- *   範囲をそちらに合わせて広げてある。
+ * 公開版はログインが無いので、ログインの札（セッション）の更新はしない。
+ * 前はここで AgentGuard（攻撃の検査）にも問い合わせていたが、2026-12 につなぐのをやめた。
  *
  * この版の Next.js では `middleware` は非推奨で、`proxy` に改名された。
  */
 
 import { NextResponse, type NextRequest } from "next/server";
-import { agentguard } from "@/lib/agentguard";
 
 /**
  * 配る URL。ここ以外から来た人は、ここへ送り返す。
@@ -51,16 +39,7 @@ function isExempt(host: string): boolean {
   );
 }
 
-export async function proxy(request: NextRequest) {
-  /*
-   * ① AgentGuard の検査。
-   *
-   * null 以外が返ってきたら、それが答え（403・503・404・確認の答え）。
-   * そのまま返して、ここで終わる。
-   */
-  const guard = await agentguard(request);
-  if (guard) return guard;
-
+export function proxy(request: NextRequest) {
   /*
    * 正しい URL へ集める。
    *
@@ -89,10 +68,10 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * AgentGuard の範囲に合わせてある（組み立て済みのファイルと favicon だけ除く）。
+     * 組み立て済みのファイルと favicon は除く。
      *
      * /_vercel/ はバーセルそのものの受け口（アクセス解析の数え口など）で、
-     * こちらのコードは無い。ページを開くたびに届くので、検査から外す。
+     * こちらのコードは無い。ページを開くたびに届くので、ここは通さない。
      */
     "/((?!_next/static|_next/image|_vercel/|favicon.ico).*)",
   ],

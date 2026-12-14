@@ -225,7 +225,7 @@ CM のはじまりでは K・I・T・map が一文字ずつ落ちてきます。
 | 地図 | MapLibre GL JS 6（BSD-3-Clause）＋ 国土地理院タイル（出典表示が義務） |
 | 道案内 | 自前の道の網（GeoJSON）＋ ダイクストラ法（`lib/route.ts`）。地図サービスの経路は使わない |
 | 置き場 | Vercel（画面。関数は東京 `hnd1`） |
-| 守り | 攻撃の検査（AgentGuard、`proxy.ts`）／ 守りの見出し（CSP など、`next.config.ts`） |
+| 守り | 守りの見出し（CSP など、`next.config.ts`）／ 入口を一つに集める（`proxy.ts`） |
 | 解析 | Vercel Web Analytics（クッキーなし。送る前に `?` から後ろを消す：`lib/analytics.ts`） |
 
 ログインもデータベースもありません。地図のデータはただのファイル（`public/data/`）で、画面と一緒に配られます。
@@ -270,7 +270,7 @@ Google Directions API は**構内の通路も教室も知りません**。使え
 - 現在地は道案内のために端末の中で使うだけで、どこにも送らない
 - 読み込んでよい先を、**このサイト自身と地理院タイルだけ**に絞っている（CSP。`next.config.ts`）。
   ほかの枠の中に入れさせない・現在地を使えるのはこのサイトだけ、も見出しで決めてある
-- サイトへのアクセスごとに、攻撃の検査（AgentGuard）を通す（`proxy.ts`）
+- 使い捨ての住所から来た人は、配っている住所へ送り返す（`proxy.ts`）
 - アクセス解析はクッキーを使わず、住所の `?` と `#` から後ろを消してから送る（`lib/analytics.ts`）
 
 ### 3. 速さと通信量
@@ -306,9 +306,6 @@ npm run lint       # 書き方の検査
 
 ```
 NEXT_PUBLIC_CANONICAL_HOST=…           # 正しいサイトの住所（ほかの住所から来た人をここへ送る）
-AGENTGUARD_URL=…                       # 攻撃の検査の送り先（無ければ検査しない）
-AGENTGUARD_KEY=…                       # その鍵（無ければ検査しない）
-AGENTGUARD_FAIL_CLOSED=true            # 検査に問い合わせられないとき、通さずに止める（無ければ通す）
 DEV_ALLOWED_ORIGINS=…                  # 開発中にスマホから開くときの、手元の住所（カンマ区切り）
 ```
 
