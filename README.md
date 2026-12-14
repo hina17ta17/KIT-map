@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://kit-map.vercel.app/">
-    <img src="assets/readme/first-screen.jpg" width="560" alt="KIT map を開いたときの画面。タイトルのあとに、構内全体の地図と現在地が出る">
+    <img src="assets/readme/first-screen.jpg" width="560" alt="KIT map を開いたときの画面。タイトルのあとに構内全体の地図が出て、はじめての端末では右上の「？」から「使い方を見ますか？」と呼びかける">
   </a>
 </p>
 
@@ -50,40 +50,45 @@
 ## 画面
 
 <p align="center">
-  <img src="assets/readme/screens.jpg" width="820" alt="左から、道案内の結果・建物一覧とお気に入り・暗い表示">
+  <img src="assets/readme/screens.jpg" width="860" alt="左から、道案内の結果（現在地から自習室、建物の中では1階）・施設をさがす・建物一覧とお気に入り・暗い表示と名前の付け替え">
 </p>
 
 <p align="center">
-  左から　<b>道案内</b>（1号館 → 13号館、徒歩5分・333m）　／　<b>建物一覧とお気に入り</b>　／　<b>暗い表示</b>
+  左から　<b>道案内</b>（現在地 → 自習室〈7号館〉、徒歩3分・238m、建物の中では 1階）　／　<b>施設をさがす</b>　／　<b>建物一覧とお気に入り</b>　／　<b>暗い表示</b>（名前の色・41号館を「夢考房」に付け替え）
 </p>
 
-地図・建物一覧・道案内・お気に入り・表示の変更は、すべて**ログインなしで**そのまま使えます。
+地図・建物一覧・道案内・施設をさがす・お気に入り・表示の変更は、すべて**ログインなしで**そのまま使えます。
 
-<sub>写真と下の録画は、ログインのあった版で撮ったものです。左上の三本線（学内の情報の入口）と右上の札は、今の公開版にはありません。</sub>
+<sub>写真と下の動く画像は、どれも今の公開版の画面です（現在地は、金沢工業大学前バス停のそばにいることにして撮りました）。</sub>
 
 ## デモ
 
 <table>
   <tr>
-    <td align="center" width="33%">
-      <img src="assets/readme/demo-guide.gif" width="240" alt="道案内のデモ"><br>
+    <td align="center" width="25%">
+      <img src="assets/readme/demo-guide.gif" width="200" alt="道案内のデモ。目的地に「じしゅう」と打って自習室を選び、現在地から案内する"><br>
       <b>道案内</b><br>
-      名前を2つ押すだけ。<br>距離と歩く時間が出る
+      施設の名前でも探せる。<br>歩く時間と何階かが出る
     </td>
-    <td align="center" width="33%">
-      <img src="assets/readme/demo-favorite.gif" width="240" alt="お気に入りのデモ"><br>
+    <td align="center" width="25%">
+      <img src="assets/readme/demo-facility.gif" width="200" alt="施設をさがすのデモ。あいうえお順の一覧から「じしゅう」で絞り込み、ズームで7号館へ寄る"><br>
+      <b>施設をさがす</b><br>
+      あいうえお順の一覧から。<br>［ズーム］で号館へ寄る
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/readme/demo-favorite.gif" width="200" alt="お気に入りのデモ。7号館と23号館に★を付けると、建物一覧のいちばん上に出る"><br>
       <b>お気に入り</b><br>
       ★を付けた場所が<br>建物一覧のいちばん上に
     </td>
-    <td align="center" width="33%">
-      <img src="assets/readme/demo-custom.gif" width="240" alt="表示の変更のデモ"><br>
+    <td align="center" width="25%">
+      <img src="assets/readme/demo-custom.gif" width="200" alt="表示の変更のデモ。名前の色を変え、暗い表示にし、41号館を「夢考房」に付け替える"><br>
       <b>表示の変更</b><br>
       名前の色・暗い表示・<br>建物の呼び方の付け替え
     </td>
   </tr>
 </table>
 
-<sub>どれも実際のアプリを録画したものです。右上のメールアドレスの札（ログインのあった版の表示）は、覆ってあります。</sub>
+<sub>どれも今の公開版の画面を、操作ごとに撮ってつないだものです。</sub>
 
 ## できること
 
