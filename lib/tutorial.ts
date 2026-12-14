@@ -20,7 +20,7 @@ export const TUTORIAL_KEY = "kitmap.tutorial.seen.v1";
  * 紹介サイト（CM つき）。チュートリアルの最後の1枚から、別のタブで開く。
  * 置き場は Cloudflare Pages（中身は GitHub の hina17ta17/KIT-map-Promotion）。
  */
-export const PROMO_URL = "https://kit-map-senden.pages.dev/";
+export const PROMO_URL = "https://kit-map-promotion.pages.dev/";
 
 /** 説明の横に出す、ボタンの見本の種類 */
 export type TutorialIcon = "lang" | "search" | "star" | "tune" | "route" | "compass" | "home" | "help" | "promo";

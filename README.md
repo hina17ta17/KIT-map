@@ -19,8 +19,8 @@
 
 <p align="center">
   <a href="https://kit-map.vercel.app/"><b>アプリを開く</b></a> ・
-  <a href="https://kit-map-senden.pages.dev/"><b>紹介サイト</b></a> ・
-  <a href="https://kit-map-senden.pages.dev/#cm"><b>60秒のCM</b></a>
+  <a href="https://kit-map-promotion.pages.dev/"><b>紹介サイト</b></a> ・
+  <a href="https://kit-map-promotion.pages.dev/#cm"><b>60秒のCM</b></a>
 </p>
 
 ---
@@ -117,12 +117,12 @@
 ## 紹介サイトとCM
 
 <p align="center">
-  <a href="https://kit-map-senden.pages.dev/">
+  <a href="https://kit-map-promotion.pages.dev/">
     <img src="assets/readme/promo-site-2026-12.jpg" width="640" alt="KIT map の紹介サイト。温かい白の方眼の地に、紺と金の「KIT map」の文字とマスコットのピン。右にスマートフォンで開いた道案内の画面と「自習室は7号館の1階！」の吹き出し、下に60秒のCM">
   </a>
 </p>
 
-**https://kit-map-senden.pages.dev/**
+**https://kit-map-promotion.pages.dev/**
 
 作ったものを 60 秒にまとめた CM を置いてあります。
 押した人にだけ流れます（開いただけでは動画を読み込みません）。
@@ -138,27 +138,27 @@ CM のはじまりでは K・I・T・map が一文字ずつ落ちてきます。
 <table>
   <tr>
     <td align="center" width="50%">
-      <a href="https://kit-map-senden.pages.dev/cm15/guide.mp4"><img src="assets/readme/cm15-guide.gif" width="100%" alt="15秒のCM、できること1の道案内。左にスマホの録画、右に「行き先を入れて［案内をはじめる］」などの説明"></a><br>
+      <a href="https://kit-map-promotion.pages.dev/cm15/guide.mp4"><img src="assets/readme/cm15-guide.gif" width="100%" alt="15秒のCM、できること1の道案内。左にスマホの録画、右に「行き先を入れて［案内をはじめる］」などの説明"></a><br>
       <b>1 道案内</b><br>行き先を入れるだけ。歩いて何分・何階まで
     </td>
     <td align="center" width="50%">
-      <a href="https://kit-map-senden.pages.dev/cm15/facility.mp4"><img src="assets/readme/cm15-facility.gif" width="100%" alt="15秒のCM、できること2の施設をさがす。「じしゅ」と入れて自習室を選び、7号館へズームする録画"></a><br>
+      <a href="https://kit-map-promotion.pages.dev/cm15/facility.mp4"><img src="assets/readme/cm15-facility.gif" width="100%" alt="15秒のCM、できること2の施設をさがす。「じしゅ」と入れて自習室を選び、7号館へズームする録画"></a><br>
       <b>2 施設をさがす</b><br>「自習室」→ 7号館へひとっとび
     </td>
   </tr>
   <tr>
     <td align="center">
-      <a href="https://kit-map-senden.pages.dev/cm15/favorite.mp4"><img src="assets/readme/cm15-favorite.gif" width="100%" alt="15秒のCM、できること3のお気に入り。★を付けた建物が一覧のいちばん上に出る録画"></a><br>
+      <a href="https://kit-map-promotion.pages.dev/cm15/favorite.mp4"><img src="assets/readme/cm15-favorite.gif" width="100%" alt="15秒のCM、できること3のお気に入り。★を付けた建物が一覧のいちばん上に出る録画"></a><br>
       <b>3 お気に入り</b><br>★ をつけると、一覧のいちばん上に
     </td>
     <td align="center">
-      <a href="https://kit-map-senden.pages.dev/cm15/custom.mp4"><img src="assets/readme/cm15-custom.gif" width="100%" alt="15秒のCM、できること4の自分の呼び方に。41号館を夢考房に付け替え、暗い表示にする録画"></a><br>
+      <a href="https://kit-map-promotion.pages.dev/cm15/custom.mp4"><img src="assets/readme/cm15-custom.gif" width="100%" alt="15秒のCM、できること4の自分の呼び方に。41号館を夢考房に付け替え、暗い表示にする録画"></a><br>
       <b>4 自分の呼び方に</b><br>41号館 →「夢考房」、暗い表示も
     </td>
   </tr>
   <tr>
     <td align="center">
-      <a href="https://kit-map-senden.pages.dev/cm15/more.mp4"><img src="assets/readme/cm15-more.gif" width="100%" alt="15秒のCM、できること5の日本語・使い方。日本語とEnglishの切り替えと、右上の「？」の使い方の説明"></a><br>
+      <a href="https://kit-map-promotion.pages.dev/cm15/more.mp4"><img src="assets/readme/cm15-more.gif" width="100%" alt="15秒のCM、できること5の日本語・使い方。日本語とEnglishの切り替えと、右上の「？」の使い方の説明"></a><br>
       <b>5 日本語・使い方</b><br>English に切り替え。使い方は「？」から
     </td>
     <td align="center">
@@ -406,7 +406,7 @@ DEV_ALLOWED_ORIGINS=…                  # 開発中にスマホから開くと�
 ## もう一度、置いておきます
 
 - アプリ … **https://kit-map.vercel.app/**
-- 紹介サイトと CM … **https://kit-map-senden.pages.dev/**
+- 紹介サイトと CM … **https://kit-map-promotion.pages.dev/**
 
 ## 使ってよい条件
 
