@@ -136,6 +136,8 @@ export const EN: Record<string, string> = {
   "この接続では現在地を使えません": "Location needs a secure connection",
   "屋内では取得しにくくなります。窓際か屋外でお試しください":
     "Hard to get indoors. Try near a window or outside.",
+  "向きがずれているかもしれません。スマホを8の字に回すと直ります":
+    "The direction may be off. Move your phone in a figure 8 to fix it.",
 
   /* 描く土台が落ちたとき */
   "地図を読み込み直しています": "Reloading the map",

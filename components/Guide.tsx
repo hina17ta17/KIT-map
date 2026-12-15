@@ -1213,11 +1213,22 @@ export default function Guide() {
      * 両方の合図が届く端末では、地球を基準にした（absolute）ほうだけを使う。
      */
     let gotAbsolute = false;
+    /**
+     * 画面の向き（0・90・180・270）。横にしているときは、そのぶん向きを足す。
+     * 足さないと、横向きのときに扇が90度ずれる。
+     */
+    const screenDeg = () => {
+      const a = screen.orientation?.angle ?? (window as { orientation?: number }).orientation ?? 0;
+      return Number.isFinite(a) ? normDeg(a) : 0;
+    };
     const onOrient = (ev: DeviceOrientationEvent) => {
       const now = Date.now();
+      // 傾きは、ジャイロの回転を水平の回転に直すのに使う（どちらの合図でもよい）
+      locator.feedTilt(ev.beta, ev.gamma);
       const e = ev as DeviceOrientationEvent & { webkitCompassHeading?: number; webkitCompassAccuracy?: number };
       if (e.webkitCompassHeading != null && Number.isFinite(e.webkitCompassHeading)) {
-        locator.feedCompass(e.webkitCompassHeading, e.webkitCompassAccuracy ?? null, now);
+        // iPhone の値は端末の上の辺の向き。横にしていれば画面の向きぶん足す（実機で要確認）
+        locator.feedCompass(normDeg(e.webkitCompassHeading + screenDeg()), e.webkitCompassAccuracy ?? null, now);
         return;
       }
       const absolute = ev.type === "deviceorientationabsolute" || ev.absolute;
@@ -1225,7 +1236,7 @@ export default function Guide() {
       if (ev.type === "deviceorientationabsolute") gotAbsolute = true;
       else if (gotAbsolute) return;
       if (ev.alpha == null || ev.beta == null || ev.gamma == null) return;
-      const h = headingFromEuler(ev.alpha, ev.beta, ev.gamma);
+      const h = headingFromEuler(ev.alpha, ev.beta, ev.gamma, screenDeg());
       if (h != null) locator.feedCompass(normDeg(h + DECLINATION_DEG), null, now);
     };
 
@@ -1234,9 +1245,13 @@ export default function Guide() {
      * 届かない端末では、GPS だけで動く。
      */
     const onMotion = (ev: DeviceMotionEvent) => {
+      const now = Date.now();
+      // 回転の速さ（ジャイロ）。速く回したときに、向きを遅れなく回すのに使う
+      const r = ev.rotationRate;
+      if (r) locator.feedGyro(r.alpha, r.beta, r.gamma, now);
       const a = ev.accelerationIncludingGravity;
       if (!a || a.x == null || a.y == null || a.z == null) return;
-      locator.feedMotion(a.x, a.y, a.z, Date.now());
+      locator.feedMotion(a.x, a.y, a.z, now);
     };
 
     const attach = () => {
@@ -1311,6 +1326,23 @@ export default function Guide() {
     // 次に押したときは、また現在地へ寄せてよい
     centeredRef.current = false;
   }, [locator]);
+
+  /**
+   * 方位磁針が狂っていそうか。狂っていそうなら「8の字に回す」を小さく出す。
+   *
+   * 向きは毎秒何十回も変わるので、画面全体を組み直さないよう、
+   * 1秒に1回だけ見て、変わったときだけ状態を変える。×で閉じたら、もう出さない。
+   */
+  const [compassBad, setCompassBad] = useState(false);
+  const [compassHintOff, setCompassHintOff] = useState(false);
+  useEffect(() => {
+    if (geoState !== "on" && geoState !== "rough") {
+      setCompassBad(false);
+      return;
+    }
+    const id = window.setInterval(() => setCompassBad(locator.compassTrouble()), 1000);
+    return () => window.clearInterval(id);
+  }, [geoState, locator]);
 
   const startWatch = useCallback(() => {
     // すでに出ているなら、もう一度押したら消す
@@ -2786,6 +2818,23 @@ export default function Guide() {
               </button>
             </div>
           )}
+
+        {/* 方位磁針が狂っていそうなとき。鉄骨や机の近くで起きる。8の字に回すと直る */}
+        {compassBad && !compassHintOff && (geoState === "on" || geoState === "rough") && (
+          <div className="flex max-w-[15rem] items-start gap-1.5 rounded-2xl bg-white py-1.5 pl-3 pr-1.5 text-[11px] font-medium leading-snug text-slate-600 shadow-sm">
+            <div className="min-w-0 flex-1">
+              {T("向きがずれているかもしれません。スマホを8の字に回すと直ります")}
+            </div>
+            <button
+              onClick={() => setCompassHintOff(true)}
+              aria-label={T("閉じる")}
+              title={T("閉じる")}
+              className="-mt-0.5 shrink-0 rounded-full px-1.5 py-0.5 text-[13px] font-bold leading-none text-slate-400 hover:bg-slate-100 hover:text-slate-700 active:scale-90"
+            >
+              ×
+            </button>
+          </div>
+        )}
       </div>
 
       {/*

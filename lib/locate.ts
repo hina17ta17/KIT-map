@@ -16,13 +16,22 @@
  *   ・揺れていない（止まっている）と分かるときは、GPS の揺れをほとんど受け取らない。
  *   ・ありえない飛び（屋内やビルの谷間の外れ値）は、続かないかぎり捨てる。
  *
- * ■ 向き：方位磁針
+ * ■ 向き：方位磁針 ＋ 回転の速さ（ジャイロ）
+ *   ・方位磁針は向きそのものが分かるが、細かく震え、ならすと遅れる。
+ *     ジャイロは「いま何度/秒で回っているか」を遅れなく出すが、足していくと少しずつずれる。
+ *     そこで、短い時間はジャイロで回し、長い目では方位磁針へゆっくり引き戻す（相補フィルタ）。
+ *     速く回してもすぐついてきて、止めればぴたりと止まる。
+ *   ・止まっているときは方位磁針をもっと長く平均して、扇を揺らさない。
+ *   ・ジャイロでは回っていないのに方位磁針だけが大きく動いたら、磁石の狂い（鉄・机の近く）と
+ *     みなして、しばらく方位磁針を信じない。狂いが続くときは画面で「8の字に回す」を案内する。
+ *   ・描くときは、回っている速さぶんだけ少し先回りする（センサーから画面までの遅れを消す）。
+ *   ・画面を横にしているときは、そのぶん向きを足す（横向きで90度ずれないように）。
  *   ・アンドロイドは3方向の傾き（alpha・beta・gamma）から計算する。
  *     スマホを平らに持っても、立てて持っても、前を向いた方角が出る。
  *     前は alpha だけを見ていたので、立てて持つと大きくずれた。
  *   ・アンドロイドの方位磁針は「磁石の北」が基準。金沢では地図の北より
  *     約8度西にずれているので、そのぶん直す。iPhone はそのまま使う。
- *   ・細かい震えは、時間に合わせてならす（速く回したときは素直についてくる）。
+ *   ・ジャイロが無い端末では、前と同じく方位磁針を時間に合わせてならす。
  *   ・方位磁針が使えないときは、GPS の進む向き → 動いてきた向きの順で代わりに使う。
  *     どれも無くなっても、最後に分かった向きを出し続ける。
  */
@@ -91,9 +100,17 @@ export function moveBy(p: Position, deg: number, m: number): Position {
  * どちらの持ち方でも、画面を見ている人の前の方角になる。
  * alpha だけを使うと、立てて持ったときに大きくずれる。
  *
+ * 画面を横にしているときは、画面の上（screenDeg 回したぶん）を「上の辺」として扱う。
+ * screenDeg は screen.orientation.angle（0・90・180・270）。
+ *
  * 返すのは「磁石の北」からの角度（度・時計回り）。分からなければ null。
  */
-export function headingFromEuler(alpha: number, beta: number, gamma: number): number | null {
+export function headingFromEuler(
+  alpha: number,
+  beta: number,
+  gamma: number,
+  screenDeg = 0,
+): number | null {
   const a = alpha * RAD;
   const b = beta * RAD;
   const g = gamma * RAD;
@@ -101,13 +118,18 @@ export function headingFromEuler(alpha: number, beta: number, gamma: number): nu
   const cB = Math.cos(b), sB = Math.sin(b);
   const cG = Math.cos(g), sG = Math.sin(g);
   // 端末の向きを、東・北・上の向きに直す表（DeviceOrientation の決まりの回転）
+  const m11 = cA * cG - sA * sB * sG; // 右の辺 → 東
+  const m21 = cG * sA + cA * sB * sG; // 右の辺 → 北
   const m12 = -cB * sA; // 上の辺 → 東
   const m22 = cA * cB; // 上の辺 → 北
   const m13 = cG * sA * sB + cA * sG; // 画面の表 → 東
   const m23 = sA * sG - cA * cG * sB; // 画面の表 → 北
-  // 上の辺 ＋ 背面（画面の表の反対）
-  const east = m12 - m13;
-  const north = m22 - m23;
+  // 画面の上。縦なら上の辺、左へ倒して横にしたら（90）右の辺
+  const sc = Math.cos(screenDeg * RAD);
+  const ss = Math.sin(screenDeg * RAD);
+  // 画面の上 ＋ 背面（画面の表の反対）
+  const east = sc * m12 + ss * m11 - m13;
+  const north = sc * m22 + ss * m21 - m23;
   if (Math.hypot(east, north) < 0.2) return null;
   return normDeg(Math.atan2(east, north) / RAD);
 }
@@ -180,6 +202,26 @@ export type Estimate = {
 
 /** 方位磁針の値が、これより古ければ使わない（ミリ秒） */
 const COMPASS_FRESH = 1500;
+/** ジャイロの値が、これより古ければ「ジャイロ無し」として扱う（ミリ秒） */
+const GYRO_FRESH = 400;
+/**
+ * ジャイロがあるとき、方位磁針へ引き戻す速さ（秒）。
+ * 速く回したときの追従はジャイロがするので、引き戻しはゆっくりでよい。
+ * ゆっくりなほど方位磁針の震えが平均されて消える。
+ */
+const PULL_TAU = 0.8;
+/** 止まっているときの引き戻し（秒）。もっと長く平均して、扇を揺らさない */
+const PULL_TAU_STILL = 2.5;
+/** 方位磁針を疑っているあいだの引き戻し（秒）。ほとんど引っぱられない */
+const PULL_TAU_DOUBT = 30;
+/** ジャイロの見込みと方位磁針がこれ以上食い違ったら、磁石の狂いを疑う（度） */
+const DOUBT_DEG = 25;
+/** 食い違いがこれだけ続いたら、ジャイロのほうがずれたとみなして方位磁針へ戻る（ミリ秒） */
+const DOUBT_GIVE_UP = 4000;
+/** 描くときの先回り（秒）。センサーから画面に出るまでの遅れぶん */
+const LEAD_S = 0.05;
+/** 回っていないとみなす速さ（度/秒） */
+const STILL_RATE = 3;
 /** GPS の進む向きを使ってよい時間（ミリ秒） */
 const COURSE_FRESH = 5000;
 
@@ -194,9 +236,44 @@ export class Locator {
   private steps = new StepDetector();
   private motionSeen = false;
 
+  /** いまの向きの見込み（度）。方位磁針とジャイロを合わせたもの */
   private compass: number | null = null;
   private compassAt = -Infinity;
   private compassAcc: number | null = null;
+  /** 端末の傾き（度）。ジャイロの回転を「水平にどれだけ回ったか」に直すのに使う */
+  private tiltBeta = 0;
+  private tiltGamma = 0;
+  /** 水平に回っている速さ（度/秒・時計回りが正） */
+  private gyroRate = 0;
+  private gyroAt = -Infinity;
+  /** ジャイロが当てにならないと分かった（何度学び直しても合わない端末） */
+  private gyroOff = false;
+  private gyroGiveUps = 0;
+  /**
+   * ジャイロの軸の並びと向き（学んだもの）。まだ分からなければ -1。
+   * 0・1 は決まり（alpha が z 軸）の並びで符号が逆・同じ、2・3 はクロームの並び（alpha が x 軸）。
+   */
+  private gyroMap = -1;
+  /** 並びを学ぶための足し合わせ。候補ごとに、窓の中で回ったと見込む角度 */
+  private calSum = [0, 0, 0, 0];
+  private calCompass = 0;
+  private calStart = -Infinity;
+  private calPrev: number | null = null;
+  private calVotes: number[] = [];
+  private gyroLastAt = -Infinity;
+  /**
+   * 最後に届いた方位磁針の値と、そこへ寄せる速さ（秒）。
+   * 端末を止めると、ブラウザは値が変わらないので合図を送ってこない。
+   * 届いた値へ寄せきる前に合図が止まると、扇が途中で止まったままになる
+   * （ヘッドレスのクロームで、回して止めたあと 20度ずれたまま残った）。
+   * そこで、合図が来なくても時間に合わせて寄せ続ける。
+   */
+  private compassTarget: number | null = null;
+  private compassTau = 0.12;
+  /** 方位磁針を疑い始めた時刻。疑っていなければ null */
+  private doubtSince: number | null = null;
+  /** 最後に「しばらく疑い続けた」時刻（8の字の案内に使う） */
+  private troubleAt = -Infinity;
   private course: number | null = null;
   private courseAt = -Infinity;
   private trail: { pos: Position; t: number }[] = [];
@@ -315,24 +392,167 @@ export class Locator {
   }
 
   /**
+   * 端末の傾きを入れる（DeviceOrientation の beta・gamma）。
+   * ジャイロの回転を水平の回転に直すために使う。iPhone でもアンドロイドでも届く。
+   */
+  feedTilt(beta: number | null, gamma: number | null) {
+    if (beta == null || gamma == null || !Number.isFinite(beta) || !Number.isFinite(gamma)) return;
+    this.tiltBeta = beta;
+    this.tiltGamma = gamma;
+  }
+
+  /**
+   * ジャイロ（DeviceMotion の rotationRate。度/秒）を入れる。
+   *
+   * 端末の3つの軸まわりの回転を、いまの傾きから求めた「上」の向きに映すと、
+   * 水平にどれだけ回ったかが出る。平らでも、立てて持っても、斜めでも同じ。
+   * その分だけ、いまの向きを回す。
+   *
+   * ■ 軸の並びは端末に学ばせる
+   *   rotationRate の alpha・beta・gamma がどの軸かは、ブラウザで違う。
+   *   決まりでは alpha が画面に垂直な z 軸だが、クロームは alpha が x 軸・gamma が z 軸で届く
+   *   （2026-12-15 にヘッドレスのクロームで確かめた）。iPhone は決まりどおりと言われるが未確認。
+   *   決め打ちすると、合わない端末で向きが逆に回ったり止まったりする。
+   *   そこで、はじめの何回かの「向きを変えた動き」で、4つの候補（2つの並び × 符号）の
+   *   どれが方位磁針の動きと合うかを見て、はっきり合ったものだけを使う。
+   *   決まるまでは、ジャイロを使わない（前と同じ動き）。
+   */
+  feedGyro(rAlpha: number | null, rBeta: number | null, rGamma: number | null, t: number) {
+    if (this.gyroOff) return;
+    if (rAlpha == null || rBeta == null || rGamma == null) return;
+    if (!Number.isFinite(rAlpha) || !Number.isFinite(rBeta) || !Number.isFinite(rGamma)) return;
+    const b = this.tiltBeta * RAD;
+    const g = this.tiltGamma * RAD;
+    // 端末から見た「上」の向き（地面と垂直）。DeviceOrientation の回転の3行目
+    const ux = -Math.cos(b) * Math.sin(g);
+    const uy = Math.sin(b);
+    const uz = Math.cos(b) * Math.cos(g);
+    // 上の向きまわりの回転（反時計回りが正）。決まりの並び と クロームの並び
+    const spec = rBeta * ux + rGamma * uy + rAlpha * uz;
+    const chrome = rAlpha * ux + rBeta * uy + rGamma * uz;
+    // 向きは時計回りが正なので、反時計回りの回転は引く
+    const cands = [-spec, spec, -chrome, chrome];
+
+    const gap = (t - this.gyroLastAt) / 1000;
+    const dt = gap > 0 && gap < 0.25 ? gap : 0;
+    this.gyroLastAt = t;
+    for (let i = 0; i < 4; i++) this.calSum[i] += cands[i] * dt;
+
+    if (this.gyroMap < 0) return;
+    const rate = cands[this.gyroMap];
+    this.gyroRate = rate;
+    this.gyroAt = t;
+    if (this.compass != null && dt > 0 && t - this.compassAt < COMPASS_FRESH) {
+      this.compass = normDeg(this.compass + rate * dt);
+      this.emit();
+    }
+  }
+
+  /**
+   * 方位磁針の生の値で、ジャイロの並びを学ぶ。
+   * 1.5秒以内に 30度以上向きを変えたら、その間に各候補が見込んだ角度と比べる。
+   * いちばん合う候補の差が回った角度の 1/4 未満で、次の候補が 6割より外れていれば一票。
+   * 同じ候補に二票入ったら決める。
+   */
+  private learnGyro(raw: number, t: number) {
+    if (this.calPrev == null || t - this.calStart > 1500) {
+      this.calPrev = raw;
+      this.calCompass = 0;
+      this.calStart = t;
+      this.calSum = [0, 0, 0, 0];
+      return;
+    }
+    this.calCompass += angleDelta(this.calPrev, raw);
+    this.calPrev = raw;
+    const turned = this.calCompass;
+    if (Math.abs(turned) < 30) return;
+    const errs = this.calSum.map((v, i) => ({ i, e: Math.abs(v - turned) })).sort((x, y) => x.e - y.e);
+    if (errs[0].e < Math.abs(turned) * 0.25 && errs[1].e > Math.abs(turned) * 0.6) {
+      this.calVotes.push(errs[0].i);
+      const n = this.calVotes.filter((v) => v === errs[0].i).length;
+      if (n >= 2) this.gyroMap = errs[0].i;
+    }
+    // 次の窓へ
+    this.calStart = -Infinity;
+  }
+
+  /** ジャイロがいま使えるか */
+  private gyroFresh(t: number): boolean {
+    return !this.gyroOff && t - this.gyroAt < GYRO_FRESH;
+  }
+
+  /** 端末が回っていないか（ジャイロが無ければ、歩数の「止まっている」で見る） */
+  private notTurning(t: number): boolean {
+    if (this.gyroFresh(t)) return Math.abs(this.gyroRate) < STILL_RATE;
+    return this.isStill();
+  }
+
+  /**
    * 方位磁針の値を入れる。
    * @param deg 地図の北からの角度（度）。磁石の北のときは呼ぶ側で直しておく
-   * @param accDeg 方位磁針の誤差（度）。分からなければ null
+   * @param accDeg 方位磁針の誤差（度）。分からなければ null。iPhone は -1 で「直しが要る」
    */
   feedCompass(deg: number, accDeg: number | null, t: number) {
     if (!Number.isFinite(deg)) return;
     const dt = Math.min(0.5, Math.max(0, (t - this.compassAt) / 1000));
+    if (this.gyroMap < 0 && !this.gyroOff) this.learnGyro(normDeg(deg), t);
+    const badAcc = accDeg != null && Number.isFinite(accDeg) && (accDeg < 0 || accDeg > 45);
+    if (badAcc) this.troubleAt = t;
+
     if (this.compass == null || dt >= 0.5) {
+      // はじめて、または久しぶり。そのまま使う
       this.compass = normDeg(deg);
+      this.doubtSince = null;
+    } else if (this.gyroFresh(t)) {
+      // ジャイロで回しているので、方位磁針へはゆっくり引き戻すだけ
+      const e = angleDelta(this.compass, deg);
+      let tau = this.notTurning(t) ? PULL_TAU_STILL : PULL_TAU;
+      if (accDeg != null && accDeg > 30) tau *= 2;
+      if (Math.abs(e) > DOUBT_DEG) {
+        // ジャイロでは回っていないのに、方位磁針だけが大きく違う → 磁石の狂いを疑う
+        this.doubtSince ??= t;
+        if (t - this.doubtSince > 1500) this.troubleAt = t;
+        if (t - this.doubtSince > DOUBT_GIVE_UP) {
+          // 長く食い違い続けるなら、こちら（ジャイロ）がずれた。方位磁針へ移る
+          this.compass = normDeg(deg);
+          this.doubtSince = null;
+          // 学んだ並びが違っていたのかもしれない。学び直す。
+          // 何度学び直しても合わない端末は、ジャイロを使うのをやめる
+          this.gyroMap = -1;
+          this.gyroAt = -Infinity;
+          this.calVotes = [];
+          this.calStart = -Infinity;
+          if (++this.gyroGiveUps >= 3) this.gyroOff = true;
+          tau = 0;
+        } else {
+          tau = PULL_TAU_DOUBT;
+        }
+      } else {
+        this.doubtSince = null;
+      }
+      if (tau > 0) this.compass = easeAngle(this.compass, deg, 1 - Math.exp(-dt / tau));
+      this.compassTau = tau > 0 ? tau : PULL_TAU;
     } else {
-      // 細かい震えはならす。大きく回したときは速くついていく
-      const big = Math.abs(angleDelta(this.compass, deg)) > 25;
-      const tau = big ? 0.05 : 0.12;
+      // ジャイロが無い端末。細かい震えはならし、大きく回したときは速くついていく。
+      // 止まっているときの小さな揺れ（8度まで）は、もっと長くならして揺らさない。
+      // その場で端末を回したとき（8度を超える）は、止まっていても素直についていく
+      const d = Math.abs(angleDelta(this.compass, deg));
+      const tau = d > 25 ? 0.05 : d > 8 ? 0.12 : this.isStill() ? 0.4 : 0.12;
       this.compass = easeAngle(this.compass, deg, 1 - Math.exp(-dt / tau));
+      this.compassTau = tau;
     }
+    this.compassTarget = normDeg(deg);
     this.compassAt = t;
     this.compassAcc = accDeg != null && Number.isFinite(accDeg) && accDeg >= 0 ? accDeg : null;
     this.emit();
+  }
+
+  /**
+   * 方位磁針が狂っていそうか（20秒以内に、しばらく食い違った・端末が誤差大と言った）。
+   * 画面で「スマホを8の字に回すと直ります」と出すのに使う。
+   */
+  compassTrouble(t: number = Date.now()): boolean {
+    return t - this.troubleAt < 20_000;
   }
 
   /** いまの位置。まだ無ければ null */
@@ -347,7 +567,18 @@ export class Locator {
    */
   heading(t: number = Date.now()): number | null {
     let h: number | null = null;
-    if (this.compass != null && t - this.compassAt < COMPASS_FRESH) h = this.compass;
+    if (this.compass != null && t - this.compassAt < COMPASS_FRESH) {
+      h = this.compass;
+      if (this.compassTarget != null) {
+        // 次の合図が来なくても、最後の値へ寄せ続ける（ジャイロがあるときは、ゆっくりの引き戻し）
+        const since = Math.max(0, (t - this.compassAt) / 1000);
+        h = easeAngle(h, this.compassTarget, 1 - Math.exp(-since / this.compassTau));
+      }
+      if (this.gyroFresh(t)) {
+        // 回っている最中は、画面に出るまでの遅れぶん先回りする（大きくは回さない）
+        h = normDeg(h + Math.max(-8, Math.min(8, this.gyroRate * LEAD_S)));
+      }
+    }
     else if (this.course != null && t - this.courseAt < COURSE_FRESH) h = this.course;
     else if (this.moveDir != null) h = this.moveDir;
     if (h != null) this.last = h;
@@ -360,6 +591,8 @@ export class Locator {
    */
   headingSpread(t: number = Date.now()): number {
     if (this.compass != null && t - this.compassAt < COMPASS_FRESH) {
+      // 方位磁針を疑っているとき・狂っていそうなときは広く出す
+      if (this.doubtSince != null || this.compassTrouble(t)) return 50;
       return Math.min(60, Math.max(18, this.compassAcc ?? 24));
     }
     return 40;

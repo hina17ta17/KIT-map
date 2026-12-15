@@ -26,8 +26,12 @@ import { easeAngle, angleDelta, meters, type Locator } from "@/lib/locate";
 const ACC_TRUST = 20;
 /** 点が次の位置へすべる速さ（秒）。小さいほど速く追いつく */
 const POS_TAU = 0.35;
-/** 扇が向きへ回る速さ（秒） */
-const HEAD_TAU = 0.07;
+/**
+ * 扇が向きへ回る速さ（秒）。
+ * 向きのならしと先回りは lib/locate.ts でしているので、ここは届いた値の間を埋めるだけ。
+ * 大きいと、速く回したときに扇が遅れてついてくる（前は 0.07）。
+ */
+const HEAD_TAU = 0.025;
 /** これより離れたら、すべらせずに飛ぶ（メートル） */
 const JUMP_M = 40;
 
@@ -52,6 +56,8 @@ function LiveMarkerInner({ map, locator, hidden }: { map: MlMap | null; locator:
     let lastT = 0;
     let shown: Position | null = null;
     let shownH: number | null = null;
+    /** 前のコマで受け取った向き。向きそのものがまだ動いているかを見る */
+    let prevH: number | null = null;
     let spreadNow = -1;
 
     const hide = () => {
@@ -110,7 +116,10 @@ function LiveMarkerInner({ map, locator, hidden }: { map: MlMap | null; locator:
       // まだ追いついていなければ、次のコマも動かす
       const posLeft = meters(shown, est.pos);
       const headLeft = h == null || shownH == null ? 0 : Math.abs(angleDelta(shownH, h));
-      if (posLeft > 0.05 || headLeft > 0.3) raf = requestAnimationFrame(frame);
+      // 向きは合図が来なくても、寄せきるまで少しずつ動く（lib/locate.ts）。動いているうちは描き続ける
+      const headMoving = h != null && prevH != null && Math.abs(angleDelta(prevH, h)) > 0.02;
+      prevH = h;
+      if (posLeft > 0.05 || headLeft > 0.3 || headMoving) raf = requestAnimationFrame(frame);
     };
 
     const kick = () => {
