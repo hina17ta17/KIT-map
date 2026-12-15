@@ -184,9 +184,9 @@ describe("本物の地図データで", () => {
   const g = buildGraph(data);
   const ids = [...g.pos.keys()];
 
-  it("README に書いた数（歩ける点 5,175・つながり 5,448）と同じ", () => {
-    expect(data.checkpoints.features).toHaveLength(5175);
-    expect(data.links).toHaveLength(5448);
+  it("README に書いた数（歩ける点 5,169・つながり 5,442）と同じ", () => {
+    expect(data.checkpoints.features).toHaveLength(5169);
+    expect(data.links).toHaveLength(5442);
   });
 
   it("すべての点が、つながりだけでひと続きになっている", () => {
