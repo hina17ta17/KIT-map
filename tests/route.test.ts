@@ -7,7 +7,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { AppData } from "@/lib/appdata";
-import { buildGraph, findBestPath, findPath, nearestNode, type Graph } from "@/lib/route";
+import { metersBetween } from "@/lib/geo";
+import { buildGraph, findBestPath, nearestNode, type Graph } from "@/lib/route";
 
 /* ---------------------------------------------------------------- 小さな網 */
 
@@ -59,6 +60,65 @@ function lengthOf(g: Graph, path: string[]): number {
     m += e.meters;
   }
   return m;
+}
+
+/**
+ * 答え合わせ用の素直な探し方（A*）。
+ *
+ * 道案内を作り始めたとき（2026-08-02）に画面で使っていたもの。
+ * いまの画面は findBestPath（二分ヒープのダイクストラ）だけを使うので、
+ * 本体からは外し、同じ距離を出すかを確かめる相手としてここに置く。
+ */
+function findPath(graph: Graph, from: string, to: string): string[] | null {
+  if (from === to) return [from];
+  const goal = graph.pos.get(to);
+  if (!goal || !graph.pos.has(from)) return null;
+
+  const h = (id: string) => {
+    const p = graph.pos.get(id);
+    return p ? metersBetween(p, goal) : 0;
+  };
+
+  const g = new Map<string, number>([[from, 0]]);
+  const prev = new Map<string, string>();
+  const done = new Set<string>();
+  // 節点数が少ないので、優先度付きキューは使わず毎回いちばん小さいものを探す
+  const open = new Map<string, number>([[from, h(from)]]);
+
+  while (open.size) {
+    let cur = "";
+    let curF = Infinity;
+    for (const [id, f] of open) {
+      if (f < curF) {
+        curF = f;
+        cur = id;
+      }
+    }
+    if (cur === to) break;
+    open.delete(cur);
+    done.add(cur);
+
+    for (const e of graph.adj.get(cur) ?? []) {
+      if (done.has(e.to)) continue;
+      const ng = (g.get(cur) ?? Infinity) + e.cost;
+      if (ng < (g.get(e.to) ?? Infinity)) {
+        g.set(e.to, ng);
+        prev.set(e.to, cur);
+        open.set(e.to, ng + h(e.to));
+      }
+    }
+  }
+
+  if (!g.has(to)) return null;
+  const path: string[] = [to];
+  let cur = to;
+  while (cur !== from) {
+    const p = prev.get(cur);
+    if (!p) return null;
+    path.unshift(p);
+    cur = p;
+  }
+  return path;
 }
 
 describe("小さな網で", () => {
