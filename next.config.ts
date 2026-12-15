@@ -68,7 +68,11 @@ const nextConfig: NextConfig = {
    *   左右されないようにするため。置き場所を片づけて直すこともできるが、
    *   また誰かが npm を別の場所で動かせば同じことが起きる。
    */
-  outputFileTracingRoot: __dirname,
+  //
+  // __dirname が無いときは、いま動かしているフォルダ（npm run dev を打った所）を使う。
+  // 組み立ての部品（@next/swc）が読めないと、この設定ファイルが別の形で読まれ、
+  // __dirname が無いと言って起動ごと止まっていた（2026-12-15）。
+  outputFileTracingRoot: typeof __dirname === "string" ? __dirname : process.cwd(),
 
   /*
    * 作図ツール（/edit）は手元でだけ動かす。
