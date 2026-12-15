@@ -6,6 +6,8 @@
  * ■ 何ができるか
  *   ・開いた時点で、すべての施設をあいうえお順に並べて見せる（探さなくても選べる）
  *   ・上の欄に入れると、名前・よみ・号館・階で絞り込む（並びはあいうえお順のまま）
+ *   ・英語に切り替えているときは、施設と号館の名前を英語で出し、ABC 順に並べる。
+ *     英語の名前でも日本語の名前でも探せる
  *   ・施設の横の［ズーム］を押すと、画面を閉じて、その号館まで地図が寄る
  *
  * ■ どこの情報か
@@ -24,10 +26,12 @@ import {
   buildingLabel,
   floorJa,
   kanaRow,
+  letterRow,
   searchFacilities,
   type Facility,
   type Renames,
 } from "@/lib/facilities";
+import { floorLabelIn, placeName, type Lang } from "@/lib/i18n";
 
 type Props = {
   /** 画面の文言を訳す（地図の画面と同じもの） */
@@ -40,11 +44,16 @@ type Props = {
    * 号館を付け替えていれば、その名前で出し、その名前でも元の名前でも探せる。
    */
   names?: Renames;
+  /** いまの言葉。英語なら施設と号館の名前を英語で出し、英語でも探せるようにする */
+  lang?: Lang;
 };
 
-export default function FacilityPanel({ T, onClose, onZoom, names = {} }: Props) {
+export default function FacilityPanel({ T, onClose, onZoom, names = {}, lang = "ja" }: Props) {
   const [q, setQ] = useState("");
-  const hits = useMemo(() => searchFacilities(q, FACILITIES, names), [q, names]);
+  const hits = useMemo(
+    () => searchFacilities(q, FACILITIES, names, lang === "en" ? (s) => placeName("en", s) : undefined),
+    [q, names, lang],
+  );
   const near = hits.filter((f) => f.campus === "ogigaoka");
   const far = hits.filter((f) => f.campus === "yatsukaho");
 
@@ -100,14 +109,14 @@ export default function FacilityPanel({ T, onClose, onZoom, names = {} }: Props)
             <p className="px-2 py-6 text-center text-sm text-slate-500">{T("見つかりません")}</p>
           )}
 
-          <Rows list={near} T={T} onZoom={onZoom} names={names} />
+          <Rows list={near} T={T} onZoom={onZoom} names={names} lang={lang} />
 
           {far.length > 0 && (
             <>
               <div className="mt-3 border-t border-slate-200 px-1 pb-1 pt-2 text-[11px] font-bold text-slate-500">
                 {T("やつかほリサーチキャンパス（この地図の外）")}
               </div>
-              <Rows list={far} T={T} onZoom={onZoom} names={names} />
+              <Rows list={far} T={T} onZoom={onZoom} names={names} lang={lang} />
             </>
           )}
         </div>
@@ -116,42 +125,52 @@ export default function FacilityPanel({ T, onClose, onZoom, names = {} }: Props)
   );
 }
 
-/** あいうえお順の並び。行（あ行・か行…）が変わるところに見出しを挟む */
+/**
+ * あいうえお順の並び。行（あ行・か行…）が変わるところに見出しを挟む。
+ * 英語のときは ABC 順で、頭の文字（A・B…）が変わるところに挟む。
+ */
 function Rows({
   list,
   T,
   onZoom,
   names,
+  lang,
 }: {
   list: Facility[];
   T: Props["T"];
   onZoom: Props["onZoom"];
   names: Renames;
+  lang: Lang;
 }) {
+  const en = lang === "en";
+  const rowOf = (f: Facility | undefined) => (f ? (en ? letterRow(f.en) : kanaRow(f.yomi)) : "");
   return (
     <ul>
       {list.map((f, i) => {
-        const row = kanaRow(f.yomi);
-        const head = row !== kanaRow(list[i - 1]?.yomi ?? "") || i === 0;
+        const row = rowOf(f);
+        const head = row !== rowOf(list[i - 1]) || i === 0;
         // 階は分かっているものだけ出す（「7号館・1階」。分からなければ「36号館」だけ）
         // 号館は付け替えた名前があればそちら（地図・建物一覧と同じ名前）
-        const where = [buildingLabel(f, names), floorJa(f.floor)].filter(Boolean).join("・");
+        const place = placeName(lang, buildingLabel(f, names));
+        const where = [place, floorLabelIn(lang, floorJa(f.floor))]
+          .filter(Boolean)
+          .join(en ? " · " : "・");
         return (
           <Fragment key={`${f.building}-${f.name}`}>
             {head && (
               <li className="px-1 pb-0.5 pt-2 text-[10px] font-bold text-slate-400">
-                {row ? T("{0}行").replace("{0}", row) : T("その他")}
+                {row ? (en ? row : T("{0}行").replace("{0}", row)) : T("その他")}
               </li>
             )}
             <li className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-50">
               <div className="min-w-0 flex-1">
-                <div className="text-sm font-semibold leading-snug text-slate-900">{f.name}</div>
+                <div className="text-sm font-semibold leading-snug text-slate-900">{en ? f.en : f.name}</div>
                 <div className="text-[11px] text-slate-500">{where}</div>
               </div>
               {f.buildingId ? (
                 <button
                   onClick={() => onZoom(f.buildingId!)}
-                  aria-label={`${buildingLabel(f, names)} ${T("ズーム")}`}
+                  aria-label={`${place} ${T("ズーム")}`}
                   className="shrink-0 rounded-lg bg-blue-600 px-3 py-2 text-[12px] font-bold text-white transition hover:bg-blue-700 active:scale-95"
                 >
                   {T("ズーム")}

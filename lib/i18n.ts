@@ -8,6 +8,8 @@
  * 対応表に無い言葉は、そのまま日本語で出す（消えるより読めるほうがよい）。
  */
 
+import { FACILITIES } from "@/lib/facilities";
+
 export type Lang = "ja" | "en";
 
 /** 覚えておく名前 */
@@ -43,8 +45,9 @@ export const EN: Record<string, string> = {
   施設をさがす: "Find a facility",
   "金沢工業大学の公式サイトに載っている施設だけを載せています。各号館のすべての施設ではありません。":
     "Only facilities listed on the Kanazawa Institute of Technology website are shown. This is not every facility in each building.",
-  "施設名・号館・よみで探す（例：自習室、23号館）": "Search by facility, building or reading (e.g. 自習室, 23号館)",
-  あいうえお順: "In Japanese a-i-u-e-o order",
+  "施設名・号館・よみで探す（例：自習室、23号館）": "Search by facility or building (e.g. Study Room, Bldg. 23)",
+  // 英語のときは英語の名前で ABC 順に並べる（components/FacilityPanel.tsx）
+  あいうえお順: "A–Z",
   "{0}行": "{0}",
   ズーム: "Zoom",
   地図の外: "Off this map",
@@ -105,7 +108,7 @@ export const EN: Record<string, string> = {
   /* 案内中の帯 */
   "{from} から 徒歩{n}分・{m}m": "{n} min walk from {from} · {m} m",
   "地図を表示できません": "The map cannot be shown",
-  "23号館 / 自習室 / 学生食堂": "Bldg. 23 / 自習室 / 学生食堂",
+  "23号館 / 自習室 / 学生食堂": "Bldg. 23 / Study Room / Student Cafeteria",
   "施設（公式サイトに載っているもの）": "Facilities (from the official website)",
   "見つかりません": "Nothing found",
   "{n}件": "{n}",
@@ -258,12 +261,26 @@ const EN_PLACE: Record<string, string> = {
   "自転車(西)": "Bicycle Parking (W)",
   "自転車(南)": "Bicycle Parking (S)",
   "LC(6号館)": "LC (Bldg. 6)",
+  // 施設の一覧（lib/facilities.ts）に出てくる、棟の呼び名つきの号館
+  "8号館（講義棟）": "Bldg. 8 (Lecture Hall)",
+  "12号館（Co-Creation Nexus棟）": "Bldg. 12 (Co-Creation Nexus)",
 };
+
+/*
+ * 施設の名前も、建物の名前と同じ表で訳す。
+ *
+ * 案内の目的地・出発地には、施設を選ぶとその名前が控えられる。
+ * 控えた名前は placeName を通して出しているので、ここに入れておけば
+ * 案内の欄・案内中の帯・施設をさがす画面のどこでも英語になり、
+ * 英語で選んだあと日本語に戻したときも日本語に戻る。
+ */
+const PLACE_ALL: Record<string, string> = { ...EN_PLACE };
+for (const f of FACILITIES) PLACE_ALL[f.name] = f.en;
 
 /** 全角半角の括弧ゆれを吸収して引く */
 const loose = (s: string) => s.replace(/[（）()\s]/g, "");
 const PLACE_LOOSE: Record<string, string> = {};
-for (const [k, v] of Object.entries(EN_PLACE)) PLACE_LOOSE[loose(k)] = v;
+for (const [k, v] of Object.entries(PLACE_ALL)) PLACE_LOOSE[loose(k)] = v;
 
 /**
  * 英語の名前から、日本語へ戻すための表。
@@ -279,7 +296,7 @@ for (const [k, v] of Object.entries(EN_PLACE)) PLACE_LOOSE[loose(k)] = v;
  *   戻す道があれば、あとから日本語に切り替えても正しく出る。
  */
 const PLACE_BACK: Record<string, string> = {};
-for (const [k, v] of Object.entries(EN_PLACE)) PLACE_BACK[loose(v).toLowerCase()] = k;
+for (const [k, v] of Object.entries(PLACE_ALL)) PLACE_BACK[loose(v).toLowerCase()] = k;
 
 /** かな・漢字（言葉）。「・」「（」のような記号は入れない */
 const JA_WORD = /[ぁ-ゖァ-ヺー㐀-鿿]/;
@@ -377,8 +394,13 @@ export function placeName(lang: Lang, name: string): string {
 /**
  * 「3階」「地下1階」を訳す。
  * 施設の「2・3階」「1階・4階」のように、いくつか並んでいるものもそれぞれ訳す。
+ * 「2階（ライブラリーセンター内）」のような添え書きも訳す。
  */
 export function floorLabelIn(lang: Lang, sub: string): string {
   if (lang === "ja" || !sub) return sub;
-  return sub.replace(/地下(\d+)階/g, "B$1F").replace(/(\d+)階/g, "$1F");
+  return sub
+    .replace(/地下(\d+)階/g, "B$1F")
+    .replace(/(\d+)階/g, "$1F")
+    .replace(/（ライブラリーセンター内）/g, " (in the Library Center)")
+    .replace(/・/g, ", ");
 }

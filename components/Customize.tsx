@@ -11,7 +11,7 @@ import { Fragment, useMemo, useState } from "react";
 import type { AppData } from "@/lib/appdata";
 import { LABEL_COLORS, colorOf, type Custom } from "@/lib/custom";
 import { GROUP_LABEL, compareOrder, orderKey } from "@/lib/order";
-import { fill } from "@/lib/i18n";
+import { matchesQuery } from "@/lib/appdata";
 import { HelpIcon } from "./Icons";
 
 /** 確認の文を組み立てるときの改行。書き換えの途中で消えないよう、変数にしてある */
@@ -21,6 +21,11 @@ type Props = {
   open: boolean;
   /** 言葉の言い換え。英語に切り替えているときはこの画面も英語にする */
   t: (ja: string) => string;
+  /**
+   * 建物の名前を、いまの言葉に直す（i18n の placeName）。
+   * 英語のときは、もとの名前の欄も英語（23号館 → Bldg. 23）で出す。
+   */
+  place?: (name: string) => string;
   onClose: () => void;
   data: AppData | null;
   value: Custom;
@@ -29,7 +34,16 @@ type Props = {
   onTutorial?: () => void;
 };
 
-export default function Customize({ open, onClose, data, value, onChange, t, onTutorial }: Props) {
+export default function Customize({
+  open,
+  onClose,
+  data,
+  value,
+  onChange,
+  t,
+  onTutorial,
+  place = (s) => s,
+}: Props) {
   const [q, setQ] = useState("");
 
   /**
@@ -40,14 +54,19 @@ export default function Customize({ open, onClose, data, value, onChange, t, onT
    */
   const places = useMemo(() => {
     const list = (data?.buildings.features ?? [])
-      .map((f) => ({
-        id: f.properties.tempId,
-        original: f.properties.name || (f.properties.code ? fill(t("{0}号館"), f.properties.code) : ""),
-        key: orderKey(f.properties.name ?? "", f.properties.code ?? ""),
-      }))
+      .map((f) => {
+        // もとの名前は日本語のまま持ち、出すときだけ、いまの言葉に直す
+        const ja = f.properties.name || (f.properties.code ? `${f.properties.code}号館` : "");
+        return {
+          id: f.properties.tempId,
+          ja,
+          original: ja ? place(ja) : "",
+          key: orderKey(f.properties.name ?? "", f.properties.code ?? ""),
+        };
+      })
       .filter((p) => p.original);
     return list.sort((a, b) => compareOrder(a.key, b.key));
-  }, [data, t]);
+  }, [data, place]);
 
   const changed = useMemo(
     () => places.filter((p) => (value.names[p.id] ?? "").trim() !== ""),
@@ -57,8 +76,9 @@ export default function Customize({ open, onClose, data, value, onChange, t, onT
   const shown = useMemo(() => {
     const k = q.trim();
     if (!k) return places;
-    return places.filter(
-      (p) => p.original.includes(k) || (value.names[p.id] ?? "").includes(k),
+    // いま出ている名前（英語のときは英語）でも、日本語の名前でも、付け替えた名前でも絞り込める
+    return places.filter((p) =>
+      [p.original, p.ja, value.names[p.id] ?? ""].some((c) => c && matchesQuery(c, k)),
     );
   }, [places, q, value.names]);
 

@@ -10,7 +10,7 @@ import {
   normalize,
   searchFacilities,
 } from "@/lib/facilities";
-import { floorLabelIn } from "@/lib/i18n";
+import { floorLabelIn, placeName } from "@/lib/i18n";
 import { search, type AppData } from "@/lib/appdata";
 
 /*
@@ -105,7 +105,8 @@ describe("階の書き方", () => {
 
   it("英語では 1F に戻す（いくつか並んでいても）", () => {
     expect(floorLabelIn("en", "1階")).toBe("1F");
-    expect(floorLabelIn("en", "1階・4階")).toBe("1F・4F");
+    // 英語では「・」も「, 」にする（日本語の区切りが英語の中に残らないように）
+    expect(floorLabelIn("en", "1階・4階")).toBe("1F, 4F");
     expect(floorLabelIn("en", "地下1階")).toBe("B1F");
     expect(floorLabelIn("ja", "2・3階")).toBe("2・3階");
   });
@@ -191,5 +192,56 @@ describe("号館の名前を付け替えているとき", () => {
 
   it("空白だけの名前は付け替えていない扱い", () => {
     expect(facilityHits("自習室", 8, { "B-02": "  " })[0].place).toBe("7号館");
+  });
+});
+
+/* ---------------------------------------------------------------- 英語 */
+
+describe("英語に切り替えたとき", () => {
+  const toEn = (s: string) => placeName("en", s);
+
+  it("すべての施設に英語の名前があり、日本語の文字が入っていない", () => {
+    const bad = FACILITIES.filter((f) => !f.en || /[ぁ-ゖァ-ヺ一-鿿]/.test(f.en));
+    expect(bad.map((f) => f.name)).toEqual([]);
+  });
+
+  it("施設の名前は placeName で英語になり、英語から日本語にも戻る", () => {
+    expect(placeName("en", "自習室")).toBe("Study Room");
+    expect(placeName("en", "学生食堂")).toBe("Student Cafeteria");
+    expect(placeName("ja", "Study Room")).toBe("自習室");
+    // 棟の呼び名がつく号館も、日本語が残らない
+    for (const f of FACILITIES) expect(toEn(f.building), f.building).not.toMatch(/[ぁ-ゖァ-ヺ一-鿿]/);
+  });
+
+  it("階の添え書きも英語にする", () => {
+    expect(floorLabelIn("en", floorJa("2F（ライブラリーセンター内）"))).toBe("2F (in the Library Center)");
+    expect(floorLabelIn("en", floorJa("1F・4F"))).toBe("1F, 4F");
+    expect(floorLabelIn("ja", floorJa("1F・4F"))).toBe("1階・4階");
+  });
+
+  it("施設をさがす画面は、英語の名前・号館でも当たり、ABC 順に並ぶ", () => {
+    expect(searchFacilities("study room", FACILITIES, {}, toEn).map((f) => f.name)).toEqual(["自習室"]);
+    expect(searchFacilities("bldg 7", FACILITIES, {}, toEn).map((f) => f.name)).toEqual(["自習室"]);
+    // 日本語でも今までどおり当たる
+    expect(searchFacilities("自習", FACILITIES, {}, toEn).map((f) => f.name)).toEqual(["自習室"]);
+    // 日本語のときは英語では当てない（今までどおり）
+    expect(searchFacilities("study room")).toEqual([]);
+    const all = searchFacilities("", FACILITIES, {}, toEn).map((f) => f.en);
+    expect(all).toEqual([...all].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })));
+  });
+
+  it("案内の欄の施設も、英語で当たる", () => {
+    const hit = facilityHits("Cafeteria", 8, {}, toEn);
+    expect(hit.map((h) => h.title)).toEqual(["学生食堂"]);
+    expect(facilityHits("Cafeteria")).toEqual([]);
+  });
+
+  it("案内の欄の建物も、英語（Bldg. 23・Tennis Courts）で当たる", () => {
+    const geo = JSON.parse(readFileSync(join(__dirname, "..", "public", "data", "buildings.geojson"), "utf8"));
+    const data = { buildings: geo, rooms: [] } as unknown as AppData;
+    expect(search(data, "Bldg. 23", 8, {}, toEn)[0]?.title).toBe("23号館");
+    expect(search(data, "bldg23", 8, {}, toEn)[0]?.title).toBe("23号館");
+    expect(search(data, "tennis", 8, {}, toEn)[0]?.title).toBe("テニスコート");
+    expect(search(data, "tennis", 8, {})).toEqual([]);
   });
 });

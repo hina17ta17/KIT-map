@@ -2419,6 +2419,7 @@ export default function Guide() {
 
       <Customize
         t={T}
+        place={P}
         open={customOpen}
         onClose={() => setCustomOpen(false)}
         onTutorial={openTutorial}
@@ -2928,6 +2929,7 @@ export default function Guide() {
       {facilityPanel && (
         <FacilityPanel
           T={T}
+          lang={lang}
           names={custom.names}
           onClose={() => setFacilityPanel(false)}
           onZoom={(id) => {
@@ -3294,9 +3296,14 @@ function Field({
   const T = (ja: string) => t(lang, ja);
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
-  const hits = useMemo(() => (q ? search(data, q, 8, names) : []), [data, q, names]);
+  /** 英語のときは、英語の名前（Bldg. 23・Study Room）でも当てる */
+  const toEn = useMemo(
+    () => (lang === "en" ? (s: string) => placeName("en", s) : undefined),
+    [lang],
+  );
+  const hits = useMemo(() => (q ? search(data, q, 8, names, toEn) : []), [data, q, names, toEn]);
   /** 施設（公式サイトに載っているもの）。選ぶと、その施設のある号館が行き先になる */
-  const facHits = useMemo(() => facilityHits(q, 8, names), [q, names]);
+  const facHits = useMemo(() => facilityHits(q, 8, names, toEn), [q, names, toEn]);
 
   /**
    * 出すお気に入り。
@@ -3314,9 +3321,11 @@ function Field({
     return favs.filter((f) => {
       const p = props.get(f.buildingId);
       const cands = [f.title, p?.name ?? "", p?.code ? `${p.code}号館` : ""];
+      // 英語のときは、出ている英語の名前でも残す
+      if (toEn) cands.push(...cands.map((c) => (c ? toEn(c) : "")));
       return cands.some((c) => c && matchesQuery(c, q));
     });
-  }, [favs, q, data]);
+  }, [favs, q, data, toEn]);
 
   return (
     <div>
@@ -3365,7 +3374,7 @@ function Field({
                 className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm transition hover:bg-amber-50"
               >
                 <span className="text-amber-500">★</span>
-                <span className="font-semibold text-slate-900">{h.title}</span>
+                <span className="font-semibold text-slate-900">{placeName(lang, h.title)}</span>
               </button>
             </li>
           ))}
@@ -3381,8 +3390,8 @@ function Field({
                 }}
                 className="w-full px-4 py-2.5 text-left text-sm transition hover:bg-slate-50"
               >
-                <span className="font-semibold text-slate-900">{h.title}</span>
-                {h.sub && <span className="ml-2 text-xs text-slate-500">{h.sub}</span>}
+                <span className="font-semibold text-slate-900">{placeName(lang, h.title)}</span>
+                {h.sub && <span className="ml-2 text-xs text-slate-500">{floorLabelIn(lang, h.sub)}</span>}
               </button>
             </li>
           ))}
@@ -3404,9 +3413,11 @@ function Field({
                 }}
                 className="w-full px-4 py-2 text-left text-sm transition hover:bg-slate-50"
               >
-                <span className="block font-semibold text-slate-900">{h.title}</span>
+                <span className="block font-semibold text-slate-900">{placeName(lang, h.title)}</span>
                 <span className="block text-xs text-slate-500">
-                  {[placeName(lang, h.place ?? ""), floorLabelIn(lang, h.sub)].filter(Boolean).join("・")}
+                  {[placeName(lang, h.place ?? ""), floorLabelIn(lang, h.sub)]
+                    .filter(Boolean)
+                    .join(lang === "en" ? " · " : "・")}
                 </span>
               </button>
             </li>

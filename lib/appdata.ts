@@ -181,12 +181,19 @@ export function rankOf(text: string, query: string): number {
  *   names に「建物ID → 付け替えた名前」を渡すと、その名前でも当たり、
  *   一覧にもその名前で出る。元の名前（41号館）でも今までどおり当たる。
  *   どちらで覚えている人も探せるよう、両方を候補にしてある。
+ *
+ * ■ 英語でも探せる
+ *   英語に切り替えると、地図にも一覧にも「Bldg. 23」「Tennis Courts」と出る。
+ *   toEn（i18n の placeName("en", …)）を渡すと、その英語の名前でも当たる。
+ *   日本語の名前でも今までどおり当たる。出す名前（title）は日本語のまま控え、
+ *   画面で placeName を通して、そのときの言葉で出す。
  */
 export function search(
   data: AppData,
   query: string,
   limit = 8,
   names: Record<string, string> = {},
+  toEn?: (name: string) => string,
 ): SearchHit[] {
   const q = normalize(query);
   if (!q) return [];
@@ -206,6 +213,7 @@ export function search(
     const original = p.name || (p.code ? `${p.code}号館` : "");
     const mine = (names[p.tempId] ?? "").trim();
     const cands = [mine, p.name, p.code, p.code ? `${p.code}号館` : ""].filter(Boolean);
+    if (toEn && original) cands.push(toEn(original));
     let best = -1;
     for (const c of cands) {
       const r = rank(normalize(c));
